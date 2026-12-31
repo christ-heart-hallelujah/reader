@@ -36,7 +36,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 #toast{position:absolute;top:10px;left:16px;right:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px}
 #bot{background:var(--bar);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 #bot>*{max-width:620px;margin:0 auto}
-.sr{display:flex;align-items:center;gap:8px}#sec{flex:1;min-width:0}#bot #bm{border-color:var(--line);background:var(--bg);min-height:36px;padding:3px 12px;font-size:14px}#bot #bm.on{border-color:var(--bm);color:var(--bm);box-shadow:inset 0 0 0 1px var(--bm)}.tabs{display:flex;gap:6px;margin-top:10px}.tabs button{flex:1}.bl{display:flex}.list .bl button:first-child{flex:1;min-width:0}.list .bl button+button{width:auto;flex:none;color:var(--sub);font-size:14px;white-space:nowrap}.bl.off button:first-child{opacity:.45;text-decoration:line-through}
+.sr{display:flex;align-items:center;gap:8px}#sec{flex:1;min-width:0}#bot #bm{border-color:var(--line);background:var(--bg);min-height:36px;padding:3px 12px;font-size:14px}#bot #bm.on{border-color:var(--bm);color:var(--bm);box-shadow:inset 0 0 0 1px var(--bm)}
 #sec{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #seek{display:block;width:100%;height:30px;accent-color:var(--ac)}
 .tm{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -47,6 +47,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 #play svg{width:26px;height:26px;fill:currentColor}
 /* 縦書きは右から左へ読むので、操作の左右も合わせる */
 .tate .ctl,.tate .tm{flex-direction:row-reverse}.tate #seek{direction:rtl}
+@media(max-width:480px){#bt{display:none}#top{justify-content:space-between;gap:2px}}
 .sheet{position:fixed;inset:0;z-index:9;background:#0007;display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--bg);width:100%;max-width:620px;max-height:82%;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .hd{display:flex;justify-content:space-between;align-items:center}
@@ -56,14 +57,15 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 <div id="lib"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBを開くと、読んでいる文をハイライトしながら朗読を再生します。</p>
 <ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">EPUBを開く</button><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
- <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
+ <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
  <div id="mid"><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="toast" role="status" hidden></div></div>
  <div id="bot"><div class="sr"><div id="sec"></div><button id="bm" aria-pressed="false">しおりを付ける</button></div><input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="この章の再生位置">
   <div class="tm"><span id="t0"></span><span id="t1"></span><span id="t2"></span></div>
   <div class="ctl"><button id="b10">10秒戻る</button><button id="prev">前の文</button><button id="play" aria-label="再生"></button><button id="next">次の文</button><button id="f10">10秒進む</button></div>
   <div class="spd" role="group" aria-label="再生の速さ"><button id="slow" aria-label="遅くする">−</button><button id="rate" aria-expanded="false"></button><button id="fast" aria-label="速くする">+</button></div><div class="spd" id="pre" hidden></div></div>
 </div>
-<div class="sheet" id="toc" hidden><div role="dialog" aria-label="目次"><div class="hd"><h2>目次としおり</h2><button data-x>閉じる</button></div><div class="tabs"><button id="tabT">目次</button><button id="tabB">しおり</button></div><ul class="list" id="tl"></ul><ul class="list" id="bl" hidden></ul><p class="sub" id="bn" hidden>しおりはまだありません。残したい文を読んでいるときに「しおりを付ける」を押してください。</p></div></div>
+<div class="sheet" id="toc" hidden><div role="dialog" aria-label="目次"><div class="hd"><h2>目次</h2><button data-x>閉じる</button></div><ul class="list" id="tl"></ul></div></div>
+<div class="sheet" id="bms" hidden><div role="dialog" aria-label="しおり"><div class="hd"><h2 id="bh">しおり</h2><button data-x>閉じる</button></div><ul class="list" id="bl"></ul><p class="sub" id="bn">しおりはまだありません。残したい文を読んでいるときに「しおりを付ける」を押してください。</p></div></div>
 <div class="sheet" id="find" hidden><div role="dialog" aria-label="検索"><div class="hd"><h2>本文を検索</h2><button data-x>閉じる</button></div>
 <form id="qf"><input type="search" id="q" enterkeyhint="search" autocomplete="off" placeholder="例:癒し" aria-label="検索する言葉"></form><p class="sub" id="qs" role="status" style="margin:8px 0 0"></p><ul class="list" id="rl"></ul><button id="qm" style="width:100%" hidden>さらに表示</button></div></div>
 <div class="sheet" id="set" hidden><div role="dialog" aria-label="設定"><div class="hd"><h2>設定</h2><button data-x>閉じる</button></div><div id="opts"></div></div></div>
@@ -303,7 +305,7 @@ $("b10").onclick=()=>jump(Math.max(0,here()-10));
 $("f10").onclick=()=>jump(Math.min(B.sum.at(-1)-.1,here()+10));
 $("seek").oninput=()=>{sliding=true;$("t0").textContent=tm(+$("seek").value)};
 $("seek").onchange=()=>{sliding=false;last="";const[a,b]=section();jump(Math.min(B.sum[a]+ +$("seek").value,B.sum[b]-.1))};
-$("bToc").onclick=()=>{$("toc").hidden=false;tab(false);const[a]=section();let n;for(const t of B.toc){const o=t.k===a;t.el.classList.toggle("on",o);if(o)n=t.el}n?.scrollIntoView({block:"center"})};
+$("bToc").onclick=()=>{$("toc").hidden=false;const[a]=section();let n;for(const t of B.toc){const o=t.k===a;t.el.classList.toggle("on",o);if(o)n=t.el}n?.scrollIntoView({block:"center"})};
 addEventListener("keydown",e=>{if(!B||$("rd").hidden||/INPUT|BUTTON/.test(e.target.tagName))return;if(e.key===" "){e.preventDefault();$("play").click()}});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(B){style();if(follow)reveal(true)}},200)});
 
@@ -320,14 +322,15 @@ const marks=()=>((D.marks??={})[B.name]??=[]),keyOf=k=>B.clips[k].doc+"#"+B.clip
 function saveMarks(){save({marks:{[B.name]:marks()}});paintMarks()}
 function paintMarks(){const on=marks().some(m=>m.key===keyOf(cur));$("bm").textContent=on?"しおりを外す":"しおりを付ける";$("bm").classList.toggle("on",on);$("bm").setAttribute("aria-pressed",on);
   root.querySelectorAll(".reader-bm").forEach(e=>e.classList.remove("reader-bm"));if(doc)for(const m of marks()){const[d,id]=[m.key.slice(0,m.key.lastIndexOf("#")),m.key.slice(m.key.lastIndexOf("#")+1)];if(d===doc.path)root.getElementById(id)?.classList.add("reader-bm")}}
-$("bm").onclick=run(async()=>{const k=cur,key=keyOf(k),l=marks(),i=l.findIndex(m=>m.key===key);if(i>=0)l.splice(i,1);
+const flip=async()=>{const k=cur,key=keyOf(k),l=marks(),i=l.findIndex(m=>m.key===key);if(i>=0)l.splice(i,1);
   else{const c=B.clips[k],d=await getDoc(c.doc),e=[...d.body.querySelectorAll("[id]")].find(e=>e.id===c.id);l.push({key,k,t:e?plain(e).slice(0,120):"",at:Date.now()})}
-  saveMarks()});
-function tab(b){$("tl").hidden=b;$("bl").hidden=!b||!marks().length;$("bn").hidden=!b||!!marks().length;$("tabT").classList.toggle("on",!b);$("tabB").classList.toggle("on",b);$("tabB").textContent="しおり"+(marks().length?`(${marks().length})`:"");if(!b)return;
-  const u=$("bl");u.textContent="";for(const m of marks().map(m=>({...m,k:B.at.get(m.key)??Math.min(m.k,B.clips.length-1)})).sort((x,y)=>x.k-y.k)){const li=mk("li","bl"),g=mk("button","",m.t||"(文章なし)"),x=mk("button","","外す");
-    g.append(mk("small","",title(m.k)+"・"+tm(B.sum[m.k])));g.onclick=()=>{$("toc").hidden=true;follow=true;want=true;go(m.k).catch(fail)};
-    x.onclick=()=>{const l=marks(),i=l.findIndex(z=>z.key===m.key);i>=0?l.splice(i,1):l.push(m);li.classList.toggle("off",i>=0);x.textContent=i>=0?"戻す":"外す";$("tabB").textContent="しおり"+(l.length?`(${l.length})`:"");saveMarks()};li.append(g,x);u.append(li)}}
-$("tabT").onclick=()=>tab(false);$("tabB").onclick=()=>tab(true);
+  saveMarks()};
+$("bm").onclick=run(flip);
+function showMarks(){const n=marks().length;$("bh").textContent="しおり"+(n?`(${n})`:"");$("bl").hidden=!marks().length;$("bn").hidden=!!marks().length;
+  const u=$("bl");u.textContent="";for(const m of marks().map(m=>({...m,k:B.at.get(m.key)??Math.min(m.k,B.clips.length-1)})).sort((x,y)=>x.k-y.k)){const li=mk("li"),g=mk("button","",m.t||"(文章なし)");
+    g.append(mk("small","",title(m.k)+"・"+tm(B.sum[m.k])));g.onclick=()=>{$("bms").hidden=true;follow=true;want=true;go(m.k).catch(fail)};
+    li.append(g);u.append(li)}}
+$("bBm").onclick=()=>{showMarks();$("bms").hidden=false};
 
 /* ── 設定 ── */
 function theme(){document.documentElement.dataset.skin=S.theme;icon()}
