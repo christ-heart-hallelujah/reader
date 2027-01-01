@@ -28,6 +28,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 .sh{display:flex;gap:8px;margin:14px 0 -6px;justify-content:flex-end}.sh[hidden]{display:none}.sh button{font-size:14px;min-height:38px;padding:4px 12px}.sh .on{border-color:var(--ac);color:var(--ac);font-weight:600}
 .ar{display:flex;align-items:center;gap:6px;padding:5px 8px 5px 2px;background:var(--bg)}.ar b{flex:1;min-width:0;font-weight:400;overflow-wrap:anywhere;line-height:1.4}.list .ar button{flex:none;width:44px;min-height:44px;padding:0;text-align:center;border:1px solid var(--line);border-radius:10px}.ar button:disabled{opacity:.35}
 .ar .h{flex:none;width:40px;min-height:44px;display:grid;place-items:center;font-size:24px;color:var(--sub);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.ar.drag{background:var(--bar);box-shadow:0 2px 12px #0005;position:relative;z-index:2}
+.sh .del{border-color:var(--bm);color:var(--bm);font-weight:600}.sh button:disabled{opacity:.4}.nt{padding:10px 14px;font-size:13px;line-height:1.6;color:var(--sub)}.ck{display:flex;align-items:center;gap:12px;padding:8px 14px;min-height:48px;cursor:pointer}.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ac)}.ck b{flex:1;min-width:0;font-weight:400;overflow-wrap:anywhere;line-height:1.4}
 .bk{display:flex}.list .bk button:first-child{flex:1;min-width:0}.list .bk button+button{width:auto;flex:none;color:var(--sub);font-size:14px}
 .list small{display:block;color:var(--sub);font-size:13px;font-weight:400}
 #rd{position:fixed;inset:0;display:flex;flex-direction:column}
@@ -69,7 +70,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style></head><body>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.10<br>(2027年1月1日)</p></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.11<br>(2027年1月1日)</p></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
 <div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
@@ -147,7 +148,18 @@ async function lib(){pause();store();B=null;D=load();Object.assign(S,D.settings|
   const u=$("books");u.textContent="";u.hidden=!names.length;for(const n of ranked(names)){const li=mk("li","bk"),x=mk("button","",n),p=(D.pos||{})[n],d=mk("button","","外す");
     if(p)x.append(mk("small","",`${p.sec||""} ${p.pct}%まで`));x.onclick=run(()=>open(n));d.setAttribute("aria-label",n+"を本棚から外す");let sure=0;
     d.onclick=run(async()=>{if(!sure){sure=1;d.textContent="本当に外す";setTimeout(()=>{sure=0;d.textContent="外す"},3000);return}mem.delete(n);try{await store_("readwrite",s=>s.delete(n))}catch(e){}await lib()});li.append(x,d);u.append(li)}
-  $("fold").textContent="本はこの端末の中だけで読み込み、どこにも送信しません。"+(kept?"":"この環境では本を保存できないため、開くたびに本を選んでください。");shelf(names)}
+  $("fold").textContent="本はこの端末の中だけで読み込み、どこにも送信しません。"+(kept?"":"この環境では本を保存できないため、開くたびに本を選んでください。");shelf(names);weed(names)}
+/* 本棚からまとめて外す。null なら普段の表示、Set なら選んでいる途中 */
+let weeding=null;
+function weed(names){const h=$("sh"),n=names.length;if(n<2||arranging){weeding=null;return}if(!weeding){const b=mk("button","","まとめて外す");b.id="weed";b.onclick=()=>{weeding=new Set();shelf(names);weed(names)};h.prepend(b);return}
+  const L=ranked(names),W=weeding,u=$("books"),all=mk("button"),no=mk("button","","やめる"),del=mk("button","del");let sure=0,t;h.textContent="";h.append(all,no,del);u.textContent="";
+  const draw=()=>{clearTimeout(t);sure=0;all.textContent=W.size===n?"選択をなくす":"全部選ぶ";del.textContent=W.size?`${W.size}冊を外す`:"外す";del.disabled=!W.size;u.querySelectorAll("input").forEach((x,k)=>x.checked=W.has(L[k]))};
+  u.append(mk("li","nt","外す本を選んでください。しおりと読んだ位置は残り、「ファイル」アプリにある元の本は消えません。編集した本で、まだ「ファイルに保存」していないものは、外すと元に戻せません。"));
+  for(const x of L){const li=mk("li"),l=mk("label","ck"),c=mk("input");c.type="checkbox";c.onchange=()=>{c.checked?W.add(x):W.delete(x);draw()};l.append(c,mk("b","",x));li.append(l);u.append(li)}
+  all.onclick=()=>{if(W.size===n)W.clear();else L.forEach(x=>W.add(x));draw()};no.onclick=run(()=>{weeding=null;return lib()});
+  del.onclick=run(async()=>{if(!sure){sure=1;del.textContent=`本当に${W.size}冊を外す`;t=setTimeout(draw,5000);return}clearTimeout(t);const g=[...W],bad=[];all.disabled=no.disabled=del.disabled=true;
+    for(const[i,x]of g.entries()){del.textContent=`外しています… ${i+1}/${g.length}`;try{await store_("readwrite",s=>s.delete(x));mem.delete(x)}catch(e){console.warn(e);mem.has(x)?mem.delete(x):bad.push(x)}}
+    weeding=null;await lib();toast(bad.length?`${bad.length}冊を外せませんでした。ページを開き直して、もう一度お試しください。`:`${g.length}冊を本棚から外しました。`)});draw()}
 $("add").onclick=()=>{$("file").value="";$("file").click()};
 $("file").onchange=run(()=>take([...$("file").files]));
 async function take(fs){if(!fs.length)return;if(fs.length>1&&!fs.every(f=>SOUND.test(f.name)))return shelve(fs);
