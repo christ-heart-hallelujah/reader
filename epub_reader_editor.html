@@ -80,7 +80,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.22<br>(2027年1月2日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.23<br>(2027年1月2日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
 <div id="tabs" role="group" aria-label="種類" hidden></div><div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">ファイルを開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden> <button id="bKeep" style="margin-top:8px">しおりの控え</button><input type="file" id="kf" accept=".json,application/json" hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button><button id="rib" aria-label="ここにしおりを付ける"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20.5l-6-4.6-6 4.6V4.5a1 1 0 0 1 1-1z"/></svg></button></div>
@@ -145,7 +145,7 @@ h1{font-size:20px;line-height:1.4;margin:0 0 4px}p{margin:0 0 12px}.sub{color:va
 <main id="vTracks" hidden>
  <div class="row"><button id="bBooks">‹ リーダーに戻る</button></div>
  <h1 id="bt" style="margin-top:10px"></h1><p class="sub" id="bs"></p>
- <div class="row"><button class="p" id="bExp">EPUBを書き出す</button><button id="bText">文章だけのEPUB</button><button id="bPad">全区間の無音</button><button id="bOne">全区間を1つのMP3に</button><button id="bBulk">音声をまとめて入れ替え</button><button id="bAll">MP3を取り出す</button><button id="bConv">WAVをMP3に変換</button></div>
+ <div class="row"><button class="p" id="bExp">EPUBを書き出す</button><button id="bText">文章だけのEPUB</button><button id="bPad">全区間の無音</button><button id="bOne">全区間を1つのMP3に</button><button id="bBulk">音声をまとめて入れ替え</button><button id="bAll">MP3を取り出す</button><button id="bConv">WAVをMP3に変換</button><button id="bReset" hidden>編集を全部リセット</button></div>
  <input type="search" id="q" placeholder="本文を検索(例:癒し)" aria-label="本文を検索" style="margin-top:12px">
  <ul class="list" id="tracks"></ul>
 </main>
@@ -264,6 +264,8 @@ class Book{
     if(data){v.audio=`${this.id}|${h}|${Date.now()}${Math.random().toString(36).slice(2,6)}`;await est("audio","readwrite",s=>s.put(new Blob([data],{type:"audio/mpeg"}),v.audio));v.dur=new Mp3(data).dur}
     const t=this.state[h]??={hist:[this.orig(h)],cur:0},old=new Set(t.hist.map(x=>x.audio));t.hist=[...t.hist.slice(0,t.cur+1),v];while(t.hist.length>30)t.hist.splice(1,1);t.cur=t.hist.length-1;await this.saveState();
     const keep=new Set(t.hist.map(x=>x.audio));for(const a of old)if(a&&!keep.has(a))est("audio","readwrite",s=>s.delete(a)).catch(()=>{})}
+  /* この本の編集を全部消す。記録を先に消し、使わなくなった音声はあとから消す */
+  async resetAll(){this.state={};await est("state","readwrite",s=>s.delete(this.id));try{const k=(await est("audio","readonly",s=>s.getAllKeys())).filter(k=>String(k).startsWith(this.id+"|"));for(const x of k)await est("audio","readwrite",s=>s.delete(x))}catch(e){}}
   async step(h,d){const t=this.state[h];if(t&&t.hist[t.cur+d]){t.cur+=d;await this.saveState()}}
   async audioBlob(h){const v=this.cur(h);if(v.audio){const b=await est("audio","readonly",s=>s.get(v.audio));if(!b)throw new Error("編集した音声が見つかりません。「取消」で前の状態に戻してください。");return b}return this.zip.m.has(h)?this.zip.blob(h,"audio/mpeg"):new Blob([])}
   async audio(h){return new Uint8Array(await(await this.audioBlob(h)).arrayBuffer())}
@@ -1055,7 +1057,7 @@ let give=null;function dl(g){const link=()=>{const a=document.createElement("a")
   const alone=navigator.standalone===true||matchMedia("(display-mode:standalone)").matches,f=new File([g.blob],g.name,{type:g.blob.type});
   if(alone&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).catch(e=>{if(e.name!=="AbortError")link()});else link()}
 async function exportBook(){const r=await BK.export();give=r;try{const D=JSON.parse(localStorage.getItem(KEY))||{};for(const k of["marks","hi","pos","rate","gap"])if(D[k]?.[BK.name])D[k][r.name]=structuredClone(D[k][BK.name]);localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
-  try{await store_("readwrite",s=>s.put({name:r.name,file:new File([r.blob],r.name,{type:"application/epub+zip"})}));r.note="本棚にも入れました。しおりと読んだ位置も引き継ぎました。"}catch(e){r.note="空き容量が足りず、本棚には入れられませんでした。"}return r}
+  try{await store_("readwrite",s=>s.put({name:r.name,file:new File([r.blob],r.name,{type:"application/epub+zip"})}));r.note="本棚にも入れました。しおりと読んだ位置も引き継ぎました。\n元の本の編集は、書き出しても消えません。消すときは「編集を全部リセット」を押してください。"}catch(e){r.note="空き容量が足りず、本棚には入れられませんでした。"}return r}
 function busy(m){$("busy").hidden=!m;if(m)$("bmsg").textContent=m}
 const run=f=>async(...a)=>{try{await f(...a)}catch(e){busy();console.error(e);await ask("できませんでした",e.message,[["閉じる",0,"c"]])}finally{busy()}};
 function ask(title,text,acts,field){if(give){const g=give;give=null;acts=[["ファイルに保存",()=>dl(g),"p"],...acts]}return new Promise(res=>{
@@ -1079,7 +1081,7 @@ $("bBooks").onclick=toReader;$("bRead").onclick=run(async()=>{await commit();las
 let list=[],listY=0;
 async function tracks(){const j=await api("/edit/api/tracks");list=j.tracks;bookName=j.name;bookFmt=j.fmt;stop();show("vTracks");$("bt").textContent=j.title;
   const n=list.filter(t=>t.edited).length,s=list.reduce((a,t)=>a+t.dur,0);
-  $("bs").textContent=`音声${list.length}個・${Math.floor(s/3600)}時間${Math.floor(s%3600/60)}分・編集済み${n}個`;
+  $("bs").textContent=`音声${list.length}個・${Math.floor(s/3600)}時間${Math.floor(s%3600/60)}分・編集済み${n}個`;$("bReset").hidden=!list.some(t=>t.edited);
   $("q").value?await search():drawTracks()}
 function drawTracks(){const u=$("tracks");u.textContent="";
   for(const t of list){const li=mk("li"),b=mk("button"),m=mk("span","m");b.dataset.i=t.i;
@@ -1144,6 +1146,7 @@ $("bPad").onclick=run(async()=>{const u=list.filter(t=>t.pad),late=list.filter(t
   const undo=r.v==="undo",T=undo?u:t;if(!undo&&!(r.n>0))throw new Error("無音の長さを、0より大きい秒数で入れてください。");const sec=Math.min(r.n,60);let n=0,er="";
   for(const x of T)try{busy(`${n+1}/${T.length} ${undo?"取り消しています…":"無音を入れています…"}`);if(x.pad)await api("/edit/api/step?i="+x.i,{d:-1});if(!undo)await api("/edit/api/pad?i="+x.i,{where:r.v,sec});n++}catch(e){er=e.message||String(e);break}
   await tracks();busy();await ask(er?"途中で止まりました":undo?"取り消しました":"無音を入れました",er?`${n}区間まで終わりました。\n${er}\n\n「全区間の無音」から取り消せます。`:undo?`${n}区間を、無音を入れる前に戻しました。`:`${n}区間の${{end:"最後",start:"最初",each:"文のあとごと"}[r.v]}に、${sec}秒の無音を入れました。`+(late.length?`\n無音のあとに直した${late.length}区間は飛ばしました。`:"")+(empty?`\n空の音声${empty}個は飛ばしました。`:"")+"\n\n長さを変えるときは、もう一度「全区間の無音」を押してください。本として保存するには「EPUBを書き出す」、音声だけなら「全区間を1つのMP3に」を押します。",[["閉じる",0,"c"]])});
+$("bReset").onclick=run(async()=>{const n=list.filter(t=>t.edited).length,v=await ask("編集を全部リセットしますか?",`${BK.name}\n\n編集済みの${n}区間を、この本を取り込んだときの音声と時刻に戻します。入れた無音、入れ替えた音声、時刻の調整が、すべて消えます。\n\nリセットすると、元に戻せません。残したいときは、先に「EPUBを書き出す」を押してください。書き出した本、しおり、マーカー、読んだ位置は消えません。`,[["リセットする",1,""],["やめる",0,"c"]]);if(!v)return;busy("リセットしています…");await BK.resetAll();await tracks();busy();await ask("リセットしました","すべての区間が、この本を取り込んだときの状態に戻りました。",[["閉じる",0,"c"]])});
 $("bText").onclick=run(async()=>{busy("文章だけの本を作っています…");const r=await BK.textOnly(),m=await saveOut(r.name,r.blob);busy();await ask("文章だけのEPUBを作りました",`${r.name}\n大きさ ${r.blob.size<1e6?Math.round(r.blob.size/1e3)+" KB":(r.blob.size/1e6).toFixed(1)+" MB"}\n\n音声と同期の情報(SMIL)を取り除きました。本文・目次・表紙・縦書きなどの書式は、元のままです。\n${m}\n\n音声がないので、このリーダーでは開けません。電子書籍のアプリやEPUB Studioで開いてください。`,[["閉じる",0,"c"]])});
 $("bOne").onclick=run(async()=>{const r=await saveOne();busy();await ask("1つのMP3にしました",r,[["閉じる",0,"c"]])});
 const joined=r=>{const m=Math.round(r.dur/60);return`${r.count}区間を、本の順番どおりに1つのMP3につなげました。
