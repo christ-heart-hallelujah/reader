@@ -80,7 +80,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.20<br>(2027年1月2日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.21<br>(2027年1月2日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
 <div id="tabs" role="group" aria-label="種類" hidden></div><div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">ファイルを開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden> <button id="bKeep" style="margin-top:8px">しおりの控え</button><input type="file" id="kf" accept=".json,application/json" hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button><button id="rib" aria-label="ここにしおりを付ける"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20.5l-6-4.6-6 4.6V4.5a1 1 0 0 1 1-1z"/></svg></button></div>
@@ -675,6 +675,8 @@ function style(){const v=vertical();document.body.classList.toggle("tate",v);con
 .reader-page a[href*=".smil"]{text-decoration:none!important}
 .reader-page .pagenum,.reader-page [class^="page-"]{font-size:.7em;opacity:.65}
 .reader-bm{text-decoration:underline dotted 2px var(--bm);text-underline-offset:4px}
+/* 文字の下線は枠の外に描かれ、読んでいる文に後から付けると、Safariが最初の行を描き直さないことがある。文が行の中の要素なら、枠線で描く */
+.reader-page .reader-bm.reader-bi{text-decoration:none;border:0 dotted var(--bm);border-${v?"right":"bottom"}-width:2px;padding:0;padding-${v?"right":"bottom"}:3px;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.reader-page .reader-bi.reader-now{-webkit-background-clip:content-box!important;background-clip:content-box!important}
 .reader-now{background:var(--hl)!important;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}`}
 root.addEventListener("click",e=>{if(!doc||!(e.target instanceof Element))return;if(!B.plain&&!e.target.closest(".reader-nav")&&inkTap(e)){e.preventDefault();return}const a=e.target.closest("a[href]");if(a){e.preventDefault();const h=a.getAttribute("href");if(/^[a-z]+:/i.test(h))return;const[d,id]=res(doc.path,h),k=B.at.get(d+"#"+id);if(k!=null){if(/\.smil$/i.test(d))want=true;follow=true;go(k);return}if(!/\.smil$/i.test(d))return}
   for(let n=e.target;n&&n!==root;n=n.parentNode){const k=n.id?B.at.get(doc.path+"#"+n.id):null;if(k!=null){follow=true;want=true;go(k);return}}});
@@ -782,7 +784,7 @@ au.onended=()=>{if(!B||!want||rest)return;if(B.plain)return ended();let k=cur+1;
 au.onpause=()=>{if(rest)return;if(want&&Date.now()-moved<2500&&!au.ended)return;if(want&&!au.ended&&!au.error&&pend==null&&au.readyState>2){want=false;icon();store()}};
 au.onplaying=()=>{retried.delete(srcNow);if(!want){want=true;icon();loop()}};
 for(const n of["loadedmetadata","canplay","durationchange","timeupdate","ended","pause","playing","error"])$("vi")["on"+n]=au["on"+n];
-document.addEventListener("visibilitychange",()=>{if(document.hidden)store(true);else if(B){mark().catch(fail);if(want){cancelAnimationFrame(raf);loop()}}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(S.bg===0&&B&&want)pause();store(true)}else if(B){mark().catch(fail);if(want){cancelAnimationFrame(raf);loop()}}});
 addEventListener("pagehide",()=>store(true));
 
 /* ── 表示の更新 ── */
@@ -825,7 +827,8 @@ $("rate").onclick=()=>{const h=$("pre").hidden=!$("pre").hidden;$("rate").setAtt
 const marks=()=>((D.marks??={})[B.name]??=[]),keyOf=k=>B.clips[k].doc+"#"+B.clips[k].id,plain=e=>{const c=e.cloneNode(true);c.querySelectorAll("rt,rp").forEach(x=>x.remove());return c.textContent.replace(/\s+/g," ").trim()};
 function saveMarks(){save({marks:{[B.name]:marks()}});paintMarks()}
 function paintMarks(){const rb=$("rib"),yes=!B.plain&&marks().some(m=>m.key===keyOf(cur));rb.classList.toggle("on",yes);rb.setAttribute("aria-label",yes?"しおりを外す":"ここにしおりを付ける");B.plain?rb.removeAttribute("aria-pressed"):rb.setAttribute("aria-pressed",yes);if(B.plain){$("bm").textContent="しおりを付ける";$("bm").classList.remove("on");$("bm").removeAttribute("aria-pressed");return}const on=marks().some(m=>m.key===keyOf(cur));$("bm").textContent=on?"しおりを外す":"しおりを付ける";$("bm").classList.toggle("on",on);$("bm").setAttribute("aria-pressed",on);
-  root.querySelectorAll(".reader-bm").forEach(e=>e.classList.remove("reader-bm"));if(doc)for(const m of marks()){const[d,id]=[m.key.slice(0,m.key.lastIndexOf("#")),m.key.slice(m.key.lastIndexOf("#")+1)];if(d===doc.path)root.getElementById(id)?.classList.add("reader-bm")}}
+  const was=new Set(root.querySelectorAll(".reader-bm")),L=[];if(doc)for(const m of marks()){const n=m.key.lastIndexOf("#"),e=m.key.slice(0,n)===doc.path&&root.getElementById(m.key.slice(n+1));if(e&&!was.delete(e))L.push([e,getComputedStyle(e).display==="inline"])}
+  was.forEach(e=>e.classList.remove("reader-bm","reader-bi"));L.forEach(([e,x])=>{e.classList.add("reader-bm");if(x)e.classList.add("reader-bi")})}
 const flip=async()=>{if(B.plain){const s=Math.floor(nowAt()),c=B.clips[cur];if(marks().some(m=>m.f===c.src&&Math.abs(m.s-s)<1))return toast("ここにはもう、しおりがあります。");marks().push({key:c.src+"#t="+s,f:c.src,k:cur,s,t:"",at:Date.now()});saveMarks();view(true);toast(tm(s)+" にしおりを付けました。");return}
   const k=cur,key=keyOf(k),l=marks(),i=l.findIndex(m=>m.key===key);if(i>=0)l.splice(i,1);
   else{const c=B.clips[k],d=await getDoc(c.doc),e=[...d.body.querySelectorAll("[id]")].find(e=>e.id===c.id);l.push({key,k,t:e?plain(e).slice(0,120):"",at:Date.now()})}
@@ -914,6 +917,7 @@ function opts(){const o=$("opts");o.textContent="";const sl=sleep==null?null:sle
   if(B?.plain){row("「−秒」「+秒」で動く長さ",[5,10,15,30,60].map(v=>[v+"秒",v]),v=>S.skip===v,v=>{S.skip=v;keys()});}
   if(B&&!B.plain)row("この本の、文と文の間の無音",GAPS.map(v=>[v?v+"秒":"なし",v]),v=>gapOf()===v,v=>{(D.gap??={})[B.name]=v;save({gap:D.gap});typeof regap==="function"?regap()?.catch(fail):rest&&!v&&go(cur+1).catch(fail)});
   row(B?"この"+(B.plain?"リスト":"本")+"の速さ":"速さ",RATES.map(v=>[v+"倍",v]),v=>S.rate===v,setRate);
+  row("バックグラウンド再生(画面を消したとき・ほかのアプリに移ったとき)",[["オン",1],["オフ",0]],v=>(S.bg??1)===v,v=>{S.bg=v});
   row("スリープタイマー"+(typeof sleep==="number"?`(あと${Math.ceil((sleep-Date.now())/60000)}分)`:""),[["切",0],["15分",15],["30分",30],["60分",60],["章の終わり","sec"]],v=>v===0?sl===null:v==="sec"&&sl==="sec",v=>{sleep=v===0?null:v==="sec"?v:Date.now()+v*60000})}
 $("bSet").onclick=()=>{opts();$("set").hidden=false};
 function session(){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:$("sec").textContent,artist:B.title});artMeta();m.setActionHandler("play",()=>$("play").click());m.setActionHandler("pause",pause);m.setActionHandler("previoustrack",()=>B.plain?hop(-1):line(-1));m.setActionHandler("nexttrack",()=>B.plain?hop(1):line(1))}catch(e){}}
