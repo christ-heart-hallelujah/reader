@@ -70,7 +70,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.9<br>(2027年1月1日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.10<br>(2027年1月1日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
 <div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
@@ -329,7 +329,7 @@ function ahead(){if(B.plain){const n=peek();if(n!=null&&n!==cur&&!bad.has(B.clip
 const fail=e=>{console.error(e);$("mt").textContent=e.message;$("msg").hidden=false};
 const run=f=>(...a)=>Promise.resolve().then(()=>f(...a)).catch(fail);
 document.querySelectorAll(".sheet").forEach(s=>s.onclick=e=>{if(e.target===s||e.target.hasAttribute("data-x"))s.hidden=true});
-let tt;function toast(x){$("toast").textContent=x;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4500)}
+let tt;function toast(x){const o=$("rd").hidden;(o?document.body:$("mid")).append($("toast"));$("toast").style.position=o?"fixed":"";$("toast").textContent=x;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4500)}
 
 /* ── 本棚 ── */
 async function lib(){pause();store();B=null;D=load();Object.assign(S,D.settings||{});theme();mini();$("rd").hidden=true;$("lib").hidden=false;au.removeAttribute("src");au.load();srcNow="";dropAudio();
@@ -341,10 +341,14 @@ async function lib(){pause();store();B=null;D=load();Object.assign(S,D.settings|
   $("fold").textContent="本はこの端末の中だけで読み込み、どこにも送信しません。"+(kept?"":"この環境では本を保存できないため、開くたびに本を選んでください。");shelf(names)}
 $("add").onclick=()=>{$("file").value="";$("file").click()};
 $("file").onchange=run(()=>take([...$("file").files]));
-async function take(fs){if(!fs.length)return;if(fs.length>1&&!fs.every(f=>SOUND.test(f.name))){   /* 本が何冊もあるときは、開かずに本棚へ並べる */
-    let no=0;for(const f of fs){mem.set(f.name,f);try{await store_("readwrite",s=>s.put({name:f.name,file:f}));mem.delete(f.name)}catch(e){no++}}await lib();toast(`${fs.length}冊を本棚に入れました。`+(no?"空き容量が足りず、保存できなかった本は次に開くときにもう一度選んでください。":""));return}
+async function take(fs){if(!fs.length)return;if(fs.length>1&&!fs.every(f=>SOUND.test(f.name)))return shelve(fs);
   const many=fs.length>1&&fs.every(f=>SOUND.test(f.name));if(many)fs.sort((a,b)=>a.name.localeCompare(b.name,"ja",{numeric:true}));const f=fs[0];
   await bring(many?`${base(f.name)} ほか${fs.length-1}件`:f.name,many?fs.map(f=>({p:f.name,f})):f)}
+/* 本が何冊もあるときは、開かずに本棚へ並べる。同じ名前の別の本は、番号を付けて分ける */
+async function shelve(fs,note=""){const b=$("add"),t=b.textContent,used=new Map(),no=[];let n=0;navigator.storage?.persist?.().catch(()=>{});b.disabled=true;
+  try{for(const[i,f]of fs.entries()){b.textContent=`本棚に入れています… ${i+1}/${fs.length}`;let name=f.name,k=2;while(used.has(name)&&used.get(name)!==f.size)name=f.name.replace(/(\.[^.]+)$/,` ${k++}$1`);if(used.has(name))continue;used.set(name,f.size);
+    try{await store_("readwrite",s=>s.put({name,file:f}));mem.delete(name);n++}catch(e){console.warn(e);mem.set(name,f);no.push(name)}}}finally{b.textContent=t;b.disabled=false}
+  await lib();$("mt").textContent=`${n}冊を本棚に入れました。`+note+(no.length?`\n\n空き容量が足りないなどで、保存できなかった本が${no.length}冊あります。画面を閉じると本棚から消えます。\n`+no.slice(0,8).join("\n")+(no.length>8?`\nほか${no.length-8}冊`:""):"");$("msg").hidden=false}
 let saving=null;
 async function bring(name,data){mem.set(name,data);await open(name);
   try{navigator.storage?.persist?.().catch(()=>{});await(saving=store_("readwrite",s=>s.put(Array.isArray(data)?{name,files:data}:{name,file:data})))}catch(e){console.warn(e);toast("本を保存できませんでした。次に開くときは、もう一度選んでください。")}
@@ -354,7 +358,8 @@ async function bring(name,data){mem.set(name,data);await open(name);
 $("addDir").onclick=()=>{$("dir").value="";$("dir").click()};
 $("dir").onchange=run(()=>takeDir([...$("dir").files].map(f=>({p:f.webkitRelativePath||f.name,f}))));
 async function takeDir(fs){fs=fs.filter(x=>!x.p.split("/").some(s=>s.startsWith(".")));if(!fs.length)throw new Error("フォルダの中にファイルが見つかりませんでした。\nフォルダを選べないときは、「本を開く」で中のファイルをまとめて選んでください。");
-  if(!fs.some(x=>/(^|\/)ncc\.html?$|\.opf$/i.test(x.p)))fs=fs.filter(x=>SOUND.test(x.p));if(!fs.length)throw new Error("このフォルダには、再生できる音声やデイジー図書がありません。EPUBは「本を開く」から選んでください。"); await bring(fs[0].p.split("/")[0]||"フォルダ",fs)}
+  const bk=fs.filter(x=>/\.(epub|zip)$/i.test(x.p)).map(x=>x.f);if(bk.length){bk.sort((a,b)=>a.name.localeCompare(b.name,"ja",{numeric:true}));const au=fs.filter(x=>SOUND.test(x.p)).length;return bk.length>1||au?shelve(bk,au?`\n同じフォルダの音声・動画${au}個は入れていません。音声だけのフォルダにすると、1つのリストとして開けます。`:""):take(bk)}
+  if(!fs.some(x=>/(^|\/)ncc\.html?$|\.opf$/i.test(x.p)))fs=fs.filter(x=>SOUND.test(x.p));if(!fs.length)throw new Error("このフォルダには、開けるもの(EPUB・デイジー図書・音声・動画)がありません。"); await bring(fs[0].p.split("/")[0]||"フォルダ",fs)}
 $("bLib").onclick=run(lib);
 /* 本棚の並び。順番を決めたあとに入れた本は、いちばん上に出す */
 let arranging=false;
@@ -377,7 +382,7 @@ function dropZone(ok,label,act){const v=document.createElement("div");v.id="drop
 let taking=false;
 dropZone(()=>!taking,()=>"ここに放すと開きます\nEPUB・デイジー・音声・動画",run(async p=>{taking=true;try{const{list,dir}=await p;if(!list.length)throw new Error("ファイルを受け取れませんでした。「ファイル」アプリからドラッグするか、ボタンで選んでください。");
   const fs=list.map(x=>x.f).filter(f=>/\.(epub|zip)$/i.test(f.name)||SOUND.test(f.name));if(!dir&&!fs.length)throw new Error("開けない種類のファイルです。\n"+list[0].f.name+"\n\n開けるのは、EPUB・デイジー図書のZIP・音声・動画です。");if(!$("rd").hidden)await lib();
-  const bk=fs.filter(f=>/\.(epub|zip)$/i.test(f.name));await(dir&&!bk.length||list.some(x=>/(^|\/)ncc\.html?$|\.opf$/i.test(x.p))?takeDir(list):take(bk.length?bk:fs))}finally{taking=false}}));
+  const bk=fs.filter(f=>/\.(epub|zip)$/i.test(f.name));await(dir||list.some(x=>/(^|\/)ncc\.html?$|\.opf$/i.test(x.p))?takeDir(list):take(bk.length?bk:fs))}finally{taking=false}}));
 
 /* ── EPUBの解析 ── */
 const clock=s=>{if(!s)return null;s=s.trim().replace(/^(npt|smpte[^=]*)=/i,"");if(s.includes(":"))return s.split(":").reduce((a,x)=>a*60+parseFloat(x),0);const n=parseFloat(s);return/ms$/.test(s)?n/1000:/min$/.test(s)?n*60:/h$/.test(s)?n*3600:n};
