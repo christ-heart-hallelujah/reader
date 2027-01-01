@@ -40,7 +40,8 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 .sr{display:flex;align-items:center;gap:8px}#sec{flex:1;min-width:0}#bot #bm{border-color:var(--line);background:var(--bg);min-height:30px;padding:1px 10px;font-size:13px}#bot #bm.on{border-color:var(--bm);color:var(--bm);box-shadow:inset 0 0 0 1px var(--bm)}
 #sec{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sk{display:flex;align-items:center;gap:8px}.sk span,#t1{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}#seek{flex:1;min-width:0;margin:0;height:28px;accent-color:var(--ac)}
-.rw{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}.cr{display:flex;align-items:center;gap:4px;flex:1 1 320px;max-width:520px}
+/* 速さは左、再生は右 */
+.rw{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}.cr{display:flex;align-items:center;gap:2px;flex:1 1 212px;max-width:440px;margin-left:auto}.mini .cr{max-width:none}.rw i{font-style:normal}#modes{flex:1 0 100%}
 .ctl{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center}
 .ctl button{font-size:14px;padding:2px 4px;min-width:50px;min-height:40px}#bot #mini{min-width:36px;min-height:40px;padding:0;font-size:12px;color:var(--sub)}
 /* たたむと、再生の行だけになる */
@@ -52,6 +53,8 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 /* 縦書きは右から左へ読むので、操作の左右も合わせる */
 .tate .ctl,.tate .sk{flex-direction:row-reverse}.tate #seek{direction:rtl}
 @media(max-width:480px){#bt{display:none}#top{justify-content:space-between;gap:2px}}
+@media(max-width:560px){.rw{gap:4px 8px}.cr{flex-basis:188px}body:not(.mini) .rw i{display:none}#bot .ctl button:not(#play){min-width:28px;font-size:13px;padding:2px 1px}#bot #slow,#bot #fast{width:32px;min-width:32px;padding:0}#bot #rate{min-width:52px;padding:0 2px}#bot #mini{min-width:22px}.mini #bot .ctl button:not(#play){min-width:50px;font-size:14px}}
+@media(max-width:372px){#bot .ctl button:not(#play){font-size:12px;padding:2px 0;min-width:24px}#bot #play{width:40px;height:40px;min-width:40px}#bot #slow,#bot #fast{width:28px;min-width:28px}.cr{flex-basis:172px}#bot #rate{font-size:12px;min-width:48px}}
 .sheet{position:fixed;inset:0;z-index:9;background:#0007;display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--bg);width:100%;max-width:620px;max-height:82%;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .hd{display:flex;justify-content:space-between;align-items:center}
@@ -65,8 +68,8 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
  <div id="mid"><video id="vi" playsinline webkit-playsinline preload="auto" aria-label="動画"></video><button id="full" hidden>全画面</button><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="toast" role="status" hidden></div></div>
  <div id="bot"><div class="sr"><div id="sec"></div><span id="t1"></span><button id="bm" aria-pressed="false">しおりを付ける</button></div>
   <div class="sk"><span id="t0"></span><input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="この章の再生位置"><span id="t2"></span></div>
-  <div class="rw"><div class="cr"><div class="ctl"><button id="b10" aria-label="10秒戻る">−10秒</button><button id="prev">前の文</button><button id="play" aria-label="再生"></button><button id="next">次の文</button><button id="f10" aria-label="10秒進む">+10秒</button></div><button id="mini"></button></div>
-  <div class="spd" role="group" aria-label="再生の速さ"><button id="slow" aria-label="遅くする">−</button><button id="rate" aria-expanded="false"></button><button id="fast" aria-label="速くする">+</button></div><div class="spd" id="modes" hidden><button id="rep"></button><button id="shuf"></button></div></div>
+  <div class="rw"><div class="spd" role="group" aria-label="再生の速さ"><button id="slow" aria-label="遅くする">−</button><button id="rate" aria-expanded="false"></button><button id="fast" aria-label="速くする">+</button></div>
+  <div class="cr"><div class="ctl"><button id="b10" aria-label="10秒戻る">−10<i>秒</i></button><button id="prev">前の文</button><button id="play" aria-label="再生"></button><button id="next">次の文</button><button id="f10" aria-label="10秒進む">+10<i>秒</i></button></div><button id="mini"></button></div><div class="spd" id="modes" hidden><button id="rep"></button><button id="shuf"></button></div></div>
   <div class="spd" id="pre" hidden></div></div>
 </div>
 <div class="sheet" id="toc" hidden><div role="dialog" aria-label="目次"><div class="hd"><h2>目次</h2><button data-x>閉じる</button></div><ul class="list" id="tl"></ul></div></div>
@@ -424,7 +427,7 @@ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(B){
 /* ── 速さ(0.5〜3倍、0.05きざみ) ── */
 const RATES=[.8,1,1.25,1.5,1.75,2];let rs;
 function setRate(v){S.rate=Math.round(Math.max(.5,Math.min(3,v))*20)/20;au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=au.playbackRate=S.rate;showRate();clearTimeout(rs);rs=setTimeout(()=>save({settings:S}),400)}
-function showRate(){$("rate").textContent="速さ "+S.rate.toFixed(2)+"倍";$("slow").disabled=S.rate<=.5;$("fast").disabled=S.rate>=3;for(const b of $("pre").children)b.classList.toggle("on",+b.dataset.v===S.rate)}
+function showRate(){$("rate").innerHTML=`<i>速さ </i>${S.rate.toFixed(2)}倍`;$("rate").setAttribute("aria-label",`速さ ${S.rate.toFixed(2)}倍`);$("slow").disabled=S.rate<=.5;$("fast").disabled=S.rate>=3;for(const b of $("pre").children)b.classList.toggle("on",+b.dataset.v===S.rate)}
 for(const v of RATES){const b=mk("button","",v+"倍");b.dataset.v=v;b.onclick=()=>setRate(v);$("pre").append(b)}
 $("slow").onclick=()=>setRate(S.rate-.05);$("fast").onclick=()=>setRate(S.rate+.05);
 $("rate").onclick=()=>{const h=$("pre").hidden=!$("pre").hidden;$("rate").setAttribute("aria-expanded",!h);if(follow)reveal(false)};
