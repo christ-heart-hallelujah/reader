@@ -24,9 +24,9 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 .bk{display:flex}.list .bk button:first-child{flex:1;min-width:0}.list .bk button+button{width:auto;flex:none;color:var(--sub);font-size:14px}
 .list small{display:block;color:var(--sub);font-size:13px;font-weight:400}
 #rd{position:fixed;inset:0;display:flex;flex-direction:column}
-.bar{background:var(--bar);padding:6px 10px;display:flex;gap:8px;align-items:center}
-#top{padding-top:calc(6px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
-#top button{padding:6px 7px;font-size:15px}#top button,#bot button{background:transparent;border-color:transparent}
+.bar{background:var(--bar);padding:2px 8px;display:flex;gap:8px;align-items:center}
+#top{padding-top:calc(2px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+#top button{padding:4px 7px;font-size:14px;min-height:36px}#top button,#bot button{background:transparent;border-color:transparent}
 #bt{flex:1;min-width:0;text-align:center;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mid{flex:1;min-height:0;position:relative}
 #box{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -35,20 +35,22 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 #find>div{height:82%}#rl:empty{display:none}
 #back{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);box-shadow:0 2px 10px #0004}
 #toast{position:absolute;top:10px;left:16px;right:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px}
-#bot{background:var(--bar);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
-#bot>*{max-width:620px;margin:0 auto}
-.sr{display:flex;align-items:center;gap:8px}#sec{flex:1;min-width:0}#bot #bm{border-color:var(--line);background:var(--bg);min-height:36px;padding:3px 12px;font-size:14px}#bot #bm.on{border-color:var(--bm);color:var(--bm);box-shadow:inset 0 0 0 1px var(--bm)}
-#sec{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#seek{display:block;width:100%;height:30px;accent-color:var(--ac)}
-.tm{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
-.ctl{display:flex;justify-content:space-between;align-items:center}
-.ctl button{font-size:15px;padding:4px 6px;min-width:58px}
-.spd{display:flex;gap:6px;justify-content:center;align-items:center;padding-top:4px}#bot .spd button{border-color:var(--line);background:var(--bg);min-height:42px}#slow,#fast{font-size:20px;width:60px}#rate{min-width:112px;font-weight:600;font-variant-numeric:tabular-nums}#bot #pre button{flex:1;min-width:0;padding:4px 0;font-size:14px}#bot #pre button.on{border-color:var(--ac)}
-#bot #modes button{font-size:15px;min-width:132px}#bot #modes button.on{border-color:var(--ac)}
-#bot #play{width:60px;height:60px;border-radius:50%;background:var(--ac);color:var(--on);padding:0;display:grid;place-items:center}
-#play svg{width:26px;height:26px;fill:currentColor}
+#bot{background:var(--bar);border-top:1px solid var(--line);padding:4px 12px calc(4px + env(safe-area-inset-bottom))}
+#bot>*{max-width:760px;margin:0 auto}
+.sr{display:flex;align-items:center;gap:8px}#sec{flex:1;min-width:0}#bot #bm{border-color:var(--line);background:var(--bg);min-height:30px;padding:1px 10px;font-size:13px}#bot #bm.on{border-color:var(--bm);color:var(--bm);box-shadow:inset 0 0 0 1px var(--bm)}
+#sec{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{display:flex;align-items:center;gap:8px}.sk span,#t1{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}#seek{flex:1;min-width:0;margin:0;height:28px;accent-color:var(--ac)}
+.rw{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}.cr{display:flex;align-items:center;gap:4px;flex:1 1 320px;max-width:520px}
+.ctl{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center}
+.ctl button{font-size:14px;padding:2px 4px;min-width:50px;min-height:40px}#bot #mini{min-width:36px;min-height:40px;padding:0;font-size:12px;color:var(--sub)}
+/* たたむと、再生の行だけになる */
+.mini .sr,.mini .sk,.mini .spd{display:none}.mini #bot{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+.spd{display:flex;gap:5px;justify-content:center;align-items:center}#pre{padding-top:4px}#bot .spd button{border-color:var(--line);background:var(--bg);min-height:32px;padding:1px 8px;font-size:13px}#bot #slow,#bot #fast{font-size:17px;width:46px}#rate{min-width:98px;font-weight:600;font-variant-numeric:tabular-nums}#bot #pre button{flex:1;min-width:0;padding:1px 0}#bot #pre button.on{border-color:var(--ac)}
+#bot #modes button{min-width:112px}#bot #modes button.on{border-color:var(--ac)}
+#bot #play{width:44px;height:44px;min-width:44px;flex:none;border-radius:50%;background:var(--ac);color:var(--on);padding:0;display:grid;place-items:center}
+#play svg{width:20px;height:20px;fill:currentColor}
 /* 縦書きは右から左へ読むので、操作の左右も合わせる */
-.tate .ctl,.tate .tm{flex-direction:row-reverse}.tate #seek{direction:rtl}
+.tate .ctl,.tate .sk{flex-direction:row-reverse}.tate #seek{direction:rtl}
 @media(max-width:480px){#bt{display:none}#top{justify-content:space-between;gap:2px}}
 .sheet{position:fixed;inset:0;z-index:9;background:#0007;display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--bg);width:100%;max-width:620px;max-height:82%;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
@@ -61,10 +63,11 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
  <div id="mid"><video id="vi" playsinline webkit-playsinline preload="auto" aria-label="動画"></video><button id="full" hidden>全画面</button><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="toast" role="status" hidden></div></div>
- <div id="bot"><div class="sr"><div id="sec"></div><button id="bm" aria-pressed="false">しおりを付ける</button></div><input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="この章の再生位置">
-  <div class="tm"><span id="t0"></span><span id="t1"></span><span id="t2"></span></div>
-  <div class="ctl"><button id="b10">10秒戻る</button><button id="prev">前の文</button><button id="play" aria-label="再生"></button><button id="next">次の文</button><button id="f10">10秒進む</button></div>
-  <div class="spd" role="group" aria-label="再生の速さ"><button id="slow" aria-label="遅くする">−</button><button id="rate" aria-expanded="false"></button><button id="fast" aria-label="速くする">+</button></div><div class="spd" id="pre" hidden></div><div class="spd" id="modes" hidden><button id="rep"></button><button id="shuf"></button></div></div>
+ <div id="bot"><div class="sr"><div id="sec"></div><span id="t1"></span><button id="bm" aria-pressed="false">しおりを付ける</button></div>
+  <div class="sk"><span id="t0"></span><input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="この章の再生位置"><span id="t2"></span></div>
+  <div class="rw"><div class="cr"><div class="ctl"><button id="b10" aria-label="10秒戻る">−10秒</button><button id="prev">前の文</button><button id="play" aria-label="再生"></button><button id="next">次の文</button><button id="f10" aria-label="10秒進む">+10秒</button></div><button id="mini"></button></div>
+  <div class="spd" role="group" aria-label="再生の速さ"><button id="slow" aria-label="遅くする">−</button><button id="rate" aria-expanded="false"></button><button id="fast" aria-label="速くする">+</button></div><div class="spd" id="modes" hidden><button id="rep"></button><button id="shuf"></button></div></div>
+  <div class="spd" id="pre" hidden></div></div>
 </div>
 <div class="sheet" id="toc" hidden><div role="dialog" aria-label="目次"><div class="hd"><h2>目次</h2><button data-x>閉じる</button></div><ul class="list" id="tl"></ul></div></div>
 <div class="sheet" id="bms" hidden><div role="dialog" aria-label="しおり"><div class="hd"><h2 id="bh">しおり</h2><button data-x>閉じる</button></div><ul class="list" id="bl"></ul><p class="sub" id="bn">しおりはまだありません。残したいところで「しおりを付ける」を押してください。</p></div></div>
@@ -127,7 +130,7 @@ document.querySelectorAll(".sheet").forEach(s=>s.onclick=e=>{if(e.target===s||e.
 let tt;function toast(x){$("toast").textContent=x;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,4500)}
 
 /* ── 本棚 ── */
-async function lib(){pause();store();B=null;D=load();Object.assign(S,D.settings||{});theme();$("rd").hidden=true;$("lib").hidden=false;au.removeAttribute("src");au.load();srcNow="";dropAudio();
+async function lib(){pause();store();B=null;D=load();Object.assign(S,D.settings||{});theme();mini();$("rd").hidden=true;$("lib").hidden=false;au.removeAttribute("src");au.load();srcNow="";dropAudio();
   let names=[...mem.keys()],kept=true;try{names=[...new Set([...await store_("readonly",s=>s.getAllKeys()),...names])]}catch(e){kept=false}
   const u=$("books");u.textContent="";u.hidden=!names.length;for(const n of names){const li=mk("li","bk"),x=mk("button","",n),p=(D.pos||{})[n],d=mk("button","","外す");
     if(p)x.append(mk("small","",`${p.sec||""} ${p.pct}%まで`));x.onclick=run(()=>open(n));d.setAttribute("aria-label",n+"を本棚から外す");let sure=0;
@@ -307,7 +310,7 @@ function style(){const v=vertical();document.body.classList.toggle("tate",v);con
   const o=root.getElementById("own");if(!o)return;
   /* 中央読み: 最初と最後の文も中央に来るよう、前後に余白を足す */
   const gap=S.at==="center"&&!B?.plain?Math.round((v?box.clientWidth:box.clientHeight)*.45):0;
-  o.textContent=`.reader-page{display:block;box-sizing:border-box;padding:${v?`22px ${gap||20}px`:`${gap||22}px 20px`};font-size:${S.size}px;line-height:1.9;text-align:justify;font-family:"Hiragino Mincho ProN","YuMincho","Noto Serif CJK JP",serif;color:var(--ink);overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+  o.textContent=`.reader-page{display:block;box-sizing:border-box;padding:${v?`14px ${gap||18}px`:`${gap||14}px 18px`};font-size:${S.size}px;line-height:1.9;text-align:justify;font-family:"Hiragino Mincho ProN","YuMincho","Noto Serif CJK JP",serif;color:var(--ink);overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 .reader-page *{color:inherit!important;writing-mode:inherit!important}.reader-page p{line-height:1.9!important}.reader-page .tcy{text-combine-upright:all}
 .reader-page img,.reader-page svg{max-width:100%;max-height:90vh}
 .reader-nav{display:block;font:15px/1.4 sans-serif;padding:12px;margin:16px;border:1px solid var(--line);border-radius:10px;background:var(--bar)}
@@ -442,6 +445,10 @@ function showMarks(){const n=marks().length;$("bh").textContent="しおり"+(n?`
     g.append(mk("small","",title(m.k)+"・"+tm(B.sum[m.k])));g.onclick=()=>{$("bms").hidden=true;follow=true;want=true;go(m.k).catch(fail)};
     li.append(g);u.append(li)}}
 $("bBm").onclick=()=>{showMarks();$("bms").hidden=false};
+
+/* ── 操作部分をたたむ ── */
+function mini(){document.body.classList.toggle("mini",!!S.mini);$("mini").textContent=S.mini?"▲":"▼";$("mini").setAttribute("aria-label",S.mini?"操作を全部出す":"操作をたたむ");$("mini").setAttribute("aria-expanded",!S.mini)}
+$("mini").onclick=()=>{S.mini=!S.mini;mini();save({settings:S});if(B){style();if(follow)reveal(true)}};
 
 /* ── 設定 ── */
 function theme(){document.documentElement.dataset.skin=S.theme;icon()}
