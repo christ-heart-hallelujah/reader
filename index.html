@@ -25,6 +25,9 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 #logo{display:block;width:72px;height:72px;border-radius:16px;margin-bottom:12px}h1{font-size:20px;margin:0 0 4px}h2{font-size:17px;margin:0}
 .list{list-style:none;margin:14px 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .list li+li{border-top:1px solid var(--line)}.list button{display:block;width:100%;border:0;border-radius:0;text-align:left;white-space:normal;padding:11px 14px;overflow-wrap:anywhere;box-shadow:none}
+.sh{display:flex;gap:8px;margin:14px 0 -6px;justify-content:flex-end}.sh[hidden]{display:none}.sh button{font-size:14px;min-height:38px;padding:4px 12px}.sh .on{border-color:var(--ac);color:var(--ac);font-weight:600}
+.ar{display:flex;align-items:center;gap:6px;padding:5px 8px 5px 2px;background:var(--bg)}.ar b{flex:1;min-width:0;font-weight:400;overflow-wrap:anywhere;line-height:1.4}.list .ar button{flex:none;width:44px;min-height:44px;padding:0;text-align:center;border:1px solid var(--line);border-radius:10px}.ar button:disabled{opacity:.35}
+.ar .h{flex:none;width:40px;min-height:44px;display:grid;place-items:center;font-size:24px;color:var(--sub);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.ar.drag{background:var(--bar);box-shadow:0 2px 12px #0005;position:relative;z-index:2}
 .bk{display:flex}.list .bk button:first-child{flex:1;min-width:0}.list .bk button+button{width:auto;flex:none;color:var(--sub);font-size:14px}
 .list small{display:block;color:var(--sub);font-size:13px;font-weight:400}
 #rd{position:fixed;inset:0;display:flex;flex-direction:column}
@@ -66,8 +69,8 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style></head><body>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.7<br>(2027年1月1日)</p></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
-<ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p></div>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.9<br>(2027年1月1日)</p></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
+<div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
  <div id="mid"><video id="vi" playsinline webkit-playsinline preload="auto" aria-label="動画"></video><button id="full" hidden>全画面</button><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="toast" role="status" hidden></div></div>
@@ -141,22 +144,48 @@ let tt;function toast(x){$("toast").textContent=x;$("toast").hidden=false;clearT
 /* ── 本棚 ── */
 async function lib(){pause();store();B=null;D=load();Object.assign(S,D.settings||{});theme();mini();$("rd").hidden=true;$("lib").hidden=false;au.removeAttribute("src");au.load();srcNow="";dropAudio();
   let names=[...mem.keys()],kept=true;try{names=[...new Set([...await store_("readonly",s=>s.getAllKeys()),...names])]}catch(e){kept=false}
-  const u=$("books");u.textContent="";u.hidden=!names.length;for(const n of names){const li=mk("li","bk"),x=mk("button","",n),p=(D.pos||{})[n],d=mk("button","","外す");
+  const u=$("books");u.textContent="";u.hidden=!names.length;for(const n of ranked(names)){const li=mk("li","bk"),x=mk("button","",n),p=(D.pos||{})[n],d=mk("button","","外す");
     if(p)x.append(mk("small","",`${p.sec||""} ${p.pct}%まで`));x.onclick=run(()=>open(n));d.setAttribute("aria-label",n+"を本棚から外す");let sure=0;
     d.onclick=run(async()=>{if(!sure){sure=1;d.textContent="本当に外す";setTimeout(()=>{sure=0;d.textContent="外す"},3000);return}mem.delete(n);try{await store_("readwrite",s=>s.delete(n))}catch(e){}await lib()});li.append(x,d);u.append(li)}
-  $("fold").textContent="本はこの端末の中だけで読み込み、どこにも送信しません。"+(kept?"":"この環境では本を保存できないため、開くたびに本を選んでください。")}
+  $("fold").textContent="本はこの端末の中だけで読み込み、どこにも送信しません。"+(kept?"":"この環境では本を保存できないため、開くたびに本を選んでください。");shelf(names)}
 $("add").onclick=()=>{$("file").value="";$("file").click()};
-$("file").onchange=run(async()=>{const fs=[...$("file").files];if(!fs.length)return;const many=fs.length>1&&fs.every(f=>SOUND.test(f.name));if(many)fs.sort((a,b)=>a.name.localeCompare(b.name,"ja",{numeric:true}));const f=fs[0];
-  await bring(many?`${base(f.name)} ほか${fs.length-1}件`:f.name,many?fs.map(f=>({p:f.name,f})):f)});
+$("file").onchange=run(()=>take([...$("file").files]));
+async function take(fs){if(!fs.length)return;if(fs.length>1&&!fs.every(f=>SOUND.test(f.name))){   /* 本が何冊もあるときは、開かずに本棚へ並べる */
+    let no=0;for(const f of fs){mem.set(f.name,f);try{await store_("readwrite",s=>s.put({name:f.name,file:f}));mem.delete(f.name)}catch(e){no++}}await lib();toast(`${fs.length}冊を本棚に入れました。`+(no?"空き容量が足りず、保存できなかった本は次に開くときにもう一度選んでください。":""));return}
+  const many=fs.length>1&&fs.every(f=>SOUND.test(f.name));if(many)fs.sort((a,b)=>a.name.localeCompare(b.name,"ja",{numeric:true}));const f=fs[0];
+  await bring(many?`${base(f.name)} ほか${fs.length-1}件`:f.name,many?fs.map(f=>({p:f.name,f})):f)}
 async function bring(name,data){mem.set(name,data);await open(name);
   try{navigator.storage?.persist?.().catch(()=>{});await store_("readwrite",s=>s.put(Array.isArray(data)?{name,files:data}:{name,file:data}))}catch(e){console.warn(e);toast("本を保存できませんでした。次に開くときは、もう一度選んでください。")}
   /* 保存できたら、選んだファイルの一時的な控えではなく、保存したほうを使う */
   const r=await store_("readonly",s=>s.get(name)).catch(()=>null);if(r&&(Array.isArray(data)?r.files?.length===data.length:r.file?.size===data.size)){mem.delete(name);if(B?.name===name)heal().catch(()=>{})}}
 /* フォルダごと: 音声・動画のリストか、ZIPにしていないデイジー図書 */
 $("addDir").onclick=()=>{$("dir").value="";$("dir").click()};
-$("dir").onchange=run(async()=>{let fs=[...$("dir").files].map(f=>({p:f.webkitRelativePath||f.name,f})).filter(x=>!x.p.split("/").some(s=>s.startsWith(".")));if(!fs.length)throw new Error("フォルダの中にファイルが見つかりませんでした。\nフォルダを選べないときは、「本を開く」で中のファイルをまとめて選んでください。");
-  if(!fs.some(x=>/(^|\/)ncc\.html?$|\.opf$/i.test(x.p)))fs=fs.filter(x=>SOUND.test(x.p));if(!fs.length)throw new Error("このフォルダには、再生できる音声やデイジー図書がありません。EPUBは「本を開く」から選んでください。");await bring(fs[0].p.split("/")[0]||"フォルダ",fs)});
+$("dir").onchange=run(()=>takeDir([...$("dir").files].map(f=>({p:f.webkitRelativePath||f.name,f}))));
+async function takeDir(fs){fs=fs.filter(x=>!x.p.split("/").some(s=>s.startsWith(".")));if(!fs.length)throw new Error("フォルダの中にファイルが見つかりませんでした。\nフォルダを選べないときは、「本を開く」で中のファイルをまとめて選んでください。");
+  if(!fs.some(x=>/(^|\/)ncc\.html?$|\.opf$/i.test(x.p)))fs=fs.filter(x=>SOUND.test(x.p));if(!fs.length)throw new Error("このフォルダには、再生できる音声やデイジー図書がありません。EPUBは「本を開く」から選んでください。"); await bring(fs[0].p.split("/")[0]||"フォルダ",fs)}
 $("bLib").onclick=run(lib);
+/* 本棚の並び。順番を決めたあとに入れた本は、いちばん上に出す */
+let arranging=false;
+function ranked(L,key=x=>x){const m=new Map((D.shelf?.list||[]).map((n,i)=>[n,i]));return m.size?L.map(x=>[m.get(key(x))??-1,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]):L}
+function shelf(names){const h=$("sh"),L=ranked(names),n=L.length;h.textContent="";h.hidden=n<2;if(n<2)arranging=false;if(h.hidden)return;
+  const set=l=>{D.shelf={list:l};save({shelf:{list:l}});shelf(names)},t=mk("button",arranging?"on":"",arranging?"完了":"並べ替え");t.id="arr";t.onclick=run(()=>{arranging=!arranging;return arranging?shelf(names):lib()});
+  if(arranging){const z=mk("button","","名前順にする");z.onclick=()=>set([...L].sort((a,b)=>a.localeCompare(b,"ja",{numeric:true})));h.append(z)}h.append(t);if(!arranging)return;
+  const u=$("books"),go=(a,b)=>{if(b<0||b>=n||a===b)return;const l=[...L];l.splice(b,0,...l.splice(a,1));set(l)};u.textContent="";
+  L.forEach((x,k)=>{const li=mk("li","ar"),g=mk("span","h","≡"),a=mk("button","","↑"),z=mk("button","","↓");g.setAttribute("aria-hidden","true");a.setAttribute("aria-label",x+"を上へ");z.setAttribute("aria-label",x+"を下へ");a.disabled=!k;z.disabled=k===n-1;a.onclick=()=>go(k,k-1);z.onclick=()=>go(k,k+1);grab(li,g,go,document.scrollingElement);li.append(g,mk("b","",x),a,z);u.append(li)})}
+/* ── ドラッグ&ドロップ ── */
+/* フォルダも中までたどる。[{p:パス,f:ファイル}] を返す */
+async function dropped(dt){const es=[...dt.items||[]].filter(x=>x.kind==="file").map(x=>x.webkitGetAsEntry?.()),plain=[...dt.files];if(!es.some(e=>e?.isDirectory))return{list:plain.map(f=>({p:f.name,f})),dir:""};
+  const o=[],walk=async(e,p)=>{if(!e||e.name.startsWith("."))return;p+=e.name;if(e.isFile)return void o.push({p,f:await new Promise((a,b)=>e.file(a,b))});const r=e.createReader();for(;;){const a=await new Promise((a,b)=>r.readEntries(a,b));if(!a.length)break;for(const x of a)await walk(x,p+"/")}};
+  for(const e of es)await walk(e,"");return{list:o,dir:es.find(e=>e?.isDirectory).name}}
+function dropZone(ok,label,act){const v=document.createElement("div");v.id="dropv";v.hidden=true;v.style.cssText="position:fixed;inset:10px;z-index:99;place-items:center;text-align:center;white-space:pre-line;padding:20px;border:3px dashed var(--ac);border-radius:18px;background:var(--bg);color:var(--ink);opacity:.94;font-size:19px;font-weight:600;line-height:1.6;pointer-events:none";document.body.append(v);let t;
+  const off=()=>{clearTimeout(t);v.hidden=true;v.style.display="none"},has=e=>[...e.dataTransfer?.types||[]].includes("Files");off();
+  for(const n of["dragenter","dragover"])addEventListener(n,e=>{if(!has(e))return;e.preventDefault();const k=ok(e);e.dataTransfer.dropEffect=k?"copy":"none";clearTimeout(t);if(!k)return off();v.textContent=label(e);v.hidden=false;v.style.display="grid";t=setTimeout(off,1500)});
+  addEventListener("dragleave",e=>{if(!e.relatedTarget&&has(e)){clearTimeout(t);t=setTimeout(off,120)}});
+  addEventListener("drop",e=>{if(!has(e))return;e.preventDefault();off();if(ok(e))act(dropped(e.dataTransfer),e)})}
+let taking=false;
+dropZone(()=>!taking,()=>"ここに放すと開きます\nEPUB・デイジー・音声・動画",run(async p=>{taking=true;try{const{list,dir}=await p;if(!list.length)throw new Error("ファイルを受け取れませんでした。「ファイル」アプリからドラッグするか、ボタンで選んでください。");
+  const fs=list.map(x=>x.f).filter(f=>/\.(epub|zip)$/i.test(f.name)||SOUND.test(f.name));if(!dir&&!fs.length)throw new Error("開けない種類のファイルです。\n"+list[0].f.name+"\n\n開けるのは、EPUB・デイジー図書のZIP・音声・動画です。");if(!$("rd").hidden)await lib();
+  const bk=fs.filter(f=>/\.(epub|zip)$/i.test(f.name));await(dir&&!bk.length||list.some(x=>/(^|\/)ncc\.html?$|\.opf$/i.test(x.p))?takeDir(list):take(bk.length?bk:fs))}finally{taking=false}}));
 
 /* ── EPUBの解析 ── */
 const clock=s=>{if(!s)return null;s=s.trim().replace(/^(npt|smpte[^=]*)=/i,"");if(s.includes(":"))return s.split(":").reduce((a,x)=>a*60+parseFloat(x),0);const n=parseFloat(s);return/ms$/.test(s)?n/1000:/min$/.test(s)?n*60:/h$/.test(s)?n*3600:n};
@@ -224,10 +253,10 @@ function arrange(list){const c=B.clips[cur];B.clips=list;cur=list.indexOf(c);B.a
 function keepOrder(){(D.order??={})[B.name]=B.clips.map(c=>c.src);save({order:{[B.name]:D.order[B.name]}})}
 function moveTo(a,b){if(b<0||b>=B.clips.length||a===b)return;const l=[...B.clips];l.splice(b,0,...l.splice(a,1));arrange(l);keepOrder()}
 /* つまんでいる行は DOM に残したまま見た目だけ動かす(途中で入れ替えると、指の動きが届かなくなるため) */
-function grab(li,h){h.onpointerdown=e=>{if(e.button)return;e.preventDefault();const id=e.pointerId,all=[...li.parentNode.children],a=all.indexOf(li),H=li.offsetHeight,y0=e.clientY,s0=box.scrollTop;let y=y0,b=a;li.classList.add("drag");
-    const place=()=>{const d=Math.max(-a*H,Math.min((all.length-1-a)*H,y-y0+box.scrollTop-s0));b=Math.round(a+d/H);li.style.transform=`translateY(${d}px)`;all.forEach((x,k)=>{if(x!==li)x.style.transform=k>a&&k<=b?`translateY(${-H}px)`:k<a&&k>=b?`translateY(${H}px)`:""})},
-      t=setInterval(()=>{const o=box.getBoundingClientRect(),d=y<o.top+50?-9:y>o.bottom-50?9:0;if(d){box.scrollTop+=d;place()}},16),
-      move=e=>{if(e.pointerId===id){y=e.clientY;place()}},end=e=>{if(e.pointerId!==id)return;clearInterval(t);removeEventListener("pointermove",move);removeEventListener("pointerup",end);removeEventListener("pointercancel",end);li.classList.remove("drag");all.forEach(x=>x.style.transform="");if(e.type==="pointerup")moveTo(a,b)};
+function grab(li,h,done=moveTo,sc=box){h.onpointerdown=e=>{if(e.button)return;e.preventDefault();const id=e.pointerId,all=[...li.parentNode.children],a=all.indexOf(li),H=li.offsetHeight,y0=e.clientY,s0=sc.scrollTop,T=all.map(x=>x.offsetTop),G=all.map(x=>x.offsetHeight),N=all.length-1;let y=y0,b=a;li.classList.add("drag");
+    const place=()=>{const d=Math.max(T[0]-T[a],Math.min(T[N]+G[N]-T[a]-H,y-y0+sc.scrollTop-s0));b=a;while(b<N&&T[a]+H+d>T[b+1]+G[b+1]/2)b++;while(b>0&&T[a]+d<T[b-1]+G[b-1]/2)b--;li.style.transform=`translateY(${d}px)`;all.forEach((x,k)=>{if(x!==li)x.style.transform=k>a&&k<=b?`translateY(${-H}px)`:k<a&&k>=b?`translateY(${H}px)`:""})},
+      t=setInterval(()=>{const o=sc===box?box.getBoundingClientRect():{top:0,bottom:innerHeight},d=y<o.top+50?-9:y>o.bottom-50?9:0;if(d){sc.scrollTop+=d;place()}},16),
+      move=e=>{if(e.pointerId===id){y=e.clientY;place()}},end=e=>{if(e.pointerId!==id)return;clearInterval(t);removeEventListener("pointermove",move);removeEventListener("pointerup",end);removeEventListener("pointercancel",end);li.classList.remove("drag");all.forEach(x=>x.style.transform="");if(e.type==="pointerup")done(a,b)};
     addEventListener("pointermove",move);addEventListener("pointerup",end);addEventListener("pointercancel",end)}}
 function view(keep){const top=box.scrollTop;doc=null;chunk=-1;hl=null;root.textContent="";const st=document.createElement("style");st.id="own";const s2=document.createElement("style");
   s2.textContent=`.reader-page{font-family:inherit;text-align:left}h2{font-size:1.15em;line-height:1.5;margin:0 0 12px}h3{font-size:.85em;margin:22px 0 6px;color:var(--sub)!important}.l{list-style:none;margin:0;padding:0}.l li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
