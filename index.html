@@ -79,7 +79,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style></head><body>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.19<br>(2027年1月2日)</p></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.20<br>(2027年1月2日)</p></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
 <div id="tabs" role="group" aria-label="種類" hidden></div><div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">ファイルを開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden> <button id="bKeep" style="margin-top:8px">しおりの控え</button><input type="file" id="kf" accept=".json,application/json" hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button><button id="rib" aria-label="ここにしおりを付ける"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20.5l-6-4.6-6 4.6V4.5a1 1 0 0 1 1-1z"/></svg></button></div>
@@ -134,16 +134,51 @@ class Zip{
 /* 音声ファイルをそのまま並べたもの */
 class Pack{constructor(fs){this.m=new Map(fs.map(x=>x.f?[x.p,x.f]:[x.name,x]))}async blob(n,type){const f=this.m.get(n);if(!f)throw new Error("音声ファイルが見つかりません:"+n);return f.slice(0,f.size,type||f.type)}}
 
+const BR={1:[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],2:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]},SR={3:[44100,48000,32000],2:[22050,24000,16000],0:[11025,12000,8000]},EPS=.002;
+function header(d,p){if(p+4>d.length||d[p]!==255||(d[p+1]&0xE0)!==0xE0)return null;const ver=d[p+1]>>3&3,bi=d[p+2]>>4,ri=d[p+2]>>2&3;if(ver===1||(d[p+1]>>1&3)!==1||!bi||bi===15||ri===3)return null;
+  const rate=SR[ver][ri],kbps=BR[ver===3?1:2][bi],mono=d[p+3]>>6===3;return{ver,rate,mono,kbps,key:ver+"|"+rate+"|"+mono,size:Math.floor((ver===3?144:72)*kbps*1000/rate)+(d[p+2]>>1&1),head:4+(d[p+1]&1?0:2),side:ver===3?(mono?17:32):(mono?9:17)}}
+const cat=a=>{let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length}return o};
+const tag4=(d,p)=>String.fromCharCode(d[p],d[p+1],d[p+2],d[p+3]);
+class Mp3{constructor(d){this.d=d;this.fr=[];this.f=null;this.kb=new Set();let p=0;const n=d.length;if(d[0]===0x49&&d[1]===0x44&&d[2]===0x33)p=10+(d[6]<<21|d[7]<<14|d[8]<<7|d[9]);
+    while(p+4<=n){const h=header(d,p);let ok=h&&p+h.size<=n&&(!this.f||h.key===this.f.key);if(ok&&!this.fr.length){const q=p+h.size;ok=q+4>n||header(d,q)?.key===h.key}
+      if(!ok){p=d.indexOf(255,p+1);if(p<0)break;continue}const s=p+h.head,first=!this.f;if(first)this.f=h;if(first&&(/Xing|Info/.test(tag4(d,p+4+h.side))||tag4(d,p+36)==="VBRI")){p+=h.size;continue}
+      this.fr.push([p,h.size,s+h.side,h.ver===3?d[s]<<1|d[s+1]>>7:d[s]]);this.kb.add(h.kbps);p+=h.size}
+    this.fd=this.f?(this.f.ver===3?1152:576)/this.f.rate:0;this.dur=this.fr.length*this.fd}
+  label(){if(!this.f)return"音声なし";const k=[...this.kb].sort((a,b)=>a-b);return`${this.f.rate/1000} kHz・${this.f.mono?"モノラル":"ステレオ"}・${k.length<3?k.join("/"):"可変"} kbps`}
+  at(t){return Math.max(0,Math.min(this.fr.length,Math.round(t/this.fd)))}
+  tail(i){const need=this.fr[i][3];if(!need)return new Uint8Array(0);let a=[],n=0;for(let k=i-1;k>=0&&n<need;k--){const[p,s,m]=this.fr[k];a.unshift(this.d.subarray(m,p+s));n+=p+s-m}const c=cat(a),o=new Uint8Array(need);o.set(c.subarray(Math.max(0,c.length-need)),Math.max(0,need-c.length));return o}}
+function silent(src,count,tail=new Uint8Array(0)){const p=src.fr[0][0],h=header(src.d,p),hd=src.d.slice(p,p+4);const size=h.size-(hd[2]>>1&1);hd[1]|=1;hd[2]&=0xFD;const cap=size-4-h.side;count=Math.max(count,Math.ceil(tail.length/cap));if(!count)return[];
+  const body=new Uint8Array(cap*count);body.set(tail,body.length-tail.length);const lim=h.ver===3?511:255,out=[];for(let k=0;k<count;k++){const back=tail.length?Math.min(k*cap,lim):0,f=new Uint8Array(size);f.set(hd);if(h.ver===3){f[4]=back>>1;f[5]=(back&1)<<7}else f[4]=back;f.set(body.subarray(k*cap,(k+1)*cap),4+h.side);f.fill_=(k+1)*cap<=body.length-tail.length;out.push(f)}return out}
+/* parts: {src,i,j} か {quiet:src,n}。つなぎ目の音が崩れないよう、参照データを無音フレームに載せる */
+function assemble(parts){const fr=[],cnt=[];let prev=null;for(const x of parts){if(x.quiet){const f=silent(x.quiet,x.n);fr.push(...f);cnt.push(f.length);prev=null;continue}const{src,i,j}=x;if(i>=j){cnt.push(0);continue}let f=[];
+    if(!(prev&&prev.src===src&&prev.j===i)){const t=src.tail(i);if(t.length)f=silent(src,0,t)}for(let k=i;k<j;k++){const[p,s]=src.fr[k];f.push(src.d.subarray(p,p+s))}for(const y of f)fr.push(y);cnt.push(f.length);prev={src,j}}return[finish(fr),cnt]}
+/* ビットレートが一定のMP3は、再生する側が「何バイト目か」から時刻を出す。無音のフレームで端数を合わせ、後ろほど位置がずれるのを防ぐ */
+function even(fr){const h=header(fr[0],0),x=(h.ver===3?144:72)*h.kbps*1000/h.rate;let n=0;return fr.map((f,k)=>{if(f.fill_&&n+f.length+1<=x*(k+1)+.5){const g=new Uint8Array(f.length+1);g.set(f);g[2]|=2;f=g}n+=f.length;return f})}
+function finish(fr){if(!fr.length)return new Uint8Array(0);if(new Set(fr.map(f=>header(f,0).kbps)).size===1)return cat(even(fr));const f0=fr[0],h=header(f0,0),T=BR[h.ver===3?1:2];let bi=1,size;for(;bi<15;bi++){size=Math.floor((h.ver===3?144:72)*T[bi]*1000/h.rate);if(size>=4+h.side+120)break}
+  const x=new Uint8Array(size);x.set([f0[0],f0[1]|1,bi<<4|(f0[2]&0x0C),f0[3]]);let total=size;const at=[];for(const f of fr){at.push(total);total+=f.length}const v=new DataView(x.buffer),o=4+h.side;x.set([88,105,110,103],o);v.setUint32(o+4,7);v.setUint32(o+8,fr.length);v.setUint32(o+12,total);for(let k=0;k<100;k++)x[o+16+k]=Math.min(255,Math.floor(at[Math.floor(k*fr.length/100)]*256/total));return cat([x,...fr])}
+/* 文の間の無音(本ごとの設定): 再生する直前に、文のあとへ無音を挟んだ音声を組み立てて、止めずに流す。
+   止めて鳴らし直すと、iPhoneやイヤホンで次の文の頭が途切れるため。本の音声は書き換えない */
+function padded(d,clips,sec){const s=new Mp3(d),n=s.fr.length;if(!n)return null;const q=Math.max(8,Math.round(sec/s.fd)),C=new Map();for(const c of clips)if(c.e-c.b>.05&&c.e<1e8){const f=s.dur-c.e<=.1?n:s.at(c.e);if(!C.has(f))C.set(f,c.e)}
+  const K=[...C].sort((a,b)=>a[0]-b[0]);if(!K.length)return null;const fr=[];let p=0;const put=j=>{for(;p<j;p++){const[a,z]=s.fr[p];fr.push(s.d.subarray(a,a+z))}};for(const[f]of K){put(f);fr.push(...silent(s,q,f<n?s.tail(f):undefined))}put(n);
+  return{data:finish(fr),map:{u:K.map(x=>x[1]),d:q*s.fd}}}
+const padMap=()=>urls.get(srcNow)?.map;
+/* 長さを変えたら組み立て直して、同じ所から続ける */
+function regap(){if(!B||B.plain)return;const t=nowAt(),k=cur;srcNow="";dropAudio();return go(k,t)}
+/* 無音は聴いている速さで指定の秒数になるよう、速さの分だけ長く作る。速さを変えたら、少し待って作り直す */
+const gapKey=src=>/\.mp3$/i.test(src)?gapOf()*S.rate:0;let staleT;
+function restale(){clearTimeout(staleT);if(!gapOf())return;const b=B;staleT=setTimeout(()=>{const o=urls.get(srcNow);if(B===b&&o&&o.gap!==gapKey(srcNow))regap().catch(fail)},700)}
+
 /* ── 音声(1個ずつ取り出し、次の分も先に用意する) ── */
 const urls=new Map(),TYPE={mp3:"audio/mpeg",wav:"audio/wav",m4b:"audio/mp4",flac:"audio/flac",m4a:"audio/mp4",mp4:"audio/mp4",aac:"audio/aac",ogg:"audio/ogg",opus:"audio/ogg",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",gif:"image/gif",webp:"image/webp",svg:"image/svg+xml"};
 const typeOf=n=>B?.plain&&MOVIE.test(n)?(/mov$/i.test(n)?"video/quicktime":"video/mp4"):TYPE[n.split(".").pop().toLowerCase()]||"";
-function audio(src){let o=urls.get(src);if(o){urls.delete(src);urls.set(src,o);return o}
-  o={url:null,p:null};const b=B;o.p=b.zip.blob(src,typeOf(src)).then(async x=>{if(!x.size)throw new Error("empty");if(x.size<4e7)x=new Blob([await x.arrayBuffer()],{type:x.type});   /* 先に全部読んでおく */
+function audio(src){let o=urls.get(src);if(o&&o.gap!==gapKey(src)&&src!==srcNow){if(o.url)URL.revokeObjectURL(o.url);urls.delete(src);o=null}if(o){urls.delete(src);urls.set(src,o);return o}
+  o={url:null,p:null,gap:gapKey(src)};const b=B;o.p=b.zip.blob(src,typeOf(src)).then(async x=>{if(!x.size)throw new Error("empty");if(x.size<4e7)x=new Blob([await x.arrayBuffer()],{type:x.type});   /* 先に全部読んでおく */
+    if(o.gap&&x.size<4e7)try{const g=padded(new Uint8Array(await x.arrayBuffer()),b.clips.filter(c=>c.src===src),o.gap);if(g){x=new Blob([g.data],{type:x.type});o.map=g.map}}catch(e){console.warn("無音",e)}
     return o.url=URL.createObjectURL(x)});o.p.catch(()=>{if(urls.get(src)===o)urls.delete(src)});urls.set(src,o);
   for(const[k,v]of urls){if(urls.size<=4)break;if(k!==srcNow&&k!==src){if(v.url)URL.revokeObjectURL(v.url);urls.delete(k)}}return o}
 function dropAudio(){for(const v of urls.values())if(v.url)URL.revokeObjectURL(v.url);urls.clear()}
 let wait=false;
-function setAudio(src){srcNow=src;const o=audio(src);if(o.url){wait=false;au.src=o.url;au.load();return}
+function setAudio(src){srcNow="";const o=audio(src);srcNow=src;if(o.url){wait=false;au.src=o.url;au.load();return}
   wait=true;au.removeAttribute("src");au.load();   /* タップした瞬間に load しておくと、iPhoneでも後から再生を始められる */
   o.p.then(u=>{if(srcNow!==src)return;wait=false;au.src=u;au.load();if(want)start()},e=>{if(srcNow!==src)return;wait=false;broken(e?.message==="empty",e)})}
 function ahead(){if(B.plain){const n=peek();if(n!=null&&n!==cur&&!bad.has(B.clips[n].src))audio(B.clips[n].src);return}for(let k=cur+1;k<B.clips.length;k++){const s=B.clips[k].src;if(s!==srcNow){if(!bad.has(s))audio(s);return}}}
@@ -340,7 +375,7 @@ $("vi").onclick=()=>$("play").click();$("full").onclick=()=>{const v=$("vi");if(
 function label(s){const a=B.clips.map(c=>c.src.split("/").slice(0,-1)),f=a[0];let n=0;while(n<f.length&&a.every(x=>x[n]===f[n]))n++;const d=s.split("/").slice(n,-1);return(d.length?d.join(" / ")+" / ":"")+base(s)}
 /* 実際に読み込んだ長さのほうが正しいので合わせる */
 function fixLen(){if(!B?.plain||wrongSrc()||!isFinite(au.duration))return;const c=B.clips[cur];if(Math.abs(c.e-au.duration)<.3)return;c.e=au.duration;let s=0;B.sum=[0];for(const x of B.clips){s+=x.e<1e8?x.e:0;B.sum.push(s)}last="";info()}
-const wrongSrc=()=>B.clips[cur].src!==srcNow,nowAt=()=>pend??(wrongSrc()?0:au.currentTime);
+const wrongSrc=()=>B.clips[cur].src!==srcNow,nowAt=()=>pend??(wrongSrc()?0:tNow());
 const glob=m=>B.sum[m.k]+m.s,sorted=()=>marks().map(m=>({m,k:B.at.get(m.f)??Math.min(m.k,B.clips.length-1),s:m.s,t:m.t})).sort((a,b)=>a.k-b.k||a.s-b.s);
 /* ── 並べ替え ── */
 function arrange(list){const c=B.clips[cur];B.clips=list;cur=list.indexOf(c);B.at=new Map();B.sum=[0];let s=0;list.forEach((c,k)=>{B.at.set(c.doc+"#",k);B.at.set(c.doc,k);s+=c.e<1e8?c.e:0;B.sum.push(s)});
@@ -476,7 +511,7 @@ function reveal(force){const mid=S.at==="center";if(!hl||(!follow&&!force)||(!fo
   reveal.at=Date.now();const near=!force&&Math.abs(x)<r.w*1.5&&Math.abs(y)<r.h*1.5&&!matchMedia("(prefers-reduced-motion:reduce)").matches;box.scrollBy({left:x,top:y,behavior:near?"smooth":"auto"});away();clearTimeout(reveal.t);reveal.t=setTimeout(settle,near?700:60)}
 /* 読んでいる所が画面にあるか(長い文は、読み進んだ所で見る) */
 function inView(){const a=[...hl.getClientRects()],o=box.getBoundingClientRect(),v=vertical();if(!a.length)return true;const L=v?o.width:o.height,all=rel(),big=(v?all.r-all.l:all.b-all.t)>L-30;
-  let q=a[0];if(big&&B.clips[cur].src===srcNow){const c=B.clips[cur],z=x=>v?x.height:x.width,sum=a.reduce((n,x)=>n+z(x),0);let at=Math.max(0,Math.min(1,(au.currentTime-c.b)/(c.e-c.b)))*sum;for(const x of a){q=x;if((at-=z(x))<=0)break}}
+  let q=a[0];if(big&&B.clips[cur].src===srcNow){const c=B.clips[cur],z=x=>v?x.height:x.width,sum=a.reduce((n,x)=>n+z(x),0);let at=Math.max(0,Math.min(1,(tNow()-c.b)/(c.e-c.b)))*sum;for(const x of a){q=x;if((at-=z(x))<=0)break}}
   const s=v?q.left-o.left:q.top-o.top,e=v?q.right-o.left:q.bottom-o.top;return{ok:s>=-2&&e<=L+2,x:v?e-(L-26):0,y:v?0:s-26}}
 /* 動かしたはずなのに画面に出ていなければ、確実な方法で出す */
 function settle(){if(!B||B.plain||!hl||!follow||!hl.isConnected)return;const s=inView();if(s===true||s.ok)return;const p=spot();box.scrollLeft+=s.x;box.scrollTop+=s.y;if(Math.abs(spot()-p)<2)hl.scrollIntoView({block:"center",inline:"center"});away()}
@@ -508,7 +543,11 @@ $("bFind").onclick=()=>{$("find").hidden=false;$("q").focus()};
 
 /* ── 再生と同期 ── */
 let srcNow="",moved=0,still=0,lastT=-1,tries=0;
-/* 文の間の無音: 文が終わったら音を止めて待ち、次の文から続ける。長さは本ごとに覚える。rest は待っている間のタイマー */
+/* 本の時刻と、無音を挟んだ音声の時刻の変換。無音の間は、前の文の終わりの少し手前にいることにする */
+const cm=()=>typeof padMap==="function"?padMap():null;
+function tReal(t){const m=cm();if(!m)return t;let n=0;while(n<m.u.length&&m.u[n]<=t+.005)n++;return t+n*m.d}
+function tNow(){const r=au.currentTime,m=cm();if(!m)return r;let n=0;for(;n<m.u.length;n++){if(r<m.u[n]+n*m.d)return Math.min(r-n*m.d,m.u[n]-.03);if(r<m.u[n]+(n+1)*m.d)return m.u[n]-.03}return r-n*m.d}
+/* 文の間の無音: 長さは本ごとに覚える。MP3は無音を挟んで流し(HTML版)、ほかの形式は文が終わるたびに止めて待つ。rest は待っている間のタイマー */
 let rest=0;const GAPS=[0,.5,1,1.5,2,3,5],gapOf=()=>{const v=B&&!B.plain&&D.gap?.[B.name];return typeof v==="number"&&v>0&&v<=30?v:0},wake=()=>{clearTimeout(rest);rest=0};
 function breathe(k){wake();rest=setTimeout(()=>{rest=0;if(want&&B)go(k).catch(fail)},gapOf()*1000);au.pause()}
 async function go(k,at){wake();k=Math.max(0,Math.min(k,B.clips.length-1));const far=Math.abs(k-cur)>3;cur=k;if(B.plain)enter(k);const c=B.clips[k];
@@ -516,7 +555,7 @@ async function go(k,at){wake();k=Math.max(0,Math.min(k,B.clips.length-1));const 
   pend=at??c.b;goal=pend;moved=Date.now();still=0;tries=0;
   if(srcNow!==c.src)setAudio(c.src);else seek();
   if(want)start();info();await mark(far);last="";info();store()}
-function seek(){if(pend==null||au.readyState<1)return;const t=pend;pend=null;if(Math.abs(au.currentTime-t)>.03)au.currentTime=t;au.playbackRate=S.rate}
+function seek(){if(pend==null||au.readyState<1)return;const t=tReal(pend);pend=null;if(Math.abs(au.currentTime-t)>.03)au.currentTime=t;if(au.playbackRate!==S.rate)au.playbackRate=S.rate}
 au.onloadedmetadata=au.oncanplay=()=>{seek();fixLen();picture()};au.ondurationchange=fixLen;
 function start(){wake();want=true;au.defaultPlaybackRate=au.playbackRate=S.rate;const p=wait?null:au.play();if(p)p.catch(e=>{if(e.name==="NotAllowedError"){want=false;icon();toast("再生ボタンを押してください。")}});icon();session();cancelAnimationFrame(raf);loop()}
 function pause(){wake();want=false;au.pause();icon();store()}
@@ -527,16 +566,16 @@ function heal(drop){const b=B;return healing??=source(b.name,true).then(s=>{if(B
 function lost(e){console.warn(e);want=false;au.pause();icon();store();fail(new Error("本のファイルを読めなくなったため、止めました。\n「本棚」に戻って、もう一度この本を開いてください。続きから聴けます。それでも止まるときは、本を選び直してください。\n\n("+(e?.message||e)+")"))}
 let unread=null;
 function broken(empty,e){unread=e&&!empty?e:null;if(!B||!srcNow)return;const c=B.clips[cur],b=B;if(c.src!==srcNow)return;
-  if(!(typeof empty==="boolean"&&empty)&&(retried.get(c.src)||0)<1){const at=pend??(au.currentTime||c.b),s=c.src;retried.set(s,1);srcNow="";pend=at;heal(true).then(()=>{if(B===b&&B.clips[cur].src===s)return go(cur,at)}).catch(lost);return}
+  if(!(typeof empty==="boolean"&&empty)&&(retried.get(c.src)||0)<1){const at=pend??(tNow()||c.b),s=c.src;retried.set(s,1);srcNow="";pend=at;heal(true).then(()=>{if(B===b&&B.clips[cur].src===s)return go(cur,at)}).catch(lost);return}
   if(typeof unread!=="undefined"&&unread){lost(unread);return}
   bad.add(srcNow);srcNow="";
   toast(`音声ファイルが空か壊れています(${c.src.split("/").pop()})。`+(want?"次の文へ進みます。":""));if(want)skip()}
 au.onerror=()=>{if(!wait&&au.hasAttribute("src"))broken()};
 /* 画面が隠れている間は requestAnimationFrame が止まるので timeupdate でも進める */
-function sync(){if(rest){if(typeof sleep==="number"&&Date.now()>sleep){sleep=null;pause();toast("タイマーで止めました。")}return}if(!B||pend!=null||au.seeking||!srcNow||B.clips[cur].src!==srcNow)return;const t=au.currentTime,old=cur;let c=B.clips[cur];
+function sync(){if(rest){if(typeof sleep==="number"&&Date.now()>sleep){sleep=null;pause();toast("タイマーで止めました。")}return}if(!B||pend!=null||au.seeking||!srcNow||B.clips[cur].src!==srcNow)return;const t=tNow(),old=cur;let c=B.clips[cur];
   while(want&&!B.plain&&t>=c.e-.015){const n=B.clips[cur+1];if(!n){pause();break}
     if(sleep==="sec"&&B.marks.includes(cur+1)){sleep=null;pause();toast("章の終わりで止めました。");go(cur+1);return}
-    if(gapOf()&&c.e-c.b>.05){if(cur!==old)mark().catch(fail);info();breathe(cur+1);return}
+    if(gapOf()&&!cm()&&c.e-c.b>.05){if(cur!==old)mark().catch(fail);info();breathe(cur+1);return}
     if(n.src!==srcNow||Math.abs(n.b-c.e)>.05||t<n.b-.05){go(cur+1);return}
     cur++;c=n}
   if(cur!==old)mark().catch(fail);
@@ -544,10 +583,10 @@ function sync(){if(rest){if(typeof sleep==="number"&&Date.now()>sleep){sleep=nul
   info();if(want&&Date.now()-saved>5000){store();if(B)ahead()}}
 /* 移動の指示が無視された・勝手に止まった・進まない、のどれかなら立て直す */
 let goal=0;
-setInterval(()=>{if(!B||!want||!srcNow||wait||document.hidden)return;if(rest)return;const c=B.clips[cur],t=au.currentTime;if(c.src!==srcNow)return;
+setInterval(()=>{if(!B||!want||!srcNow||wait||document.hidden)return;if(rest)return;const c=B.clips[cur],raw=au.currentTime,t=tNow();if(c.src!==srcNow)return;
   const lost=pend==null&&!au.seeking&&t<c.b-.4;
-  if(!lost&&!au.paused&&t!==lastT){lastT=t;still=0;if(Date.now()-moved>3000)tries=0;return}
-  lastT=t;if(++still<(lost?1:au.paused?2:8))return;still=0;
+  if(!lost&&!au.paused&&raw!==lastT){lastT=raw;still=0;if(Date.now()-moved>3000)tries=0;return}
+  lastT=raw;if(++still<(lost?1:au.paused?2:8))return;still=0;
   if(++tries>4){tries=0;pause();toast("再生が進まなくなりました。もう一度、再生ボタンを押してください。");return}
   const to=lost||pend!=null?goal:Math.max(c.b,t);
   if(tries>2){pend=to;setAudio(srcNow)}else if(lost){pend=to;seek()}else if(pend!=null)seek();
@@ -555,7 +594,7 @@ setInterval(()=>{if(!B||!want||!srcNow||wait||document.hidden)return;if(rest)ret
 let raf;function loop(){sync();if(want)raf=requestAnimationFrame(loop)}
 au.ontimeupdate=sync;
 au.onended=()=>{if(!B||!want||rest)return;if(B.plain)return ended();let k=cur+1;while(k<B.clips.length&&B.clips[k].src===srcNow)k++;if(k>=B.clips.length)return pause();
-  if(sleep==="sec"&&B.marks.includes(k)){sleep=null;pause();toast("章の終わりで止めました。")}else if(gapOf())return breathe(k);go(k)};
+  if(sleep==="sec"&&B.marks.includes(k)){sleep=null;pause();toast("章の終わりで止めました。")}else if(gapOf()&&!cm())return breathe(k);go(k)};
 au.onpause=()=>{if(rest)return;if(want&&Date.now()-moved<2500&&!au.ended)return;if(want&&!au.ended&&!au.error&&pend==null&&au.readyState>2){want=false;icon();store()}};
 au.onplaying=()=>{retried.delete(srcNow);if(!want){want=true;icon();loop()}};
 for(const n of["loadedmetadata","canplay","durationchange","timeupdate","ended","pause","playing","error"])$("vi")["on"+n]=au["on"+n];
@@ -565,14 +604,14 @@ addEventListener("pagehide",()=>store(true));
 /* ── 表示の更新 ── */
 const section=()=>{let i=0;while(i+1<B.marks.length&&B.marks[i+1]<=cur)i++;return[B.marks[i],B.marks[i+1]??B.clips.length]};
 let sliding=false,last="";
-function here(){const c=B.clips[cur],t=pend??(srcNow===c.src?au.currentTime:c.b);return B.sum[cur]+Math.max(0,Math.min(t-c.b,B.sum[cur+1]-B.sum[cur]))}
+function here(){const c=B.clips[cur],t=pend??(srcNow===c.src?tNow():c.b);return B.sum[cur]+Math.max(0,Math.min(t-c.b,B.sum[cur+1]-B.sum[cur]))}
 function info(){if(!B||sliding)return;const[a,b]=section(),t=here(),s0=B.sum[a],s1=B.sum[b],tot=B.sum.at(-1)||1,x=tm(t-s0)+"|"+a;if(x===last)return;last=x;nowArt();
   const e=B.toc.findLast?B.toc.findLast(t=>t.k===a):B.toc.filter(t=>t.k===a).pop();$("sec").textContent=e.title;$("seek").max=s1-s0;$("seek").value=t-s0;$("t0").textContent=tm(t-s0);$("t1").textContent=`全体 ${(t/tot*100).toFixed(1)}%`;$("t2").textContent="−"+tm(s1-t)}
 function icon(){$("play").innerHTML=want?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';$("play").setAttribute("aria-label",want?"一時停止":"再生");showRate()}
 function store(keep){if(!B)return;saved=Date.now();const c=B.clips[cur],[a]=section(),p={k:cur,key:c.doc+"#"+c.id,sec:B.toc.find(t=>t.k===a)?.title||"",pct:((B.plain?here():B.sum[cur])/(B.sum.at(-1)||1)*100).toFixed(1)};if(B.plain)p.s=nowAt();(D.pos??={})[B.name]=p;save({pos:{[B.name]:p}})}
-$("play").onclick=()=>{if(want)return pause();want=true;const c=B.clips[cur];if(B.plain&&au.ended&&srcNow===c.src){played=new Set();up=null;return go(S.shuf?peek(true)??0:S.rep==="one"?cur:0,0).catch(fail)}if(bad.has(c.src)){bad.delete(c.src);go(cur)}else if(srcNow!==c.src)go(cur);else{if(au.currentTime>=c.e-.02&&cur===B.clips.length-1){go(0);return}start()}};
+$("play").onclick=()=>{if(want)return pause();want=true;const c=B.clips[cur];if(B.plain&&au.ended&&srcNow===c.src){played=new Set();up=null;return go(S.shuf?peek(true)??0:S.rep==="one"?cur:0,0).catch(fail)}if(bad.has(c.src)){bad.delete(c.src);go(cur)}else if(srcNow!==c.src)go(cur);else{if(tNow()>=c.e-.02&&cur===B.clips.length-1){go(0);return}start()}};
 /* 本は 段落・文、音楽と動画は 曲・秒 で動かす。外側が大きく、内側が小さく動くボタン */
-const back=()=>{const c=B.clips[cur];return srcNow===c.src&&au.currentTime-c.b>2},line=d=>{follow=true;return go(d>0?cur+1:back()?cur:cur-1)},secs=d=>jump(Math.max(0,Math.min(B.sum.at(-1)-.1,here()+d*S.skip)));
+const back=()=>{const c=B.clips[cur];return srcNow===c.src&&tNow()-c.b>2},line=d=>{follow=true;return go(d>0?cur+1:back()?cur:cur-1)},secs=d=>jump(Math.max(0,Math.min(B.sum.at(-1)-.1,here()+d*S.skip)));
 const PARA="p,h1,h2,h3,h4,h5,h6,li,dt,dd,td,th,blockquote,figcaption,caption,pre",paras=new WeakMap();
 /* 文 k が入っている段落の要素 */
 async function paraOf(k){const c=B.clips[k],d=await getDoc(c.doc);let m=paras.get(d);if(!m){m=new Map();for(const e of d.body.querySelectorAll("[id]"))if(!m.has(e.id))m.set(e.id,e);paras.set(d,m)}const e=m.get(c.id);return e&&(e.closest(PARA)||e.parentElement)||c}
@@ -590,7 +629,7 @@ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(B){
 
 /* ── 速さ(0.5〜3倍、0.05きざみ) ── */
 const RATES=[.8,1,1.25,1.5,1.75,2];let rs;
-function setRate(v){S.rate=Math.round(Math.max(.5,Math.min(3,v))*20)/20;au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=au.playbackRate=S.rate;showRate();if(!B)return;const n=B.name,x=S.rate;(D.rate??={})[n]=x;clearTimeout(rs);rs=setTimeout(()=>save({rate:D.rate}),400)}
+function setRate(v){S.rate=Math.round(Math.max(.5,Math.min(3,v))*20)/20;au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=au.playbackRate=S.rate;showRate();if(!B)return;if(typeof restale==="function")restale();const n=B.name,x=S.rate;(D.rate??={})[n]=x;clearTimeout(rs);rs=setTimeout(()=>save({rate:D.rate}),400)}
 /* 速さは本(曲のリスト)ごとに覚える。まだ変えていない本は1倍 */
 function useRate(){const v=D.rate?.[B.name];S.rate=typeof v==="number"&&v>=.5&&v<=3?v:1;au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=au.playbackRate=S.rate;showRate()}
 function showRate(){$("rate").innerHTML=`<i>速さ </i>${S.rate.toFixed(2)}倍`;$("rate").setAttribute("aria-label",`速さ ${S.rate.toFixed(2)}倍`);$("slow").disabled=S.rate<=.5;$("fast").disabled=S.rate>=3;for(const b of $("pre").children)b.classList.toggle("on",+b.dataset.v===S.rate)}
@@ -689,7 +728,7 @@ function opts(){const o=$("opts");o.textContent="";const sl=sleep==null?null:sle
   if(!B?.plain)row("読んでいる文の位置",[["いつも中央","center"],["端から順に","edge"]],v=>S.at===v,v=>{S.at=v;follow=true;style();reveal(true)});
   row("配色",[["白","paper"],["セピア","sepia"],["黒","dark"],["自分で選ぶ","own"]],v=>S.theme===v,v=>{if(v==="own")S.own??={...PAL[S.theme]};S.theme=v;theme();style()});if(S.theme==="own"&&S.own)palette(o);
   if(B?.plain){row("「−秒」「+秒」で動く長さ",[5,10,15,30,60].map(v=>[v+"秒",v]),v=>S.skip===v,v=>{S.skip=v;keys()});}
-  if(B&&!B.plain)row("この本の、文と文の間の無音",GAPS.map(v=>[v?v+"秒":"なし",v]),v=>gapOf()===v,v=>{(D.gap??={})[B.name]=v;save({gap:D.gap});if(rest&&!v)go(cur+1).catch(fail)});
+  if(B&&!B.plain)row("この本の、文と文の間の無音",GAPS.map(v=>[v?v+"秒":"なし",v]),v=>gapOf()===v,v=>{(D.gap??={})[B.name]=v;save({gap:D.gap});typeof regap==="function"?regap()?.catch(fail):rest&&!v&&go(cur+1).catch(fail)});
   row(B?"この"+(B.plain?"リスト":"本")+"の速さ":"速さ",RATES.map(v=>[v+"倍",v]),v=>S.rate===v,setRate);
   row("スリープタイマー"+(typeof sleep==="number"?`(あと${Math.ceil((sleep-Date.now())/60000)}分)`:""),[["切",0],["15分",15],["30分",30],["60分",60],["章の終わり","sec"]],v=>v===0?sl===null:v==="sec"&&sl==="sec",v=>{sleep=v===0?null:v==="sec"?v:Date.now()+v*60000})}
 $("bSet").onclick=()=>{opts();$("set").hidden=false};
