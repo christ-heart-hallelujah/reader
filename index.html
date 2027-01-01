@@ -64,9 +64,10 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 .hd{display:flex;justify-content:space-between;align-items:center}
 .opt{margin-top:12px}.opt>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.opt button{flex:1 0 auto;padding:6px 8px;font-size:14px}
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
+#brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style></head><body>
-<div id="lib"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
-<ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p><p class="sub" id="ver">バージョン 1.4(2027年1月1日)</p></div>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.6<br>(2027年1月1日)</p></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。</p>
+<ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
  <div id="mid"><video id="vi" playsinline webkit-playsinline preload="auto" aria-label="動画"></video><button id="full" hidden>全画面</button><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="toast" role="status" hidden></div></div>
@@ -311,9 +312,9 @@ function render(d,i,end){doc=d;chunk=i;hl=null;root.textContent="";
   const st=document.createElement("style");st.id="book";st.textContent=d.css;const own=document.createElement("style");own.id="own";root.append(st,own);
   const pg=mk("div","reader-page");let way=[],stack=[pg];
   const nav=(t,j)=>{const b=mk("button","reader-nav",t);b.onclick=e=>{e.stopPropagation();follow=false;render(d,j,j<i)};pg.append(b)};
-  if(i>0)nav("前の部分を表示",i-1);
+  if(i>0)nav("前のページへ",i-1);
   for(const u of d.chunks[i].units){let s=0;while(s<way.length&&s<u.way.length&&way[s]===u.way[s])s++;stack.length=s+1;for(const w of u.way.slice(s)){const e=document.importNode(w,false);stack.at(-1).append(e);stack.push(e)}way=u.way;stack.at(-1).append(document.importNode(u.n,true))}
-  if(i<d.chunks.length-1)nav("続きを表示",i+1);
+  if(i<d.chunks.length-1)nav("次のページへ",i+1);
   root.append(pg);style();const w=box.scrollWidth,h=box.scrollHeight,v=vertical();
   box.scrollLeft=v&&end?-w:0;box.scrollTop=!v&&end?h:0;
   const c=B.clips[cur];if(c.doc===d.path&&(hl=root.getElementById(c.id)))hl.classList.add("reader-now");paintMarks();away()}
@@ -332,7 +333,11 @@ function style(){const v=vertical();document.body.classList.toggle("tate",v);con
 .reader-now{background:var(--hl)!important;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}`}
 root.addEventListener("click",e=>{if(!doc||!(e.target instanceof Element))return;const a=e.target.closest("a[href]");if(a){e.preventDefault();const h=a.getAttribute("href");if(/^[a-z]+:/i.test(h))return;const[d,id]=res(doc.path,h),k=B.at.get(d+"#"+id);if(k!=null){if(/\.smil$/i.test(d))want=true;follow=true;go(k);return}if(!/\.smil$/i.test(d))return}
   for(let n=e.target;n&&n!==root;n=n.parentNode){const k=n.id?B.at.get(doc.path+"#"+n.id):null;if(k!=null){follow=true;want=true;go(k);return}}});
-for(const e of["touchmove","wheel"])box.addEventListener(e,()=>{follow=false;away()},{passive:true});
+/* 指で実際に動かしたときだけ追従を止める(触れただけでは止めない)。再生中は、しばらく触らなければ次の文から戻る */
+let hand=0,down=null;const spot=()=>box.scrollLeft+box.scrollTop;
+box.addEventListener("touchstart",()=>{down=spot()},{passive:true});
+box.addEventListener("touchmove",()=>{if(down!==null&&Math.abs(spot()-down)>40){follow=false;hand=Date.now();away()}},{passive:true});
+box.addEventListener("wheel",()=>{follow=false;hand=Date.now();away()},{passive:true});
 box.addEventListener("wheel",e=>{if(vertical()&&Math.abs(e.deltaY)>Math.abs(e.deltaX))box.scrollBy(-e.deltaY,0)},{passive:true});
 box.addEventListener("scroll",()=>away(),{passive:true});
 /* 今の文が画面の外なら、文頭が読み始めの位置に来るよう動かす */
@@ -342,10 +347,17 @@ function reveal(force){const mid=S.at==="center";if(!hl||(!follow&&!force)||(!fo
   if(vertical()){x=r.r-(r.w-26);if(mid&&r.r-r.l<=r.w-52)x=(r.l+r.r-r.w)/2}
   else{y=r.t-26;if(mid&&r.b-r.t<=r.h-52)y=(r.t+r.b-r.h)/2}
   if(Math.abs(x)<2&&Math.abs(y)<2)return away();
-  const near=!force&&Math.abs(x)<r.w*1.5&&Math.abs(y)<r.h*1.5&&!matchMedia("(prefers-reduced-motion:reduce)").matches;box.scrollBy({left:x,top:y,behavior:near?"smooth":"auto"});away()}
+  reveal.at=Date.now();const near=!force&&Math.abs(x)<r.w*1.5&&Math.abs(y)<r.h*1.5&&!matchMedia("(prefers-reduced-motion:reduce)").matches;box.scrollBy({left:x,top:y,behavior:near?"smooth":"auto"});away();clearTimeout(reveal.t);reveal.t=setTimeout(settle,near?700:60)}
+/* 読んでいる所が画面にあるか(長い文は、読み進んだ所で見る) */
+function inView(){const a=[...hl.getClientRects()],o=box.getBoundingClientRect(),v=vertical();if(!a.length)return true;const L=v?o.width:o.height,all=rel(),big=(v?all.r-all.l:all.b-all.t)>L-30;
+  let q=a[0];if(big&&B.clips[cur].src===srcNow){const c=B.clips[cur],z=x=>v?x.height:x.width,sum=a.reduce((n,x)=>n+z(x),0);let at=Math.max(0,Math.min(1,(au.currentTime-c.b)/(c.e-c.b)))*sum;for(const x of a){q=x;if((at-=z(x))<=0)break}}
+  const s=v?q.left-o.left:q.top-o.top,e=v?q.right-o.left:q.bottom-o.top;return{ok:s>=-2&&e<=L+2,x:v?e-(L-26):0,y:v?0:s-26}}
+/* 動かしたはずなのに画面に出ていなければ、確実な方法で出す */
+function settle(){if(!B||B.plain||!hl||!follow||!hl.isConnected)return;const s=inView();if(s===true||s.ok)return;const p=spot();box.scrollLeft+=s.x;box.scrollTop+=s.y;if(Math.abs(spot()-p)<2)hl.scrollIntoView({block:"center",inline:"center"});away()}
+setInterval(()=>{if(want&&B&&!B.plain&&follow&&!document.hidden&&Date.now()-(reveal.at||0)>900)settle()},1000);
 function away(){$("back").hidden=!!B?.plain||follow||visible()}
 $("back").onclick=()=>{follow=true;mark(true).catch(fail)};
-async function mark(force){if(B.plain){paintMarks();now();return}paintMarks();const k=cur,c=B.clips[k],d=await getDoc(c.doc);if(k!==cur||!B)return;const i=d.at.get(c.id);
+async function mark(force){if(!follow&&want&&Date.now()-hand>12000)follow=true;if(B.plain){paintMarks();now();return}paintMarks();const k=cur,c=B.clips[k],d=await getDoc(c.doc);if(k!==cur||!B)return;const i=d.at.get(c.id);
   if(doc!==d||(i!=null&&i!==chunk&&follow)){render(d,i??0);force=true}
   hl?.classList.remove("reader-now");hl=root.getElementById(c.id);hl?.classList.add("reader-now");reveal(force&&follow);
   if(d.chunks.length&&!box.dataset.ok){box.dataset.ok=1;const r=root.querySelector(".reader-page").getBoundingClientRect();if(!root.querySelector(".reader-page").textContent.trim()||r.width<1||r.height<1)throw new Error(`本文を表示できませんでした。この文面を送ってください。\n表示域 ${box.clientWidth}×${box.clientHeight}、本文 ${Math.round(r.width)}×${Math.round(r.height)}\n${navigator.userAgent}`)}}
