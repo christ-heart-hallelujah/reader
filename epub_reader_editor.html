@@ -67,7 +67,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 </style>
 <div id="lib"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
-<ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p><p class="sub" id="ver">バージョン 1.5(2027年1月1日)</p></div>
+<ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p><p class="sub" id="ver">バージョン 1.4(2027年1月1日)</p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
  <div id="mid"><video id="vi" playsinline webkit-playsinline preload="auto" aria-label="動画"></video><button id="full" hidden>全画面</button><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="toast" role="status" hidden></div></div>
@@ -166,7 +166,7 @@ class Zip{
     const size=t.getUint32(e+12,true),off=t.getUint32(e+16,true);if(off===0xffffffff)throw new Error("4GBを超える本には対応していません。");
     const b=await file.slice(off,off+size).arrayBuffer(),v=new DataView(b),u=b=>{try{return new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(e){return new TextDecoder("shift_jis").decode(b)}};
     for(let i=0;i+46<=size&&v.getUint32(i,true)===0x02014b50;){const l=v.getUint16(i+28,true),x=v.getUint16(i+30,true),c=v.getUint16(i+32,true);
-      const nm=u(new Uint8Array(b,i+46,l)).replace(/\\/g,"/");if(!nm.endsWith("/"))z.m.set(nm,{how:v.getUint16(i+10,true),dt:v.getUint32(i+12,true),crc:v.getUint32(i+16,true),flag:v.getUint16(i+8,true)&0x800,by:v.getUint16(i+4,true),attr:v.getUint32(i+38,true),enc:v.getUint16(i+8,true)&1,c:v.getUint32(i+20,true),n:v.getUint32(i+24,true),at:v.getUint32(i+42,true)});i+=46+l+x+c}
+      const nm=u(new Uint8Array(b,i+46,l)).replace(/\\/g,"/");if(!nm.endsWith("/"))z.m.set(nm,{how:v.getUint16(i+10,true),dt:v.getUint32(i+12,true),crc:v.getUint32(i+16,true),enc:v.getUint16(i+8,true)&1,c:v.getUint32(i+20,true),n:v.getUint32(i+24,true),at:v.getUint32(i+42,true)});i+=46+l+x+c}
     return z}
   async blob(name,type=""){const e=this.m.get(name);if(!e)throw new Error("本の中のファイルが見つかりません:"+name);if(e.enc)throw new Error("暗号化された本には対応していません。");
     const h=new DataView(await this.f.slice(e.at,e.at+30).arrayBuffer()),s=e.at+30+h.getUint16(26,true)+h.getUint16(28,true),raw=this.f.slice(s,s+e.c,type);
@@ -260,8 +260,8 @@ class Book{
     if(ch.size){let sum=0;for(const v of tot.values())sum+=v;let o=this.opfText.replace(/(<(?:\w+:)?meta\b[^>]*property\s*=\s*["']media:duration["'][^>]*>)([^<]*)(<\/)/g,(m,a,_,z)=>{const r=(attr(a,"refines")||"").replace(/^#/,"");return r&&!tot.has(r)?m:a+clockStr(r?tot.get(r):sum)+z});
       files.set(this.opf,o.replace(/(<(?:\w+:)?meta\b[^>]*property\s*=\s*["']dcterms:modified["'][^>]*>)([^<]*)(<\/)/g,(m,a,_,z)=>a+new Date().toISOString().replace(/\.\d+Z/,"Z")+z))}
     return{ch,files,skipped}}
-  async export(){const{ch,files,skipped}=this.overlay(),w=new ZipOut();await w.add("mimetype",new TextEncoder().encode("application/epub+zip"),this.zip.m.get("mimetype"));
-    for(const[n,e]of this.zip.m){if(n==="mimetype")continue;if(ch.get(n)?.audio)await w.add(n,await this.audio(n),e);else if(files.has(n))await w.add(n,new TextEncoder().encode(files.get(n)),e);else await w.copy(n,e,this.zip)}
+  async export(){const{ch,files,skipped}=this.overlay(),w=new ZipOut();await w.add("mimetype",new TextEncoder().encode("application/epub+zip"));
+    for(const[n,e]of this.zip.m){if(n==="mimetype")continue;if(ch.get(n)?.audio)await w.add(n,await this.audio(n),e.dt);else if(files.has(n))await w.add(n,new TextEncoder().encode(files.get(n)),e.dt);else await w.copy(n,e,this.zip)}
     const blob=w.done("application/epub+zip"),warn=this.hrefs.flatMap(h=>this.warn(h).map(x=>stemOf(h)+":"+x));for(const[h,v]of ch)if(v.flags.length)warn.push(`${stemOf(h)}:要確認の文が${v.flags.length}件残っています`);
     return{blob,name:this.name.replace(/\.epub$/i,"")+"_編集済.epub",size:blob.size,tracks:ch.size,skipped,warn}}
   find(key){for(const[i,h]of this.hrefs.entries()){const k=this.tracks.get(h).findIndex(c=>c.doc+"#"+c.frag===key);if(k>=0)return{i,k}}return{i:0,k:0}}
@@ -271,11 +271,10 @@ class Book{
 const CRC=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xEDB88320:n>>>1;return n});
 const crc32=d=>{let c=-1;for(let i=0;i<d.length;i++)c=CRC[(c^d[i])&255]^c>>>8;return(c^-1)>>>0};
 class ZipOut{constructor(){this.p=[];this.c=[];this.n=0;this.k=0}
-  put(name,how,crc,c,n,dt,body,o={}){const u=new TextEncoder().encode(name),l=new DataView(new ArrayBuffer(30)),z=new DataView(new ArrayBuffer(46)),flag=o.flag??(/^[\x00-\x7f]*$/.test(name)?0:0x800);l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);z.setUint32(0,0x02014b50,true);z.setUint16(4,o.by??(3<<8|20),true);z.setUint16(6,20,true);   /* 読み書きの許可も入れる。空だと取り込めないアプリがある */
-    z.setUint32(38,o.attr||0x81A40000,true);
-    for(const[v,p]of[[l,6],[z,8]]){v.setUint16(p,flag,true);v.setUint16(p+2,how,true);v.setUint32(p+4,dt||0x5C210000,true);v.setUint32(p+8,crc,true);v.setUint32(p+12,c,true);v.setUint32(p+16,n,true);v.setUint16(p+20,u.length,true)}z.setUint32(42,this.n,true);this.p.push(l.buffer,u,body);this.c.push(z.buffer,u);this.n+=30+u.length+c;this.k++;if(this.n>0xFFFFFFF0)throw new Error("大きすぎて書き出せません。")}
-  async add(name,d,e={}){let b=d,how=0;if(d.length>400&&/\.(smil|opf|x?html|xml|css|ncx)$/i.test(name)&&window.CompressionStream)try{b=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());how=8}catch(e){b=d;how=0}this.put(name,how,crc32(d),b.length,d.length,e.dt,b,e)}
-  async copy(name,e,zip){this.put(name,e.how,e.crc,e.c,e.n,e.dt,await zip.raw(name),e)}
+  put(name,how,crc,c,n,dt,body){const u=new TextEncoder().encode(name),l=new DataView(new ArrayBuffer(30)),z=new DataView(new ArrayBuffer(46)),flag=/^[\x00-\x7f]*$/.test(name)?0:0x800;l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);z.setUint32(0,0x02014b50,true);z.setUint16(4,20,true);z.setUint16(6,20,true);
+    for(const[v,o]of[[l,6],[z,8]]){v.setUint16(o,flag,true);v.setUint16(o+2,how,true);v.setUint32(o+4,dt||0x5C210000,true);v.setUint32(o+8,crc,true);v.setUint32(o+12,c,true);v.setUint32(o+16,n,true);v.setUint16(o+20,u.length,true)}z.setUint32(42,this.n,true);this.p.push(l.buffer,u,body);this.c.push(z.buffer,u);this.n+=30+u.length+c;this.k++;if(this.n>0xFFFFFFF0)throw new Error("大きすぎて書き出せません。")}
+  async add(name,d,dt){let b=d,how=0;if(d.length>400&&/\.(smil|opf|x?html|xml|css|ncx)$/i.test(name)&&window.CompressionStream)try{b=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());how=8}catch(e){b=d;how=0}this.put(name,how,crc32(d),b.length,d.length,dt,b)}
+  async copy(name,e,zip){this.put(name,e.how,e.crc,e.c,e.n,e.dt,await zip.raw(name))}
   done(type){let n=0;for(const x of this.c)n+=x.byteLength;const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,this.k,true);e.setUint16(10,this.k,true);e.setUint32(12,n,true);e.setUint32(16,this.n,true);return new Blob([...this.p,...this.c,e.buffer],{type})}}
 </script>
 <script type="text/plain" id="reader-js">
