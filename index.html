@@ -160,6 +160,7 @@ async function xml(p){const s=await rd(p);let x=new DOMParser().parseFromString(
 const enc=p=>p.split("/").map(encodeURIComponent).join("/");
 /* 相対パスを EPUB 内のパスと id に直す */
 function res(from,href){const u=new URL(href,"http://x/"+enc(from));const s=t=>{try{return decodeURIComponent(t)}catch(e){return t}},f=s(u.pathname.slice(1));return[B?.names?.get(f.toLowerCase())||f,s(u.hash.slice(1))]}
+function tocList(){const u=$("tl");u.textContent="";for(const t of B.toc){const li=mk("li"),b=mk("button","",t.title);b.style.paddingLeft=14+t.lv*16+"px";b.append(mk("small","",tm(B.sum[t.k])));b.onclick=()=>{$("toc").hidden=true;follow=true;go(t.k)};t.el=b;li.append(b);u.append(li)}}
 async function open(name){
   $("lib").hidden=true;$("rd").hidden=false;$("bt").textContent="読み込んでいます…";$("sec").textContent="";
   try{
@@ -181,19 +182,20 @@ async function open(name){
     B.marks=[...new Set(B.toc.map(t=>t.k))].sort((a,b)=>a-b);
   }catch(e){B=null;mem.delete(name);await lib();throw e}
   bad=new Set();sleep=null;player(B.plain&&B.clips.some(c=>MOVIE.test(c.src)));doc=null;chunk=-1;hl=null;docs.clear();index=null;$("q").value="";$("rl").textContent="";$("qs").textContent="";$("qm").hidden=true;root.textContent="";au.removeAttribute("src");srcNow="";$("bt").textContent=B.title;
-  const u=$("tl");u.textContent="";for(const t of B.toc){const li=mk("li"),b=mk("button","",t.title);b.style.paddingLeft=14+t.lv*16+"px";b.append(mk("small","",tm(B.sum[t.k])));b.onclick=()=>{$("toc").hidden=true;follow=true;go(t.k)};t.el=b;li.append(b);u.append(li)}
+  tocList();
   const p=(D.pos||{})[name];follow=true;$("bFind").hidden=!!B.plain;$("prev").textContent=B.plain?"前へ":"前の文";$("next").textContent=B.plain?"次へ":"次の文";played=new Set();past=[];up=null;track=-1;modes();if(B.plain)view();let k=p?B.at.get(p.key)??Math.min(p.k,B.clips.length-1):0;await go(k,B.plain&&p?.s>1?p.s:undefined)}
 const add=(from,href,title,lv)=>{const[d,id]=res(from,href);B.toc.push({title:title.replace(/\s+/g," ").trim(),lv:Math.min(lv,4),k:B.at.get(d+"#"+id)??(id&&!/\.smil$/i.test(d)?null:B.at.get(d))})};
 /* ── 音声だけのファイル(MP3・M4A など) ──
    1ファイルを1つの区切りとして扱い、しおりは時刻に付ける */
 const SOUND=/\.(mp3|m4a|m4b|aac|wav|flac|mp4|m4v|mov)$/i,MOVIE=/\.(mp4|m4v|mov)$/i,base=n=>n.split("/").pop().replace(/\.[^.]+$/,"");
 const tempUrl=async s=>{const u=URL.createObjectURL(await B.zip.blob(s,typeOf(s)));return[u,()=>URL.revokeObjectURL(u)]};
-async function soundBook(list){B.plain=true;B.title=list.length>1?B.name.replace(/\.zip$/i,""):base(list[0]);const len=new Map(),todo=[...list];
+async function soundBook(list){B.plain=true;const mine=(D.order||{})[B.name];if(mine){const at=s=>{const i=mine.indexOf(s);return i<0?1e9:i};list=list.map((s,i)=>[s,i]).sort((a,b)=>at(a[0])-at(b[0])||a[1]-b[1]).map(x=>x[0])}
+  B.title=list.length>1?B.name.replace(/\.zip$/i,""):base(list[0]);const len=new Map(),todo=[...list];
   await Promise.all([1,2,3,4].map(async()=>{for(let s;s=todo.shift();)try{const[u,free]=await tempUrl(s),a=new Audio();a.preload="metadata";await new Promise(ok=>{const t=setTimeout(ok,6000);a.onloadedmetadata=a.onerror=()=>{clearTimeout(t);ok()};a.src=u});if(isFinite(a.duration)&&a.duration>0)len.set(s,a.duration);a.onerror=null;a.removeAttribute("src");a.load();free()}catch(e){console.warn(e)}}));
   for(const s of list)B.clips.push({doc:s,id:"",src:s,b:0,e:len.get(s)||1e9})}
 /* 動画を含む本だけ <video> で再生する(音声だけの本は、画面を消しても続きやすい <audio> のまま) */
 function player(video){const n=$(video?"vi":"au");if(n!==au){au.pause();au.removeAttribute("src");au.load();au=n}$("mid").classList.remove("vid");$("full").hidden=true}
-function picture(){const on=!!B?.plain&&au.id==="vi"&&au.videoWidth>0;$("mid").classList.toggle("vid",on);$("full").hidden=!on}
+function picture(){const on=!!B?.plain&&au.id==="vi"&&au.videoWidth>0;$("mid").classList.toggle("vid",on);$("full").hidden=!on;if(B?.plain&&picture.on!==on){picture.on=on;now.k=null;now()}}
 $("vi").onclick=()=>$("play").click();$("full").onclick=()=>{const v=$("vi");if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else v.requestFullscreen?.().catch(()=>{})};
 /* ファイル名の前に、サブフォルダの名前を添える */
 function label(s){const a=B.clips.map(c=>c.src.split("/").slice(0,-1)),f=a[0];let n=0;while(n<f.length&&a.every(x=>x[n]===f[n]))n++;const d=s.split("/").slice(n,-1);return(d.length?d.join(" / ")+" / ":"")+base(s)}
@@ -201,15 +203,27 @@ function label(s){const a=B.clips.map(c=>c.src.split("/").slice(0,-1)),f=a[0];le
 function fixLen(){if(!B?.plain||wrongSrc()||!isFinite(au.duration))return;const c=B.clips[cur];if(Math.abs(c.e-au.duration)<.3)return;c.e=au.duration;let s=0;B.sum=[0];for(const x of B.clips){s+=x.e<1e8?x.e:0;B.sum.push(s)}last="";info()}
 const wrongSrc=()=>B.clips[cur].src!==srcNow,nowAt=()=>pend??(wrongSrc()?0:au.currentTime);
 const glob=m=>B.sum[m.k]+m.s,sorted=()=>marks().map(m=>({m,k:B.at.get(m.f)??Math.min(m.k,B.clips.length-1),s:m.s,t:m.t})).sort((a,b)=>a.k-b.k||a.s-b.s);
-function view(){doc=null;chunk=-1;hl=null;root.textContent="";const st=document.createElement("style");st.id="own";const s2=document.createElement("style");
+/* ── 並べ替え ── */
+function arrange(list){const c=B.clips[cur];B.clips=list;cur=list.indexOf(c);B.at=new Map();B.sum=[0];let s=0;list.forEach((c,k)=>{B.at.set(c.doc+"#",k);B.at.set(c.doc,k);s+=c.e<1e8?c.e:0;B.sum.push(s)});
+  B.toc=list.map((c,k)=>({title:label(c.src),lv:0,k}));B.marks=list.map((c,k)=>k);tocList();track=cur;played=new Set([cur]);past=[];up=null;last="";info();store();view(true)}
+function keepOrder(){(D.order??={})[B.name]=B.clips.map(c=>c.src);save({order:{[B.name]:D.order[B.name]}})}
+function moveTo(a,b){if(b<0||b>=B.clips.length||a===b)return;const l=[...B.clips];l.splice(b,0,...l.splice(a,1));arrange(l);keepOrder()}
+/* つまんでいる行は DOM に残したまま見た目だけ動かす(途中で入れ替えると、指の動きが届かなくなるため) */
+function grab(li,h){h.onpointerdown=e=>{if(e.button)return;e.preventDefault();const id=e.pointerId,all=[...li.parentNode.children],a=all.indexOf(li),H=li.offsetHeight,y0=e.clientY,s0=box.scrollTop;let y=y0,b=a;li.classList.add("drag");
+    const place=()=>{const d=Math.max(-a*H,Math.min((all.length-1-a)*H,y-y0+box.scrollTop-s0));b=Math.round(a+d/H);li.style.transform=`translateY(${d}px)`;all.forEach((x,k)=>{if(x!==li)x.style.transform=k>a&&k<=b?`translateY(${-H}px)`:k<a&&k>=b?`translateY(${H}px)`:""})},
+      t=setInterval(()=>{const o=box.getBoundingClientRect(),d=y<o.top+50?-9:y>o.bottom-50?9:0;if(d){box.scrollTop+=d;place()}},16),
+      move=e=>{if(e.pointerId===id){y=e.clientY;place()}},end=e=>{if(e.pointerId!==id)return;clearInterval(t);removeEventListener("pointermove",move);removeEventListener("pointerup",end);removeEventListener("pointercancel",end);li.classList.remove("drag");all.forEach(x=>x.style.transform="");if(e.type==="pointerup")moveTo(a,b)};
+    addEventListener("pointermove",move);addEventListener("pointerup",end);addEventListener("pointercancel",end)}}
+function view(keep){const top=box.scrollTop;doc=null;chunk=-1;hl=null;root.textContent="";const st=document.createElement("style");st.id="own";const s2=document.createElement("style");
   s2.textContent=`.reader-page{font-family:inherit;text-align:left}h2{font-size:1.15em;line-height:1.5;margin:0 0 12px}h3{font-size:.85em;margin:22px 0 6px;color:var(--sub)!important}.l{list-style:none;margin:0;padding:0}.l li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
 button{font:inherit;font-size:15px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.l .f{flex:1;min-width:0;text-align:left;border:0;padding:6px 8px;overflow-wrap:anywhere}.l .f.reader-now{font-weight:600}.g{font-variant-numeric:tabular-nums;color:var(--bm)!important;border-color:var(--bm);flex:none}
-input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}small{font-size:13px}.n{color:var(--sub)!important;font-size:15px}`;
+input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}small{font-size:13px}.n{color:var(--sub)!important;font-size:15px}.sb{display:flex;gap:8px;margin:0 0 10px}.sb .on{border-color:var(--ac);color:var(--ac)!important;font-weight:600}.h{flex:none;width:40px;min-height:44px;display:grid;place-items:center;font-size:24px;color:var(--sub)!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.mv{flex:none;width:44px;padding:0}button:disabled{opacity:.35}.drag{background:var(--bar);box-shadow:0 2px 12px #0005;position:relative;z-index:2}`;
   const pg=mk("div","reader-page");pg.append(mk("h2","",B.title));root.append(st,s2,pg);style();
-  if(B.clips.length>1){const u=mk("ul","l");u.id="files";B.clips.forEach((c,k)=>{const li=mk("li"),b=mk("button","f",label(c.src));if(c.e<1e8)b.append(mk("small","","　"+tm(c.e)));b.onclick=()=>{want=true;go(k).catch(fail)};li.append(b);u.append(li)});pg.append(u)}
+  if(B.clips.length>1){const h=mk("div","sb"),s=mk("button",B.sorting?"on":"",B.sorting?"完了":"並べ替え");s.id="sort";s.onclick=()=>{B.sorting=!B.sorting;view(true)};h.append(s);
+    if(B.sorting){const z=mk("button","","名前順に戻す");z.onclick=()=>{arrange([...B.clips].sort((a,b)=>a.src.localeCompare(b.src,"ja",{numeric:true})));keepOrder()};h.append(z)}pg.append(h);const u=mk("ul","l");u.id="files";B.clips.forEach((c,k)=>{const li=mk("li"),b=mk("button","f",label(c.src));if(c.e<1e8)b.append(mk("small","","　"+tm(c.e)));b.onclick=()=>{want=true;go(k).catch(fail)};if(B.sorting){const h=mk("span","h","≡"),a=mk("button","mv","↑"),z=mk("button","mv","↓");h.setAttribute("aria-hidden","true");a.setAttribute("aria-label",base(c.src)+"を上へ");z.setAttribute("aria-label",base(c.src)+"を下へ");a.disabled=!k;z.disabled=k===B.clips.length-1;a.onclick=()=>moveTo(k,k-1);z.onclick=()=>moveTo(k,k+1);grab(li,h);li.append(h,b,a,z)}else li.append(b);u.append(li)});pg.append(u)}
   const l=sorted();pg.append(mk("h3","","しおり"+(l.length?`(${l.length})`:"")));if(!l.length)pg.append(mk("p","n","残したいところで、下の「しおりを付ける」を押してください。メモも書けます。"));
   const u=mk("ul","l");u.id="bmk";for(const x of l){const li=mk("li"),g=mk("button","g",(B.clips.length>1?`${x.k+1}. `:"")+tm(x.s)),i=mk("input"),d=mk("button","","外す");g.setAttribute("aria-label",tm(x.s)+"から再生");g.onclick=()=>{want=true;go(x.k,x.s).catch(fail)};
-    i.value=x.t||"";i.placeholder="メモ";i.setAttribute("aria-label",tm(x.s)+"のメモ");i.onchange=()=>{x.m.t=i.value.trim();saveMarks()};d.onclick=()=>{const a=marks();a.splice(a.indexOf(x.m),1);saveMarks();view()};li.append(g,i,d);u.append(li)}pg.append(u);now()}
+    i.value=x.t||"";i.placeholder="メモ";i.setAttribute("aria-label",tm(x.s)+"のメモ");i.onchange=()=>{x.m.t=i.value.trim();saveMarks()};d.onclick=()=>{const a=marks();a.splice(a.indexOf(x.m),1);saveMarks();view(true)};li.append(g,i,d);u.append(li)}pg.append(u);if(keep){now.k=root.querySelectorAll("#files .f")[cur];box.scrollTop=top}now()}
 function now(){root.querySelectorAll("#files .f").forEach((b,k)=>{b.classList.toggle("reader-now",k===cur);if(k===cur&&now.k!==b){now.k=b;const r=b.getBoundingClientRect(),o=box.getBoundingClientRect();if(r.top<o.top||r.bottom>o.bottom)box.scrollTop+=r.top-o.top-o.height/3}})}
 /* ── くり返しとランダム ──
    ランダムは、全部を1回ずつ流し終えるまで同じ曲を選ばない。次の曲は先に決めておき、途切れないようにする */
@@ -417,7 +431,7 @@ const marks=()=>((D.marks??={})[B.name]??=[]),keyOf=k=>B.clips[k].doc+"#"+B.clip
 function saveMarks(){save({marks:{[B.name]:marks()}});paintMarks()}
 function paintMarks(){if(B.plain){$("bm").textContent="しおりを付ける";$("bm").classList.remove("on");$("bm").removeAttribute("aria-pressed");return}const on=marks().some(m=>m.key===keyOf(cur));$("bm").textContent=on?"しおりを外す":"しおりを付ける";$("bm").classList.toggle("on",on);$("bm").setAttribute("aria-pressed",on);
   root.querySelectorAll(".reader-bm").forEach(e=>e.classList.remove("reader-bm"));if(doc)for(const m of marks()){const[d,id]=[m.key.slice(0,m.key.lastIndexOf("#")),m.key.slice(m.key.lastIndexOf("#")+1)];if(d===doc.path)root.getElementById(id)?.classList.add("reader-bm")}}
-const flip=async()=>{if(B.plain){const s=Math.floor(nowAt()),c=B.clips[cur];if(marks().some(m=>m.f===c.src&&Math.abs(m.s-s)<1))return toast("ここにはもう、しおりがあります。");marks().push({key:c.src+"#t="+s,f:c.src,k:cur,s,t:"",at:Date.now()});saveMarks();view();toast(tm(s)+" にしおりを付けました。");return}
+const flip=async()=>{if(B.plain){const s=Math.floor(nowAt()),c=B.clips[cur];if(marks().some(m=>m.f===c.src&&Math.abs(m.s-s)<1))return toast("ここにはもう、しおりがあります。");marks().push({key:c.src+"#t="+s,f:c.src,k:cur,s,t:"",at:Date.now()});saveMarks();view(true);toast(tm(s)+" にしおりを付けました。");return}
   const k=cur,key=keyOf(k),l=marks(),i=l.findIndex(m=>m.key===key);if(i>=0)l.splice(i,1);
   else{const c=B.clips[k],d=await getDoc(c.doc),e=[...d.body.querySelectorAll("[id]")].find(e=>e.id===c.id);l.push({key,k,t:e?plain(e).slice(0,120):"",at:Date.now()})}
   saveMarks()};
