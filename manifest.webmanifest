@@ -1,0 +1,20 @@
+{
+ "id": "./",
+ "name": "音声付きEPUB リーダー",
+ "short_name": "EPUBリーダー",
+ "description": "読んでいる文をハイライトしながら朗読を再生します。",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbfaf6",
+ "theme_color": "#f1efe8",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
