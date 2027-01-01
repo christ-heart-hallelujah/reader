@@ -67,7 +67,7 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.6<br>(2027年1月1日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.7<br>(2027年1月1日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
 <ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">本を開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm">しおり</button><button id="bToc">目次</button><button id="bSet">設定</button></div>
@@ -131,7 +131,7 @@ h1{font-size:20px;line-height:1.4;margin:0 0 4px}p{margin:0 0 12px}.sub{color:va
 <main id="vTracks" hidden>
  <div class="row"><button id="bBooks">‹ リーダーに戻る</button></div>
  <h1 id="bt" style="margin-top:10px"></h1><p class="sub" id="bs"></p>
- <div class="row"><button class="p" id="bExp">EPUBを書き出す</button><button id="bBulk">音声をまとめて入れ替え</button><button id="bAll">MP3を取り出す</button><button id="bConv">WAVをMP3に変換</button></div>
+ <div class="row"><button class="p" id="bExp">EPUBを書き出す</button><button id="bBulk">音声をまとめて入れ替え</button><button id="bAll">MP3を取り出す</button><button id="bPad">全区間に無音を追加</button><button id="bConv">WAVをMP3に変換</button></div>
  <input type="search" id="q" placeholder="本文を検索(例:癒し)" aria-label="本文を検索" style="margin-top:12px">
  <ul class="list" id="tracks"></ul>
 </main>
@@ -201,6 +201,14 @@ function assemble(parts){const fr=[],cnt=[];let prev=null;for(const x of parts){
 function finish(fr){if(!fr.length)return new Uint8Array(0);if(new Set(fr.map(f=>header(f,0).kbps)).size===1)return cat(fr);const f0=fr[0],h=header(f0,0),T=BR[h.ver===3?1:2];let bi=1,size;for(;bi<15;bi++){size=Math.floor((h.ver===3?144:72)*T[bi]*1000/h.rate);if(size>=4+h.side+120)break}
   const x=new Uint8Array(size);x.set([f0[0],f0[1]|1,bi<<4|(f0[2]&0x0C),f0[3]]);let total=size;const at=[];for(const f of fr){at.push(total);total+=f.length}const v=new DataView(x.buffer),o=4+h.side;x.set([88,105,110,103],o);v.setUint32(o+4,7);v.setUint32(o+8,fr.length);v.setUint32(o+12,total);for(let k=0;k<100;k++)x[o+16+k]=Math.min(255,Math.floor(at[Math.floor(k*fr.length/100)]*256/total));return cat([x,...fr])}
 
+/* 全部の音声を1つのMP3につなぐ。1区間ずつ Blob にして、メモリーを抑える */
+async function joinAll(names,get,step){let first=null,count=0;const sizes=[],parts=[],empty=[];
+  for(const[i,n]of names.entries()){step(i+1,names.length);const m=new Mp3(await get(i));if(!m.fr.length){empty.push(n);continue}if(!first)first={f:m.f,hd:m.d.slice(m.fr[0][0],m.fr[0][0]+4),fd:m.fd,label:m.label()};else if(m.f.key!==first.f.key)throw new Error(`音声の形式がそろっていないため、1つにつなげません。\n${n}:${m.label()}\nほかの音声:${first.label}`);
+    const a=m.fr[0][3]?silent(m,0,m.tail(0)):[];for(const x of a)sizes.push(x.length);let s=m.fr[0][0],e=s;for(const[p,z]of m.fr){if(p!==e){a.push(m.d.subarray(s,e));s=p}e=p+z;sizes.push(z)}a.push(m.d.subarray(s,e));parts.push(new Blob(a));count++}
+  if(!first)throw new Error("音声がありません。");const h=first.f,hd=first.hd,T=BR[h.ver===3?1:2];let bi=1,size;for(;bi<15;bi++){size=Math.floor((h.ver===3?144:72)*T[bi]*1000/h.rate);if(size>=4+h.side+120)break}
+  const x=new Uint8Array(size),v=new DataView(x.buffer),o=4+h.side,n=sizes.length;let total=size;for(const z of sizes)total+=z;x.set([hd[0],hd[1]|1,bi<<4|(hd[2]&0x0C),hd[3]]);x.set([88,105,110,103],o);v.setUint32(o+4,7);v.setUint32(o+8,n);v.setUint32(o+12,total);
+  let k=0,pos=size;for(let i=0;i<n;i++){while(k<100&&Math.floor(k*n/100)===i)x[o+16+k++]=Math.min(255,Math.floor(pos*256/total));pos+=sizes[i]}return{blob:new Blob([x,...parts],{type:"audio/mpeg"}),count,empty,dur:n*first.fd}}
+
 const clockOf=s=>{s=s.trim();if(s.includes(":"))return s.split(":").reduce((a,x)=>a*60+parseFloat(x),0);const n=parseFloat(s);return/ms$/.test(s)?n/1000:/min$/.test(s)?n*60:/h$/.test(s)?n*3600:n};
 const clockStr=t=>{const m=Math.max(0,Math.round(t*1000)),p=(x,n=2)=>String(x).padStart(n,"0");return`${Math.floor(m/3600000)}:${p(Math.floor(m/60000)%60)}:${p(Math.floor(m/1000)%60)}.${p(m%1000,3)}`};
 const unesc=s=>s.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi,(m,c)=>c[0]==="#"?String.fromCodePoint(c[1]==="x"||c[1]==="X"?parseInt(c.slice(2),16):+c.slice(1)):{amp:"&",lt:"<",gt:">",quot:'"',apos:"'"}[c.toLowerCase()]);
@@ -216,6 +224,7 @@ async function est(store,mode,f){const d=await eopen();return new Promise((ok,ng
 const editId=(name,file)=>name+"|"+file.size;
 async function isEdited(id){try{const s=await est("state","readonly",s=>s.get(id));return!!s&&Object.values(s).some(t=>t.cur>0)}catch(e){return false}}
 
+const PAD="無音の一括追加";
 class Book{
   static async open(name,file){const b=new Book();b.name=name;b.file=file;b.id=editId(name,file);b.zip=await Zip.open(file);const z=b.zip;if(!z.m.has("META-INF/container.xml"))throw new Error("このファイルは編集できません。音声付きEPUBだけが対象です。");
     b.opf=attr(/<(?:\w+:)?rootfile\b[^>]*>/.exec(await z.text("META-INF/container.xml"))[0],"full-path");const opf=b.opfText=await z.text(b.opf);b.title=unesc((/<dc:title\b[^>]*>([\s\S]*?)<\/dc:title>/.exec(opf)?.[1]||name).replace(/<[^>]+>/g,"")).trim();
@@ -244,7 +253,7 @@ class Book{
   async audioBlob(h){const v=this.cur(h);if(v.audio){const b=await est("audio","readonly",s=>s.get(v.audio));if(!b)throw new Error("編集した音声が見つかりません。「取消」で前の状態に戻してください。");return b}return this.zip.m.has(h)?this.zip.blob(h,"audio/mpeg"):new Blob([])}
   async audio(h){return new Uint8Array(await(await this.audioBlob(h)).arrayBuffer())}
   warn(h){const v=this.cur(h),o=[];if(v.dur<=0)return v.clips.every(([b,e])=>e<=b)?[]:["音声ファイルが空です"];const last=Math.max(...v.clips.map(c=>c[1]));if(last>v.dur+.1)o.push(`時刻が音声の長さを${(last-v.dur).toFixed(1)}秒超えています`);if(v.clips.some(([a,b])=>b<a||(b-a>0&&b-a<EPS)))o.push("開始と終了が逆の文があります");const c=v.clips.filter(c=>c[1]>c[0]);if(c.some((x,i)=>i&&x[0]<c[i-1][1]-.02))o.push("時刻が重なっている文があります");return o}
-  list(){return this.hrefs.map((h,i)=>{const v=this.cur(h);return{i,file:stemOf(h),title:this.tracks.get(h)[0].text,n:v.clips.length,dur:v.dur,edited:!!this.state[h]&&this.state[h].cur>0,flags:v.flags.length,warn:this.warn(h)}})}
+  list(){return this.hrefs.map((h,i)=>{const v=this.cur(h);return{i,file:stemOf(h),title:this.tracks.get(h)[0].text,n:v.clips.length,dur:v.dur,pad:v.label===PAD,edited:!!this.state[h]&&this.state[h].cur>0,flags:v.flags.length,warn:this.warn(h)}})}
   async track(i){const h=this.hrefs[i],v=this.cur(h),t=this.state[h],m=new Mp3((await this.audio(h)).subarray(0,20000)),T=this.tracks.get(h);return{i,file:stemOf(h),title:T[0].text,dur:v.dur,clips:v.clips.map(c=>[...c]),texts:T.map(c=>c.text),keys:T.map(c=>c.doc+"#"+c.frag),flags:[...v.flags],format:m.label(),fmt:m.f?{rate:m.f.rate,mono:m.f.mono,kbps:Math.max(...m.kb)}:this.def,warn:this.warn(h),version:v.audio||"orig",undo:t&&t.cur?t.hist[t.cur].label:"",redo:t&&t.hist[t.cur+1]?t.hist[t.cur+1].label:""}}
   async replace(i,d){const m=new Mp3(d);if(!m.fr.length||m.dur<.05)throw new Error("MP3として読めませんでした。MP3形式で書き出したファイルを選んでください。");await this.push(this.hrefs[i],{data:assemble([{src:m,i:0,j:m.fr.length}])[0],label:"音声の入れ替え",flags:[]})}
   async times(i,{clips,flags,label,amend}){const h=this.hrefs[i];if(clips.length!==this.tracks.get(h).length)throw new Error("文の数が合いません。画面を開き直してください。");const t=this.state[h];if(amend&&t&&t.cur){Object.assign(t.hist[t.cur],{clips:clips.map(c=>c.map(x=>Math.round(Math.max(0,x)*1e4)/1e4)),flags});await this.saveState()}else await this.push(h,{clips,flags,label:label||"時刻の変更"})}
@@ -253,6 +262,10 @@ class Book{
     if(!mid.length&&!ia&&ib===n)throw new Error("音声全体は削除できません。");const[out,cnt]=assemble([{src,i:0,j:ia},...mid,{src,i:ib,j:n}]),extra=cnt.at(-1)-(n-ib),len=(cnt.slice(1,-1).reduce((x,y)=>x+y,0)+extra)*src.fd,dl=len-(ib-ia)*src.fd,c=this.cur(h),fl=new Set(c.flags);
     const mv=(t,k)=>{if(t>=b-EPS)return t+dl;if(t<=a+EPS)return t;if(mid.length){fl.add(k);return a+(t-a)*Math.max(0,b+dl-a)/(b-a)}return Math.min(a,b+dl)};
     const clips=c.clips.map(([x,y],k)=>{if(!mid.length&&x>=a-EPS&&y<=b+EPS&&y>x&&b>a){fl.delete(k);return[b+dl,b+dl]}return[mv(x,k),mv(y,k)]});await this.push(h,{data:out,clips,flags:[...fl].sort((x,y)=>x-y),label})}
+  /* 区間の最初か最後に無音を入れる。無音は最初(最後)の文の範囲に含め、再生されるようにする */
+  async pad(i,where,sec){const h=this.hrefs[i],s=new Mp3(await this.audio(h));if(!s.fr.length)throw new Error("元の音声が空です。");const c=this.cur(h),n=s.fr.length;let R=c.clips.filter(([x,y])=>y>x);if(!R.length)R=[[0,s.dur]];const first=Math.min(...R.map(r=>r[0])),last=Math.max(...R.map(r=>r[1])),st=where==="start",p=st?(first<=.2?0:s.at(first)):(s.dur-last<=.2?n:s.at(last));
+    const[data,cnt]=assemble([{src:s,i:0,j:p},{quiet:s,n:Math.max(1,Math.round(sec/s.fd))},{src:s,i:p,j:n}]),d=(cnt.reduce((a,x)=>a+x,0)-n)*s.fd;
+    await this.push(h,{data,label:PAD,clips:c.clips.map(([x,y])=>st?[x<=first+EPS&&y>x?x:x+d,y+d]:[x>=last-EPS?x+d:x,y>=last-EPS?y+d:y])})}
   async cut(i,a,b){const m=new Mp3(await this.audio(this.hrefs[i]));if(!m.fr.length)throw new Error("音声が空です。");return assemble([{src:m,i:m.at(a),j:m.at(b)}])[0]}
   overlay(){const ch=new Map(this.hrefs.filter(h=>this.state[h]?.cur>0).map(h=>[h,this.cur(h)])),files=new Map(),tot=new Map();let skipped=0;const no=new Map();for(const T of this.tracks.values())T.forEach((c,k)=>no.set(c,k));
     for(const[sp,sm]of this.smils){let out="",pos=0,dur=0,drop=0;for(const c of this.clips){if(c.smil!==sp)continue;const v=ch.get(c.h);let[b,e]=v?v.clips[no.get(c)]:[c.b,c.e];if(v){e=Math.min(e,v.dur);if(Math.round(e*1000)-Math.round(b*1000)<10){out+=sm.src.slice(pos,c.par[0]);pos=c.par[1];skipped++;drop++;continue}
@@ -796,7 +809,7 @@ let BK=null;const AU=new Map();
 async function api(p,body){const u=new URL(p,"http://x/"),q=Object.fromEntries(u.searchParams),i=+q.i,k=u.pathname.replace("/edit/api/",""),f=async x=>new Uint8Array(await x.arrayBuffer());
   if(k==="tracks")return{title:BK.title,name:BK.name,tracks:BK.list(),fmt:BK.def};if(k==="track")return BK.track(i);if(k==="search")return BK.search(q.q);if(k==="export")return exportBook();
   if(k==="replace")await BK.replace(i,await f(body));else if(k==="splice")await BK.edit(i,+q.a,+q.b,{data:await f(body),label:"音声の差し替え"});else if(k==="times")await BK.times(i,body);else if(k==="cut")await BK.edit(i,body.a,body.b,{silence:body.silence||0,label:body.label||"音声の編集"});
-  else if(k==="step")await BK.step(BK.hrefs[i],body.d);else if(k==="reset"){const h=BK.hrefs[i],o=BK.orig(h);await BK.push(h,{clips:o.clips,flags:[],label:"元に戻す"});Object.assign(BK.cur(h),{audio:null,dur:o.dur});await BK.saveState()}else throw new Error(k);return BK.track(i)}
+  else if(k==="pad")await BK.pad(i,body.where,body.sec);else if(k==="step")await BK.step(BK.hrefs[i],body.d);else if(k==="reset"){const h=BK.hrefs[i],o=BK.orig(h);await BK.push(h,{clips:o.clips,flags:[],label:"元に戻す"});Object.assign(BK.cur(h),{audio:null,dur:o.dur});await BK.saveState()}else throw new Error(k);return BK.track(i)}
 async function audioUrl(i){const h=BK.hrefs[i],v=i+"|"+(BK.cur(h).audio||"");if(!AU.has(v)){AU.set(v,URL.createObjectURL(await BK.audioBlob(h)));while(AU.size>4){const[k,u]=AU.entries().next().value;URL.revokeObjectURL(u);AU.delete(k)}}return AU.get(v)}
 /* 保存は、最後に出る画面のボタンから行う(iPhoneでは押した直後でないと保存できないため) */
 let give=null;function dl(g){const link=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(g.blob);a.download=g.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000)};
@@ -870,7 +883,16 @@ $("bConv").onclick=run(async()=>{const fs=(await pick(".wav,.m4a,.aac,.flac,.aif
   for(const[i,f]of fs.entries())try{busy(`${i+1}/${fs.length} 読み込んでいます…`);out.push(await conv(f,bookFmt,k,fs.length>1?`${i+1}/${fs.length} `:""))}catch(e){bad.push(e.message)}
   if(!out.length)throw new Error(bad.join("\n"));busy("保存しています…");const m=await saveMany(out);busy();await ask("変換しました",`${out.length}個のMP3を作りました。\n${m}`+(bad.length?"\n\n変換できなかったもの\n"+bad.join("\n"):""),[["閉じる",0,"c"]])});
 async function saveMany(fs){if(fs.length===1)return saveOut(fs[0].name,fs[0]);await bundle("変換したMP3.zip",fs.map(f=>[f.name,f]));return"1つのZIPにまとめました。"+SAVE+"ZIPは「ファイル」アプリでタップすると開けます。"}
-$("bAll").onclick=run(async()=>{if(!await ask("MP3を取り出します",`この本の音声${list.length}個を、元の名前のまま取り出します。編集した音声は、編集後のものになります。`,[["取り出す",1,"p"],["やめる",0,"c"]]))return;busy("取り出しています…");const r=await saveAll();busy();await ask("取り出しました",r,[["閉じる",0,"c"]])});
+$("bPad").onclick=run(async()=>{const u=list.filter(t=>t.pad),t=list.filter(t=>t.dur>0),r=await ask("全区間に無音を追加",`この本の${t.length}区間すべてに、同じ長さの無音を入れます。文の時刻も自動で直します。`,[["区間の最後に入れる","end","p"],["区間の最初に入れる","start",""],...(u.length?[["前に追加した無音を取り消す","undo","",`${u.length}区間`]]:[]),["やめる",0,"c"]],{label:"秒",value:"2",step:"0.5"});if(!r)return;
+  const undo=r.v==="undo",T=undo?u:t;if(!undo&&!(r.n>0))throw new Error("無音の長さを、0より大きい秒数で入れてください。");const sec=Math.min(r.n,60);let n=0,er="";
+  for(const x of T)try{busy(`${n+1}/${T.length} ${undo?"取り消しています…":"無音を入れています…"}`);await(undo?api("/edit/api/step?i="+x.i,{d:-1}):api("/edit/api/pad?i="+x.i,{where:r.v,sec}));n++}catch(e){er=e.message||String(e);break}
+  await tracks();busy();await ask(er?"途中で止まりました":undo?"取り消しました":"無音を追加しました",er?`${n}区間まで終わりました。\n${er}\n\n「全区間に無音を追加」から取り消せます。`:undo?`${n}区間を、追加する前に戻しました。`:`${n}区間の${r.v==="end"?"最後":"最初"}に、${sec}秒の無音を入れました。`+(list.length>t.length?`\n空の音声${list.length-t.length}個は飛ばしました。`:"")+"\n\n「EPUBを書き出す」を押すと、本として保存できます。",[["閉じる",0,"c"]])});
+const joined=r=>{const m=Math.round(r.dur/60);return`${r.count}区間を、本の順番どおりに1つのMP3につなげました。
+長さ ${Math.floor(m/60)}時間${m%60}分・${(r.size/1e6).toFixed(0)} MB
+`};
+$("bAll").onclick=run(async()=>{const k=await ask("MP3を取り出します",`この本には${list.length}区間の音声があります。編集した音声は、編集後のものになります。`,[["全部つなげて1つのMP3にする",2,"p"],["1区間ずつ、元の名前で取り出す",1,""],["やめる",0,"c"]]);if(!k)return;busy("取り出しています…");const r=await(k===2?saveOne():saveAll());busy();await ask("取り出しました",r,[["閉じる",0,"c"]])});
+async function saveOne(){const r=await joinAll(BK.hrefs.map(stemOf),i=>BK.audio(BK.hrefs[i]),(a,b)=>busy(`つなげています… ${a}/${b}`));r.size=r.blob.size;
+  return joined(r)+await saveOut(BK.name.replace(/\.epub$/i,"")+"_全部.mp3",r.blob)+(r.empty.length?`\n空の音声${r.empty.length}個は飛ばしました。`:"")}
 async function saveAll(){const dir=BK.name.replace(/\.epub$/i,""),fs=[];let no=0;for(const[k,h]of BK.hrefs.entries()){busy(`取り出しています… ${k+1}/${BK.hrefs.length}`);const b=await BK.audioBlob(h);b.size?fs.push([dir+"/"+stemOf(h),b]):no++}busy("ZIPにまとめています…");await bundle(dir+"_MP3.zip",fs);
   return`${fs.length}個を1つのZIPにまとめました。${SAVE}ZIPは「ファイル」アプリでタップすると開けます。`+(no?`\n空の音声${no}個は飛ばしました。`:"")}
 
