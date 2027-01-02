@@ -46,8 +46,8 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 #q{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:8px}mark{background:var(--hl);color:var(--hlt);border-radius:2px}
 #find>div{height:82%}#rl:empty{display:none}
 #back{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);box-shadow:0 2px 10px #0004}
-#ink{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;max-width:calc(100% - 12px);padding:3px 6px;border:1px solid var(--line);border-radius:28px;background:var(--bg);box-shadow:0 3px 16px #0005;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#ink{flex-wrap:wrap;justify-content:center;width:max-content}#ink .snap{flex:0 0 100%;display:flex;justify-content:center;gap:6px;padding:3px 0}#ink .snap button{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);font-size:14px}#ink .snap button+button{margin:0}#ink .snap button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);font-weight:700;outline:0;box-shadow:inset 0 0 0 1px var(--ac)}#ink .snap span{font-size:13px;color:var(--sub);align-self:center}#ink[hidden],#ink [hidden]{display:none}#ink.top{bottom:auto;top:12px}#ink button{min-width:46px;min-height:46px;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;border-radius:50%}#ink button+button{margin-left:2px}#ink i{width:26px;height:26px;border-radius:50%}#ink .i-y i{background:#f5d547}#ink .i-g i{background:#a5d88e}#ink .i-b i{background:#a3c4f0}#ink .i-p i{background:#f2a7b9}#ink .i-v i{background:#c7b5ef}#ink b{font-size:20px;font-weight:600;text-decoration:underline 2px #e5483c;text-underline-offset:4px}#ink [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)}#ink .tx{font-size:15px}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}.dot.u{border-radius:0;height:3px;vertical-align:4px;background:#e5483c}.dot.y{background:#f5d547}.dot.g{background:#a5d88e}.dot.b{background:#a3c4f0}.dot.p{background:#f2a7b9}.dot.v{background:#c7b5ef}
+#ink{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;max-width:calc(100% - 12px);padding:3px 6px;border:1px solid var(--line);border-radius:28px;background:var(--bg);box-shadow:0 3px 16px #0005;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#ink{flex-wrap:wrap;justify-content:center;width:max-content}#ink .snap{flex:0 0 100%;display:flex;justify-content:center;gap:6px;padding:3px 0}#ink .snap button{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);font-size:14px}#ink .snap button+button{margin:0}#ink .snap button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);font-weight:700;outline:0;box-shadow:inset 0 0 0 1px var(--ac)}#ink .snap span{font-size:13px;color:var(--sub);align-self:center}#ink[hidden],#ink [hidden]{display:none}#ink.top{bottom:auto;top:12px}#ink button{min-width:46px;min-height:46px;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;border-radius:50%}#ink button+button{margin-left:2px}#ink i{width:26px;height:26px;border-radius:50%}#ink b{font-size:20px;font-weight:600;text-decoration:underline 2px #e5483c;text-underline-offset:4px}#ink [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)}#ink .tx{font-size:15px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}.dot.u{border-radius:0;height:3px;vertical-align:4px;background:#e5483c}
 @media(max-width:400px){#ink button{min-width:40px}}
 #top #rib{flex:none;width:38px;height:38px;min-height:38px;padding:0;margin:2px 0;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--bg)}#rib svg{width:22px;height:22px;fill:none;stroke:var(--sub);stroke-width:1.7;stroke-linejoin:round}#rib.on svg{fill:#e5483c;stroke:#e5483c}
 @media(max-width:400px){#top{gap:3px}#top button{padding:4px 5px}}
@@ -80,18 +80,18 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 #two{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}#two .bar{justify-content:space-between;min-height:0;padding:3px 8px}#two .mid2{display:flex;gap:6px}#two .bar button{min-height:28px;padding:1px 12px;font-size:13px;border-radius:8px}#two .fr{flex:1;min-height:0;display:flex}#two iframe{flex:1;min-width:0;min-height:0;width:100%;border:0}#two iframe+iframe{border-left:3px solid var(--line)}#two .ud{flex-direction:column}#two .ud iframe+iframe{border-left:0;border-top:3px solid var(--line)}
 #set .hd{position:sticky;top:-14px;z-index:1;background:var(--bg);margin:-14px 0 0;padding:14px 0 8px;gap:8px}#set .hd h2{flex:1}#lookAll.sure{color:var(--bm);border-color:var(--bm)}
 .ear{white-space:pre-line;margin:6px 0;font-size:14px}
-.tw{display:flex;flex-wrap:wrap;gap:0 8px}#mvc{display:flex;justify-content:space-between;gap:6px}#mvc button{flex:1;min-width:0;min-height:54px;padding:0;display:grid;place-items:center}#mvc i{width:28px;height:28px;border-radius:50%}#mvc .i-y i{background:#f5d547}#mvc .i-g i{background:#a5d88e}#mvc .i-b i{background:#a3c4f0}#mvc .i-p i{background:#f2a7b9}#mvc .i-v i{background:#c7b5ef}#mvc b{font-size:20px;text-decoration:underline 2px #e5483c;text-underline-offset:4px}
+.tw{display:flex;flex-wrap:wrap;gap:0 8px}#mvc,#ixc{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px}#mvc button,#ixc button{min-width:0;min-height:54px;padding:0;display:grid;place-items:center}#mvc i,#ixc i{width:28px;height:28px;border-radius:50%}.ikr{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px}.ikr .sw{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}.ikr .sw.ln{border:0;border-radius:0;height:4px}.ikr b{flex:1;min-width:0;font-weight:500;margin-left:8px;overflow-wrap:anywhere}.ikr.hid b,.ikr.hid .sw{opacity:.45}.list .ikr button{flex:none;width:auto;min-height:44px;padding:0 8px;font-size:14px;border:0;background:transparent;color:var(--ac);white-space:nowrap}#ieq{display:flex;flex-wrap:wrap;gap:8px}#ieq button{width:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center}#ieq i{width:28px;height:28px;border-radius:50%}#ieq [aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}#ies{margin:0;padding:12px;border:1px solid var(--line);border-radius:10px}#mvc b,#ixc b{font-size:20px;text-decoration:underline 2px #e5483c;text-underline-offset:4px}
 .srt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.srt button{min-height:30px;padding:1px 12px;font-size:13px;border-radius:15px}.srt button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);font-weight:700}#sh .srt{margin:0;flex:1 1 auto}
 .list small.stray{color:var(--bm)}
 .wipe{display:block;margin:10px 0}.wipe.sure{color:var(--bm);border-color:var(--bm)}.wipe[hidden]{display:none}
 .hd{display:flex;justify-content:space-between;align-items:center}
 .own{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px}.pk{display:flex;gap:6px;margin-top:10px}.pk button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 2px;font-size:14px}.pk button.on{border-color:var(--ac);color:var(--ac);font-weight:600;box-shadow:inset 0 0 0 1px var(--ac)}.pk i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--sub)}.bars label{display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}.bars{margin-top:8px}.bars input{flex:1;min-width:0;height:32px;margin:0}.wb input{-webkit-appearance:none;appearance:none;height:18px!important;border-radius:9px;border:1px solid var(--sub)}.wb input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #555;box-shadow:0 1px 4px #0006}.wb input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #555}.bars output{width:30px;text-align:right;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}.cp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;cursor:pointer}.cp input{width:72px;height:40px;padding:3px;border:1px solid var(--sub);border-radius:10px;background:var(--bg)}.smp{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt,var(--ink));font:17px/1.8 "Hiragino Mincho ProN","YuMincho","Noto Serif CJK JP",serif}.smp span{background:var(--hl);color:var(--hlt);border-radius:3px}.own .sub{margin:8px 0 0}.bs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.bs button{flex:1 0 auto;padding:4px 8px;min-height:38px;font-size:13px}
-.opt{margin-top:12px}.opt>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.opt button{flex:1 0 auto;padding:6px 8px;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:0 14px}.pair .opt button{padding:6px 3px}.opt{margin-top:12px}.opt>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.opt button{flex:1 0 auto;padding:6px 8px;font-size:14px}
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.36<br>(2027年1月2日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
-<div id="tabs" role="group" aria-label="種類" hidden></div><div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">ファイルを開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden>  <button id="bAll" style="margin-top:8px">しおり・マーカー</button> <button id="bKeep0" style="margin-top:8px">しおり・マーカーの控え</button> <button id="bSet0" style="margin-top:8px">設定</button> <button id="bTwo" style="margin-top:8px">2冊を並べる</button><input type="file" id="kf" accept=".json,application/json" multiple hidden><p class="sub" id="fold"></p></div>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="ver">バージョン 1.37<br>(2027年1月2日)</p></div><h1>EPUB リーダー+編集</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。MP3・M4A・MP4も再生できます。EPUBは、気になった文をその場で直せます。</p>
+<div id="tabs" role="group" aria-label="種類" hidden></div><div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">ファイルを開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden>  <button id="bAll" style="margin-top:8px">しおり・マーカー</button> <button id="bSet0" style="margin-top:8px">設定</button> <button id="bTwo" style="margin-top:8px">2冊を並べる</button><input type="file" id="kf" accept=".json,application/json" multiple hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm" aria-label="しおりとマーカーの一覧">しおり<span class="w">・マーカー</span></button><button id="bToc">目次</button><button id="bSet">設定</button><button id="bTwo2" aria-label="2冊目を開いて並べる">2冊</button><button id="rib" aria-label="ここにしおりを付ける"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20.5l-6-4.6-6 4.6V4.5a1 1 0 0 1 1-1z"/></svg></button></div>
  <div id="mid"><video id="vi" playsinline webkit-playsinline preload="auto" aria-label="動画"></video><button id="full" hidden>全画面</button><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="ink" role="toolbar" aria-label="マーカー" hidden></div><div id="toast" role="status" hidden></div></div>
@@ -102,10 +102,13 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
   <div class="spd" id="pre" hidden></div></div>
 </div>
 <div class="sheet" id="toc" hidden><div role="dialog" aria-label="目次"><div class="hd"><h2>目次</h2><button data-x>閉じる</button></div><ul class="list" id="tl"></ul></div></div>
-<div class="sheet" id="bms" hidden><div role="dialog" aria-label="しおり"><div class="pin"><div class="hd"><h2>しおり・マーカー</h2><button data-x>閉じる</button></div><div class="two" role="group" aria-label="出す一覧"><button id="bh" aria-pressed="true">しおり</button><button id="ih" aria-pressed="false">マーカー</button><button id="bKeepB" aria-pressed="false" hidden>控え</button></div><div class="srt" id="mkSort" role="group" aria-label="並べ方"></div></div><div id="pb"><div class="tw"><button class="wipe" id="bw" hidden></button><button class="wipe" id="mvAll" hidden>全部マーカーにする</button><button class="wipe" id="mvBack" hidden></button></div><ul class="list" id="bl"></ul><p class="sub" id="bn">しおりはまだありません。残したいところで、下の「しおり」を押してください。</p></div><div id="pi" hidden><button class="wipe" id="iw" hidden></button><ul class="list" id="il"></ul><p class="sub" id="in">マーカーはまだありません。下の「マーカー」を押すとハイライトの文に、文章を長押しして選ぶと好きな所に付けられます。</p></div></div></div>
+<div class="sheet" id="bms" hidden><div role="dialog" aria-label="しおり"><div class="pin"><div class="hd"><h2>しおり・マーカー</h2><button data-x>閉じる</button></div><div class="two" role="group" aria-label="出す一覧"><button id="bh" aria-pressed="true">しおり</button><button id="ih" aria-pressed="false">マーカー</button><button id="bKeepB" aria-pressed="false" hidden>控え</button></div><div class="srt" id="mkSort" role="group" aria-label="並べ方"></div></div><div id="pb"><div class="tw"><button class="wipe" id="bw" hidden></button><button class="wipe" id="mvAll" hidden>全部マーカーにする</button><button class="wipe" id="mvBack" hidden></button></div><ul class="list" id="bl"></ul><p class="sub" id="bn">しおりはまだありません。残したいところで、下の「しおり」を押してください。</p></div><div id="pi" hidden><div class="tw"><button class="wipe" id="iw" hidden></button><button class="wipe" id="ihc">マーカーの色</button></div><p class="sub" id="ihn" style="margin:0 0 8px"></p><ul class="list" id="il"></ul><p class="sub" id="in">マーカーはまだありません。下の「マーカー」を押すとハイライトの文に、文章を長押しして選ぶと好きな所に付けられます。</p></div></div></div>
 <div class="sheet" id="find" hidden><div role="dialog" aria-label="検索"><div class="hd"><h2>本文を検索</h2><button data-x>閉じる</button></div>
 <form id="qf"><input type="search" id="q" enterkeyhint="search" autocomplete="off" placeholder="例:癒し" aria-label="検索する言葉"></form><p class="sub" id="qs" role="status" style="margin:8px 0 0"></p><ul class="list" id="rl"></ul><button id="qm" style="width:100%" hidden>さらに表示</button></div></div>
 <div class="sheet" id="set" hidden><div role="dialog" aria-label="設定"><div class="hd"><h2>設定</h2><button id="lookAll" hidden>全部の本に使う</button><button data-x>閉じる</button></div><div id="opts"></div></div></div>
+<div class="sheet" id="ik" hidden><div role="dialog" aria-label="マーカーの色"><div class="hd"><h2>マーカーの色</h2><button data-x>閉じる</button></div><ul class="list" id="ikl"></ul><p class="sub" id="ikn" style="margin:10px 0">「隠す」を押すと、その色のマーカーを本文と一覧に出しません。記録は残り、「表示」でまた出ます。</p><button id="ika" class="p" style="width:100%">色を増やす</button><button id="ikb" style="width:100%;margin:8px 0 0" hidden>はじめの6色に戻す</button></div></div>
+<div class="sheet" id="ie" hidden><div role="dialog" aria-label="色を作る"><h2 id="iet" style="margin:0 0 10px"></h2><label class="sub" for="ien">名前</label><input id="ien" type="text" maxlength="20" autocomplete="off" style="width:100%;font-size:16px;margin:4px 0 10px"><div class="two" id="iel" role="group" aria-label="付け方" style="margin:0 0 10px"><button data-l="0">塗る</button><button data-l="1">下線</button></div><p id="ies">文章に<span>このように付きます</span>。</p><p class="sub" style="margin:12px 0 6px">基本の色から選ぶ</p><div id="ieq" role="group" aria-label="基本の色"></div><p class="sub" style="margin:12px 0 0">自分で混ぜる</p><div class="bars" id="ieb"></div><label class="cp"><span>カラーピッカーで選ぶ</span><input type="color" id="iep"></label><div style="display:grid;gap:8px;margin-top:12px"><button id="ieo" class="p">決める</button><button data-x>やめる</button></div></div></div>
+<div class="sheet" id="ix" hidden><div role="dialog" aria-label="色を削除"><h2 style="margin:0">色を削除</h2><p class="sub" id="ixt" style="margin:8px 0 12px;white-space:pre-line"></p><div id="ixc"></div><button id="ixd" style="width:100%;margin-top:12px;color:var(--bm)"></button><button data-x style="width:100%;margin-top:8px">やめる</button></div></div>
 <div class="sheet" id="mv" hidden><div role="dialog" aria-label="マーカーへ移す"><h2 style="margin:0">マーカーにする</h2><p class="sub" id="mvt" style="margin:8px 0 12px;overflow-wrap:anywhere;white-space:pre-line"></p><div class="two" id="mvk" role="group" aria-label="しおりをどうするか" style="margin:0 0 12px"><button data-k="0">しおりは外す</button><button data-k="1">しおりも残す</button></div><div id="mvc"></div><button data-x style="width:100%;margin-top:12px">やめる</button></div></div>
 <div class="sheet" id="nm" hidden><div role="dialog" aria-label="マーカーの題名"><h2 style="margin:0">マーカーの題名</h2><p class="sub" id="nt" style="margin:8px 0 12px;overflow-wrap:anywhere"></p><input id="ni" maxlength="60" placeholder="題名(なくてもかまいません)" autocomplete="off" style="width:100%;box-sizing:border-box;margin:0 0 12px"><div style="display:grid;gap:8px"><button class="p" id="ny">この題名を付ける</button><button id="nn">題名なしにする</button><button id="nq">次から聞かない</button></div></div></div>
 <div class="sheet" id="all" hidden><div role="dialog" aria-label="しおり・マーカーの一覧"><div class="pin"><div class="hd"><h2>しおり・マーカー</h2><button data-x>閉じる</button></div><div class="two" role="group" aria-label="しおりの画面"><button aria-pressed="true">一覧</button><button id="bKeep" aria-pressed="false">控え</button></div></div><p id="as" style="margin:10px 0 0"></p><ul class="list" id="al"></ul><p class="sub">本を押すと、その本を開いて一覧を出します。</p></div></div>
@@ -208,6 +211,94 @@ class Zip{
   async head(name,n){const e=this.m.get(name),b=await this.raw(name);if(!e.how)return new Uint8Array(await b.slice(0,n).arrayBuffer());const r=b.stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(),a=[];let k=0;while(k<n){const{value,done}=await r.read();if(done)break;a.push(value);k+=value.length}r.cancel().catch(()=>{});return cat(a).subarray(0,n)}
   async text(name){return new TextDecoder().decode(await(await this.blob(name)).arrayBuffer())}}
 
+/* ───────── MP3 変換(MPEG-1/2 Layer III)─────────
+   通信も外部ライブラリも使わない。表の数値は ISO/IEC 11172-3・13818-3 の規格値。 */
+const MP3MK=()=>{
+const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const HT={};for(const[k,[n,c,l]]of Object.entries({1:[2,"AQABAAEAAAA=","AQMCAw=="],2:[3,"AQACAAEAAwABAAEAAwACAAAA","AQMGAwMFBQUG"],3:[3,"AwACAAEAAQABAAEAAwACAAAA","AgIGAwIFBQUG"],5:[4,"AQACAAYABQADAAEABAAEAAcABQAHAAEABgABAAEAAAA=","AQMGBwMDBgcGBgcIBwYHCA=="],6:[4,"BwADAAUAAQAGAAIAAwACAAUABAAEAAEAAwADAAIAAAA=","AwMFBwMCBAUEBAUGBgUGBw=="],7:[6,"AQACAAoAEwAQAAoAAwADAAcACgAFAAMACwAEAA0AEQAIAAQADAALABIADwALAAIABwAGAAkADgADAAEABgAEAAUAAwACAAAA","AQMGCAgJAwQGBwcIBgUHCAgJBwcICQkJBwcICQkKCAgJCgoK"],8:[6,"AwAEAAYAEgAMAAUABQABAAIAEAAJAAMABwADAAUADgAHAAMAEwARAA8ADQAKAAQADQAFAAgACwAFAAEADAAEAAQAAQABAAAA","AgMGCAgJAwIECAgIBgQGCAgJCAgICQkKCAcICQoKCQgJCQsL"],9:[6,"BwAFAAkADgAPAAcABgAEAAUABQAGAAcABwAGAAgACAAIAAUADwAGAAkACgAFAAEACwAHAAkABgAEAAEADgAEAAYAAgAGAAAA","AwMFBggJAwMEBQYIBAQFBgcIBgUGBwcIBwYHBwgJCAcICAkJ"],10:[8,"AQACAAoAFwAjAB4ADAARAAMAAwAIAAwAEgAVAAwABwALAAkADwAVACAAKAATAAYADgANABYAIgAuABcAEgAHABQAEwAhAC8AGwAWAAkAAwAfABYAKQAaABUAFAAFAAMADgANAAoACwAQAAYABQABAAkACAAHAAgABAAEAAIAAAA=","AQMGCAkJCQoDBAYHCAkICAYGBwgJCgkJBwcICQoKCQoICAkKCgoKCgkJCgoLCwoLCAgJCgoKCwsJCAkKCgsLCw=="],11:[8,"AwAEAAoAGAAiACEAFQAPAAUAAwAEAAoAIAARAAsACgALAAcADQASAB4AHwAUAAUAGQALABMAOwAbABIADAAFACMAIQAfADoAHgAQAAcABQAcABoAIAATABEADwAIAA4ADgAMAAkADQAOAAkABAABAAsABAAGAAYABgADAAIAAAA=","AgMFBwgJCAkDAwQGCAgHCAUFBgcICQgIBwYHCQgKCAkICAgJCQoJCggICQoKCwoLCAcHCAkKCgoIBwgJCgoKCg=="],12:[8,"CQAGABAAIQApACcAJgAaAAcABQAGAAkAFwAQABoACwARAAcACwAOABUAHgAKAAcAEQAKAA8ADAASABwADgAFACAADQAWABMAEgAQAAkABQAoABEAHwAdABEADQAEAAIAGwAMAAsADwAKAAcABAABABsADAAIAAwABgADAAEAAAA=","BAMFBwgJCQkDAwQFBwcICAUEBQYHCAcIBgUGBgcICAgHBgcHCAgICQgHCAgICQgJCAcHCAgJCQoJCAgJCQkJCg=="],13:[16,"AQAFAA4AFQAiADMALgBHACoANABEADQAQwAsACsAEwADAAQADAATAB8AGgAsACEAHwAYACAAGAAfACMAFgAOAA8ADQAXACQAOwAxAE0AQQAdACgAHgAoABsAIQAqABAAFgAUACUAPQA4AE8ASQBAACsATAA4ACUAGgAfABkADgAjABAAPAA5AGEASwByAFsANgBJADcAKQAwADUAFwAYADoAGwAyAGAATABGAF0AVABNADoATwAdAEoAMQApABEALwAtAE4ASgBzAF4AWgBPAEUAUwBHADIAOwAmACQADwBIACIAOABfAFwAVQBbAFoAVgBJAE0AQQAzACwAKwAqACsAFAAeACwANwBOAEgAVwBOAD0ALgA2ACUAHgAUABAANQAZACkAJQAsADsANgBRAEIATAA5ADYAJQASACcACwAjACEAHwA5ACoAUgBIAFAALwA6ADcAFQAWABoAJgAWADUAGQAXACYARgA8ADMAJAA3ABoAIgAXABsADgAJAAcAIgAgABwAJwAxAEsAHgA0ADAAKAA0ABwAEgARAAkABQAtABUAIgBAADgAMgAxAC0AHwATAAwADwAKAAcABgADADAAFwAUACcAJAAjADUAFQAQABcADQAKAAYAAQAEAAIAEAAPABEAGwAZABQAHQALABEADAAQAAgAAQABAAAAAQA=","AQQGBwgJCQoJCgsLDAwNDQMEBgcICAkJCQkKCgsMDAwGBgcICQkKCgkKCgsLDA0NBwcICQkKCgoKCwsLCwwNDQgHCQkKCgsLCgsLDAwNDQ4JCAkKCgoLCwsLDAsNDQ4OCQkKCgsLCwsLDAwMDQ0ODgoJCgsLCwwMDAwNDQ0OEBAJCAkKCgsLDAwMDA0NDg8PCgkKCgsLCw0MDQ0ODg4QDwoKCgsLDAwNDA0ODQ4PEBELCgoLDAwMDA0NDQ4PDw8QCwsLDAwNDA0ODg8PDxAQEAwLDA0NDQ4ODg4ODxAPEBANDAwNDQ0PDg4RDw8PERAQDAwNDg4ODw4PDxAQExITEA=="],15:[16,"BwAMABIANQAvAEwAfABsAFkAewBsAHcAawBRAHoAPwANAAUAEAAbAC4AJAA9ADMAKgBGADQAUwBBACkAOwAkABMAEQAPABgAKQAiADsAMAAoAEAAMgBOAD4AUAA4ACEAHQAcABkAKwAnAD8ANwBdAEwAOwBdAEgANgBLADIAHQA0ABYAKgAoAEMAOQBfAE8ASAA5AFkARQAxAEIALgAbAE0AJQAjAEIAOgA0AFsASgA+ADAATwA/AFoAPgAoACYAfQAgADwAOAAyAFwATgBBADcAVwBHADMASQAzAEYAHgBtADUAMQBeAFgASwBCAHoAWwBJADgAKgBAACwAFQAZAFoAKwApAE0ASQA/ADgAXABNAEIALwBDADAANQAkABQARwAiAEMAPAA6ADEAWABMAEMAagBHADYAJgAnABcADwBtADUAMwAvAFoAUgA6ADkAMABIADkAKQAXABsAPgAJAFYAKgAoACUARgBAADQAKwBGADcAKgAZAB0AEgALAAsAdgBEAB4ANwAyAC4ASgBBADEAJwAYABAAFgANAA4ABwBbACwAJwAmACIAPwA0AC0AHwA0ABwAEwAOAAgACQADAHsAPAA6ADUALwArACAAFgAlABgAEQAMAA8ACgACAAEARwAlACIAHgAcABQAEQAaABUAEAAKAAYACAAGAAIAAAA=","AwQFBwcICQkJCgoLCwsMDQQDBQYHBwgICAkJCgoKCwsFBQUGBwcICAgJCQoKCwsLBgYGBwcICAkJCQoKCgsLCwcGBwcICAkJCQkKCgoLCwsIBwcICAgJCQkJCgoLCwsMCQcICAgJCQkJCgoKCwsMDAkICAkJCQkKCgoKCgsLCwwJCAgJCQkJCgoKCgsLDAwMCQgJCQkJCgoKCwsLCwwMDAoJCQkKCgoKCgsLCwsMDQwKCQkJCgoKCgsLCwsMDAwNCwoJCgoKCwsLCwsLDAwNDQsKCgoKCwsLCwwMDAwMDQ0MCwsLCwsLCwwMDAwNDQwNDAsLCwsLCwwMDAwMDQ0NDQ=="],16:[16,"AQAFAA4ALABKAD8AbgBdAKwAlQCKAPIA4QDDAHgBEQADAAQADAAUACMAPgA1AC8AUwBLAEQAdwDJAGsAzwAJAA8ADQAXACYAQwA6AGcAWgChAEgAfwB1AG4A0QDOABAALQAVACcARQBAAHIAYwBXAJ4AjAD8ANQAxwCDAW0BGgBLACQARABBAHMAZQCzAKQAmwAIAfYA4gCLAX4BagEJAEIAHgA7ADgAZgC5AK0ACQGOAP0A6ACQAYQBegG9ARAAbwA2ADQAZAC4ALIAoACFAAEB9ADkANkAgQFuAcsCCgBiADAAWwBYAKUAnQCUAAUB+ACXAY0BdAF8AXkDdAMIAFUAVABRAJ8AnACPAAQB+QCrAZEBiAF/AdcCyQLEAgcAmgBMAEkAjQCDAAAB9QCqAZYBigGAAd8CZwHGAmABCwCLAIEAQwB9APcA6QDlANsAiQHnAuEC0AJ1A3IDtwEEAPMAeAB2AHMA4wDfAIwB6gLmAuAC0QLIAsIC3wC0AQYAygDgAN4A2gDYAIUBggF9AWwBeAO7AcMCuAG1AcAGBADrAtMA0gDQAHIBewHeAtMCygLHBnMDbQNsA4MNYQMCAHkBcQFmALsA1gLSAmYBxwLFAmIDxgZnA4INZgOyAQAADAAKAAcACwAKABEACwAJAA0ADAAKAAcABQADAAEAAwA=","AQQGCAkJCgoLCwsMDAwNCQMEBgcICQkJCgoKCwwLDAgGBgcICQkKCgsKCwsLDAwJCAcICQkKCgoLCwwMDA0NCgkICQkKCgsLCwwMDA0NDQkJCAkJCgsLDAsMDA0NDQ4KCgkJCgsLCwsMDAwMDQ0OCgoJCgoLCwsMDA0NDQ0PDwoKCgoLCwsMDA0NDQ0ODg4KCwoKCwsMDA0NDQ0ODQ4NCwsLCgsMDAwMDQ4ODg8PDgoMCwsLDAwNDg4ODg4ODQ4LDAwMDAwNDQ0NDw4ODg4QCw4MDAwNDQ4ODhAPDw8RDwsNDQsMDg4NDg4PEA8RDw4LCQgICQkKCgoLCwsLCwsLCA=="],24:[16,"DwANAC4AUACSAAYB+ACyAaoBnQKNAokCbQIFAggEWAAOAAwAFQAmAEcAggB6ANgA0QDGAEcBWQE/ASkBFwEqAC8AFgApAEoARACAAHgA3QDPAMIAtgBUATsBJwEdAhIAUQAnAEsARgCGAH0AdADcAMwAvgCyAEUBNwElAQ8BEACTAEgARQCHAH8AdgBwANIAyAC8AGABQwEyAR0BHAIOAAcBQgCBAH4AdwByANYAygDAALQAVQE9AS0BGQEGAQwA+QB7AHkAdQBxANcAzgDDALkAWwFKATQBIwEQAQgCCgCzAXMAbwBtANMAywDEALsAYQFMATkBKgEbARMCfQERAKsB1ADQAM0AyQDBALoAsQCpAEABLwEeAQwBAgJ5ARAATwHHAMUAvwC9ALUArgBNAUEBMQEhARMBCQJ7AXMBCwCcArgAtwCzAK8AWAFLAToBMAEiARUBEgJ/AXUBbgEKAIwCWgGrAKgApAA+ATUBKwEfARQBBwEBAncBcAFqAQYAiAJCATwBOAEzAS4BJAEcAQ0BBQEAAngBcgFsAWcBBABsAiwBKAEmASABGgERAQoBAwJ8AXYBcQFtAWkBZQECAAkEGAEWARIBCwEIAQMBfgF6AXQBbwFrAWgBZgFkAQAAKwAUABMAEQAPAA0ACwAJAAcABgAEAAcABQADAAEAAwA=","BAQGBwgJCQoKCwsLCwsMCQQEBQYHCAgJCQkKCgoKCggGBQYHBwgICQkJCQoKCgsHBwYHBwgICAkJCQkKCgoKBwgHBwgICAgJCQkKCgoKCwcJBwgICAgJCQkJCgoKCgoHCQgICAgJCQkJCgoKCgoLBwoICAgJCQkJCgoKCgoLCwgKCQkJCQkJCQkKCgoKCwsICgkJCQkJCQoKCgoKCwsLCAsJCQkJCgoKCgoKCwsLCwgLCgkJCQoKCgoKCgsLCwsICwoKCgoKCgoKCgsLCwsLCAsKCgoKCgoKCwsLCwsLCwgMCgoKCgoKCwsLCwsLCwsICAcHBwcHBwcHBwcICAgIBA=="]}))HT[k]={n,c:new Uint16Array(raw(c).buffer),l:raw(l)};
+const WIN=new Float64Array(512);{const w=new Int32Array(raw("AAAAAP////////////////////////////////7////+/////v////7////9/////f////z////8////+/////v////6////+f////n////4////9/////b////1////8/////L////w////7////+3////r////6P///+b////j////4f///93////a////1////9P////P////y////8b////B////vP///7f///+x////q////6X///+f////mP///5H///+L////g////3z///91////bf///2b///9f////V////1D///9J////Qv///zz///82////MP///9UAAADaAAAA3gAAAOEAAADjAAAA5AAAAOQAAADjAAAA4AAAAN0AAADXAAAA0AAAAMgAAAC9AAAAsQAAAKMAAACSAAAAfwAAAGoAAABTAAAAOQAAAB0AAAD+////3P///7j///+R////Z////zv///8M////2v7//6X+//9v/v//Nf7///n9//+7/f//e/3//zn9///1/P//sPz//2n8//8h/P//2Pv//4/7//9G+////fr//7T6//9s+v//Jvr//+H5//+e+f//Xvn//yH5///n+P//svj//4H4//9W+P//L/j//xD4///39///5ff//9v3///Z9///4Pf///H3///1BwAA0AcAAKAHAABlBwAAHgcAAMsGAABsBgAA/wUAAIYFAAAABQAAawQAAMoDAAAaAwAAXQIAAJIBAAC5AAAA0////+D+///f/f//0vz//7n7//+U+v//ZPn//yr4///m9v//mfX//0T0///p8v//h/H//yHw//+37v//TO3//9/r//9z6v//Cen//6Pn//9D5v//6eT//5nj//9T4v//GuH//+/f///V3v//zd3//9rc///92///ONv//4/a//8B2v//ktn//0TZ//8Z2f//Etn//zHZ//952f//6tn//4ja//9T2///Tdz//3jd///U3v//ZOD//yji//8i5P//rhkAAEcXAACoFAAA0REAAMAOAAB3CwAA9QcAADoEAABGAAAAGvz//7b3//8c8///S+7//0bp//8O5P//pN7//wnZ//9B0///TM3//yzH///lwP//ebr//+qz//87rf//b6b//4qf//+OmP//f5H//2CK//81g///AXz//8h0//+Pbf//WGb//yhf//8CWP//61D//+dJ///6Qv//Jzz//3M1///iLv//dij//zYi//8jHP//Qhb//5cQ//8kC///7QX///YA//9C/P7/0/f+/6zz/v/R7/7/Quz+/wTp/v8X5v7/feP+/znh/v9M3/7/t93+/3rc/v+Y2/7/ENv+/x4lAQA=").buffer);for(let i=0;i<=256;i++){const v=w[i]/65536/32;WIN[i]=v;if(i)WIN[512-i]=i&63?-v:v}}
+const BAND={44100:[4,4,4,4,4,4,6,6,8,8,10,12,16,20,24,28,34,42,50,54,76,158],48000:[4,4,4,4,4,4,6,6,6,8,10,12,16,18,22,28,34,40,46,54,54,192],32000:[4,4,4,4,4,4,6,6,8,10,12,16,20,24,30,38,46,56,68,84,102,26],
+  22050:[6,6,6,6,6,6,8,10,12,14,16,20,24,28,32,38,46,52,60,68,58,54],24000:[6,6,6,6,6,6,8,10,12,14,16,18,22,26,32,38,46,54,62,70,76,36],16000:[6,6,6,6,6,6,8,10,12,14,16,20,24,28,32,38,46,52,60,68,58,54]};
+const KB={1:[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],2:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]};
+const LIN=[1,2,3,4,6,8,10,13,4,5,6,7,8,9,11,13];
+const C1=[1,5,4,5,6,5,4,4,7,3,6,0,7,2,3,1],L1=[1,4,4,5,4,6,5,6,4,5,5,6,5,6,6,6];
+const COS=new Float64Array(32*64);for(let k=0;k<32;k++)for(let i=0;i<64;i++)COS[k*64+i]=Math.cos((2*k+1)*(i-16)*Math.PI/64);
+const MD=new Float64Array(18*36);for(let k=0;k<18;k++)for(let i=0;i<36;i++)MD[k*36+i]=Math.sin(Math.PI/36*(i+.5))*Math.cos(Math.PI/72*(2*i+19)*(2*k+1))/9;
+const CS=[],CA=[];for(const c of[-.6,-.535,-.33,-.185,-.095,-.041,-.0142,-.0037]){const q=Math.sqrt(1+c*c);CS.push(1/q);CA.push(c/q)}
+const P43=new Float64Array(8300);for(let i=0;i<8300;i++)P43[i]=Math.pow(i,4/3);
+
+class Bits{constructor(){this.b=[];this.n=0;this.a=0;this.k=0}put(v,n){for(let i=n-1;i>=0;i--){this.a=this.a<<1|(v>>>i&1);if(++this.k===8){this.b.push(this.a);this.a=0;this.k=0}}this.n+=n}align(){while(this.k)this.put(0,1)}}
+
+/* 1チャンネル分の分析: PCM → 576本の周波数成分 */
+class Filter{constructor(){this.x=new Float64Array(512);this.p=0;this.old=new Float64Array(576);this.y=new Float64Array(64);this.s=new Float64Array(576)}
+  run(pcm,at,out){const{x,y,s}=this;
+    for(let t=0;t<18;t++){for(let i=0;i<32;i++){this.p=(this.p+511)&511;const j=at+t*32+i;x[this.p]=j>=0&&j<pcm.length?pcm[j]:0}
+      for(let i=0;i<64;i++){let v=0;for(let j=i;j<512;j+=64)v+=WIN[j]*x[(this.p+j)&511];y[i]=v}
+      for(let k=0;k<32;k++){let v=0;const o=k*64;for(let i=0;i<64;i++)v+=COS[o+i]*y[i];s[k*18+t]=k&1&&t&1?-v:v}}
+    for(let k=0;k<32;k++)for(let m=0;m<18;m++){let v=0;const o=m*36;for(let i=0;i<18;i++)v+=MD[o+i]*this.old[k*18+i]+MD[o+18+i]*s[k*18+i];out[k*18+m]=v}
+    this.old.set(s);
+    for(let k=1;k<32;k++)for(let i=0;i<8;i++){const u=out[k*18-1-i],d=out[k*18+i];out[k*18-1-i]=u*CS[i]+d*CA[i];out[k*18+i]=d*CS[i]-u*CA[i]}}}
+
+const pairLen=(t,ix,a,b)=>{const h=HT[t<16?t:t<24?16:24],lin=t<16?0:LIN[t-16];let n=0;for(let i=a;i<b;i+=2){let x=ix[i],y=ix[i+1];if(x)n++;if(y)n++;if(lin){if(x>14){x=15;n+=lin}if(y>14){y=15;n+=lin}}n+=h.l[x*h.n+y]}return n};
+const CAND=[[],[1],[2,3],[5,6],[7,8,9],[7,8,9],[10,11,12],[10,11,12]];
+function best(ix,a,b){let m=0;for(let i=a;i<b;i++)if(ix[i]>m)m=ix[i];if(!m)return[0,0];let c;if(m<8)c=CAND[m];else if(m<16)c=[13,15];else{c=[];for(let t=16;t<24;t++)if(m-15<1<<LIN[t-16]){c.push(t);break}for(let t=24;t<32;t++)if(m-15<1<<LIN[t-16]){c.push(t);break}}
+  let r=[0,1e9];for(const t of c){const n=pairLen(t,ix,a,b);if(n<r[1])r=[t,n]}return r}
+
+async function encode(ch,rate,kbps,prog,{off=0,count:many=0}={}){
+  const v1=rate>=32000,ver=v1?1:2,bi=KB[ver].indexOf(kbps),ri={44100:0,48000:1,32000:2,22050:0,24000:1,16000:2}[rate];
+  if(bi<1||ri===undefined)throw new Error("この形式のMP3には変換できません("+rate+"Hz・"+kbps+"kbps)");
+  const nch=ch.length,gr=v1?2:1,side=v1?(nch>1?32:17):(nch>1?17:9),spf=576*gr,W=BAND[rate],E=[0];for(const w of W)E.push(E.at(-1)+w);
+  const lim=v1?511:255,filt=ch.map(()=>new Filter()),n=ch[0].length,drop=v1?1:2,lead=1152-1057,frames=many?many+drop:Math.ceil((n+1152+lead)/spf);
+  /* 聞こえの下限(絶対閾値)。最大音量の正弦波を 96dB とみなす */
+  const ath=W.map((w,b)=>{let m=1e9;for(let i=E[b];i<E[b+1];i++){const f=Math.max(.02,(i+.5)*rate/1152/1000);m=Math.min(m,3.64*Math.pow(f,-.8)-6.5*Math.exp(-.6*(f-3.3)**2)+.001*f**4)}return Math.pow(10,(Math.min(m,90)-100)/10)});
+  const cut=Math.min(576,Math.round(Math.min(rate/2,kbps/nch<=24?7000:kbps/nch<=32?9800:kbps/nch<=48?11025:16000)*1152/rate));
+  const stream=[];let free=0,err=0,yieldAt=performance.now();
+  const xr=new Float64Array(576),x34=new Float64Array(576),ix=new Int32Array(576),keep=new Int32Array(576);
+  const SL=v1?[[0,0],[0,1],[0,2],[0,3],[3,0],[1,1],[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,2],[4,3]]:null;
+  function quant(gg,sf,sc){let top=0;for(let b=0;b<22;b++){const g=Math.pow(2,-.1875*(gg-210-(b<21?sf[b]*2*(1+sc):0)));for(let i=E[b];i<E[b+1];i++){const q=i<cut?Math.floor(x34[i]*g+.4054):0;if(q>8206)return-1;ix[i]=q;if(q>top)top=q}}return top}
+  function noise(gg,sf,sc,out){for(let b=0;b<22;b++){const s=Math.pow(2,.25*(gg-210-(b<21?sf[b]*2*(1+sc):0)));let e=0;for(let i=E[b];i<E[b+1];i++){const d=Math.abs(xr[i])-P43[ix[i]]*s;e+=d*d}out[b]=e/W[b]}}
+  function count(r){let z=576;while(z>1&&!ix[z-1]&&!ix[z-2])z-=2;let big=z;while(big>3&&ix[big-1]<2&&ix[big-2]<2&&ix[big-3]<2&&ix[big-4]<2)big-=4;
+    let a=0,b=0;for(let i=big;i<z;i+=4){const v=ix[i]*8+ix[i+1]*4+ix[i+2]*2+ix[i+3],s=(ix[i]?1:0)+(ix[i+1]?1:0)+(ix[i+2]?1:0)+(ix[i+3]?1:0);a+=L1[v]+s;b+=4+s}
+    r.big=big;r.end=z;r.c1=b<a?1:0;let bits=Math.min(a,b);r.r0=0;r.r1=0;r.t=[0,0,0];r.e=[big,big];
+    if(big){let k=0;while(E[k+1]<big)k++;k++;   /* big を含む帯域の数 */
+      let r0=Math.max(1,Math.min(16,Math.round(k/3))),r1=Math.max(1,Math.min(8,Math.round(k/3)));if(r0+r1>21)r1=21-r0;const e0=Math.min(big,E[r0]),e1=Math.min(big,E[Math.min(22,r0+r1)]);r.r0=r0-1;r.r1=r1-1;r.e=[e0,e1];
+      for(const[i,p,q]of[[0,0,e0],[1,e0,e1],[2,e1,big]]){const[t,l]=q>p?best(ix,p,q):[0,0];r.t[i]=t;bits+=l}}
+    return bits}
+  function sfBits(sf){const mx=(a,b)=>{let m=0;for(let i=a;i<b;i++)m=Math.max(m,sf[i]);return m},len=m=>m?32-Math.clz32(m):0;
+    if(v1){const a=len(mx(0,11)),b=len(mx(11,21));let r=null;SL.forEach(([p,q],i)=>{if(p>=a&&q>=b){const n=11*p+10*q;if(!r||n<r.n)r={c:i,n,l:[[11,p],[10,q]]}}});return r}
+    const l=[len(mx(0,6)),len(mx(6,11)),len(mx(11,16)),len(mx(16,21))];if(l[0]>4||l[1]>4||l[2]>3||l[3]>3)return null;return{c:(l[0]*5+l[1])*16+l[2]*4+l[3],n:6*l[0]+5*(l[1]+l[2]+l[3]),l:[[6,l[0]],[5,l[1]],[5,l[2]],[5,l[3]]]}}
+  /* 予算のビット数で、耳に付きにくい形に雑音を配る */
+  function shape(budget){const r={gg:0,sf:new Int32Array(22),sc:0,bits:0,s:{c:0,n:0,l:[]},c1:0,big:0,t:[0,0,0],r0:0,r1:0,e:[0,0],end:0};let pk=0;for(let i=0;i<576;i++){const a=i<cut?Math.abs(xr[i]):0;x34[i]=Math.sqrt(a*Math.sqrt(a));if(a>pk)pk=a}keep.fill(0);if(pk<1e-7)return r;
+    const en=new Float64Array(22),mask=new Float64Array(22),nz=new Float64Array(22);for(let b=0;b<22;b++){let e=0;for(let i=E[b];i<E[b+1];i++)e+=xr[i]*xr[i];en[b]=e/W[b]}
+    for(let b=0;b<22;b++){let m=0;for(let c=0;c<22;c++){const d=b-c;m=Math.max(m,en[c]*Math.pow(10,-(d>=0?d*1:-d*2.5)))}mask[b]=Math.max(m*Math.pow(10,-(b<7?2:b<14?1.7:1.3)),ath[b])}
+    const sf=new Int32Array(22);let bestScore=1e99;const T={};
+    for(let it=0;it<14;it++){const s=sfBits(sf);if(!s)break;const fit=g=>{const t=quant(g,sf,0);if(t<0)return 1e9;return count(T)+s.n};
+      let lo=100,hi=255;while(lo<hi){const m=lo+hi>>1;fit(m)<=budget?hi=m:lo=m+1}let gg=lo;if(fit(gg)>budget)break;noise(gg,sf,0,nz);
+      const ok=()=>{for(let b=0;b<22;b++)if(nz[b]>mask[b])return false;return true};
+      if(ok()){while(gg<255){fit(gg+1);noise(gg+1,sf,0,nz);if(!ok())break;gg++}fit(gg);noise(gg,sf,0,nz)}   /* 余ったビットは次に回す */
+      const bits=fit(gg);let score=0,worst=0;for(let b=0;b<22;b++){const q=nz[b]/mask[b];if(q>1)score+=Math.log10(q)**2*(b<18?1:.5);if(b<21&&q>worst)worst=q}
+      if(score<bestScore-1e-9){bestScore=score;Object.assign(r,{gg,bits,s,c1:T.c1,big:T.big,t:[...T.t],r0:T.r0,r1:T.r1,e:[...T.e],end:T.end});r.sf.set(sf);keep.set(ix)}
+      if(!score)break;let all=true;for(let b=0;b<21;b++)if(nz[b]>mask[b]&&nz[b]>worst*.18)sf[b]++;else if(!sf[b])all=false;if(all)break}
+    return r}
+  const avg=Math.floor(((v1?144:72)*kbps*1000/rate-4-side)*8/gr/nch);
+  const files=[];
+  for(let f=0;f<frames;f++){err+=(v1?144:72)*kbps*1000;let size=Math.floor(err/rate);err-=size*rate;const base=Math.floor((v1?144:72)*kbps*1000/rate),pad=size>base?1:0;size=base+pad;const cap=size-4-side,mdb=f===drop?0:Math.min(free,lim);
+    /* mdb より多い空きは使えないので 0 で埋める */
+    if(free>mdb){for(let i=free-mdb;i>0;i--)stream.push(0);free=mdb}
+    if(f===drop){stream.length=0;files.length=0}const res=free*8,S=new Bits(),M=new Bits();S.put(mdb,v1?9:8);S.put(0,v1?(nch>1?3:5):(nch>1?2:1));if(v1)S.put(0,4*nch);
+    let room=(cap+free)*8-8;
+    for(let g=0;g<gr;g++)for(let c=0;c<nch;c++){filt[c].run(ch[c],off+f*spf+g*576-lead,xr);const left=(gr-g)*nch-c-1,budget=Math.max(0,Math.min(4000,room-left*avg,Math.floor(avg+res*.6)));const r=shape(budget);
+      room-=r.bits;S.put(r.bits,12);S.put(r.big>>1,9);S.put(r.gg,8);S.put(r.s.c,v1?4:9);S.put(0,1);for(const t of r.t)S.put(t,5);S.put(r.r0,4);S.put(r.r1,3);if(v1)S.put(0,1);S.put(0,1);S.put(r.c1,1);
+      const at=M.n;let b=0;for(const[k,l]of r.s.l)for(let i=0;i<k;i++,b++)if(l)M.put(r.sf[b],l);
+      const ed=[0,r.e[0],r.e[1],r.big];for(let q=0;q<3;q++){const t=r.t[q];if(!t)continue;const h=HT[t<16?t:t<24?16:24],lin=t<16?0:LIN[t-16];for(let i=ed[q];i<ed[q+1];i+=2){const x=keep[i],y=keep[i+1],X=lin?Math.min(x,15):x,Y=lin?Math.min(y,15):y,k=X*h.n+Y;M.put(h.c[k],h.l[k]);if(lin&&X===15)M.put(x-15,lin);if(x)M.put(xr[i]<0?1:0,1);if(lin&&Y===15)M.put(y-15,lin);if(y)M.put(xr[i+1]<0?1:0,1)}}
+      for(let i=r.big;i<r.end;i+=4){const v=keep[i]*8+keep[i+1]*4+keep[i+2]*2+keep[i+3];r.c1?M.put(15-v,4):M.put(C1[v],L1[v]);for(let j=0;j<4;j++)if(keep[i+j])M.put(xr[i+j]<0?1:0,1)}
+      if(M.n-at!==r.bits)throw new Error("変換中に計算が合わなくなりました")}
+    M.align();S.align();for(const v of M.b)stream.push(v);free+=cap-M.b.length;
+    files.push({h:[255,v1?0xFB:0xF3,bi<<4|ri<<2|pad<<1,nch>1?0:0xC0],s:S.b,cap});
+    if(performance.now()-yieldAt>50){prog&&prog(f/frames);await new Promise(r=>setTimeout(r));yieldAt=performance.now()}}
+  while(free-->0)stream.push(0);
+  let total=0;for(const x of files)total+=4+x.s.length+x.cap;const o=new Uint8Array(total);let p=0,q=0;for(const x of files){o.set(x.h,p);p+=4;o.set(x.s,p);p+=x.s.length;for(let i=0;i<x.cap;i++)o[p++]=stream[q++]||0}return o}
+return{encode,rates:Object.keys(BAND).map(Number),kbps:KB}},MP3ENC=MP3MK();
 /* ───────── 編集の中身(Juno版の Python と同じ処理)───────── */
 const BR={1:[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],2:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]},SR={3:[44100,48000,32000],2:[22050,24000,16000],0:[11025,12000,8000]},EPS=.002;
 function header(d,p){if(p+4>d.length||d[p]!==255||(d[p+1]&0xE0)!==0xE0)return null;const ver=d[p+1]>>3&3,bi=d[p+2]>>4,ri=d[p+2]>>2&3;if(ver===1||(d[p+1]>>1&3)!==1||!bi||bi===15||ri===3)return null;
@@ -285,24 +376,28 @@ class Book{
   async resetAll(){this.state={};await est("state","readwrite",s=>s.delete(this.id));try{const k=(await est("audio","readonly",s=>s.getAllKeys())).filter(k=>String(k).startsWith(this.id+"|"));for(const x of k)await est("audio","readwrite",s=>s.delete(x))}catch(e){}}
   async step(h,d){const t=this.state[h];if(t&&t.hist[t.cur+d]){t.cur+=d;await this.saveState()}}
   async audioBlob(h){const v=this.cur(h);if(v.audio){const b=await est("audio","readonly",s=>s.get(v.audio));if(!b)throw new Error("編集した音声が見つかりません。「取消」で前の状態に戻してください。");return b}return this.zip.m.has(h)?this.zip.blob(h,"audio/mpeg"):new Blob([])}
+  /* この本の音声の形。32kbpsより大きい本は、直した区間から32kbpsになる */
+  fmt(){return this.def.kbps<=LITE.kbps&&MP3ENC.rates.includes(this.def.rate)?this.def:LITE}
+  async light(h,prog){const b=await this.audioBlob(h),q=await squeeze(b,{prog,name:stemOf(h)});return new Uint8Array(await q.blob.arrayBuffer())}
+  async fit(d,fmt){return new Uint8Array(await(await squeeze(new Blob([d]),{fmt,must:true})).blob.arrayBuffer())}
   async audio(h){return new Uint8Array(await(await this.audioBlob(h)).arrayBuffer())}
   warn(h){const v=this.cur(h),o=[];if(v.dur<=0)return v.clips.every(([b,e])=>e<=b)?[]:["音声ファイルが空です"];const last=Math.max(...v.clips.map(c=>c[1]));if(last>v.dur+.1)o.push(`時刻が音声の長さを${(last-v.dur).toFixed(1)}秒超えています`);if(v.clips.some(([a,b])=>b<a||(b-a>0&&b-a<EPS)))o.push("開始と終了が逆の文があります");const c=v.clips.filter(c=>c[1]>c[0]);if(c.some((x,i)=>i&&x[0]<c[i-1][1]-.02))o.push("時刻が重なっている文があります");return o}
   list(){return this.hrefs.map((h,i)=>{const v=this.cur(h);return{i,file:stemOf(h),title:this.tracks.get(h)[0].text,n:v.clips.length,dur:v.dur,pad:v.label===PAD,had:wasPad(v),edited:live(this.state[h]),flags:v.flags.length,warn:this.warn(h)}})}
   async track(i){const h=this.hrefs[i],v=this.cur(h),t=this.state[h],m=new Mp3((await this.audio(h)).subarray(0,20000)),T=this.tracks.get(h);return{i,file:stemOf(h),title:T[0].text,dur:v.dur,clips:v.clips.map(c=>[...c]),texts:T.map(c=>c.text),keys:T.map(c=>c.doc+"#"+c.frag),flags:[...v.flags],format:m.label(),fmt:m.f?{rate:m.f.rate,mono:m.f.mono,kbps:Math.max(...m.kb)}:this.def,warn:this.warn(h),version:v.audio||"orig",undo:t&&t.cur?t.hist[t.cur].label:"",redo:t&&t.hist[t.cur+1]?t.hist[t.cur+1].label:""}}
-  async replace(i,d){const m=new Mp3(d);if(!m.fr.length||m.dur<.05)throw new Error("MP3として読めませんでした。MP3形式で書き出したファイルを選んでください。");await this.push(this.hrefs[i],{data:assemble([{src:m,i:0,j:m.fr.length}])[0],label:"音声の入れ替え",flags:[]})}
+  async replace(i,d){d=await this.fit(d,this.fmt());const m=new Mp3(d);if(!m.fr.length||m.dur<.05)throw new Error("MP3として読めませんでした。MP3形式で書き出したファイルを選んでください。");await this.push(this.hrefs[i],{data:assemble([{src:m,i:0,j:m.fr.length}])[0],label:"音声の入れ替え",flags:[]})}
   async times(i,{clips,flags,label,amend}){const h=this.hrefs[i];if(clips.length!==this.tracks.get(h).length)throw new Error("文の数が合いません。画面を開き直してください。");const t=this.state[h];if(amend&&t&&t.cur){Object.assign(t.hist[t.cur],{clips:clips.map(c=>c.map(x=>Math.round(Math.max(0,x)*1e4)/1e4)),flags});await this.saveState()}else await this.push(h,{clips,flags,label:label||"時刻の変更"})}
-  async edit(i,a,b,{data,silence=0,label}){const h=this.hrefs[i],src=new Mp3(await this.audio(h));if(!src.fr.length)throw new Error("元の音声が空です。「音声を入れ替え」を使ってください。");a=Math.max(0,a);b=Math.min(src.dur,b);if(b<a)throw new Error("範囲が正しくありません。");const ia=src.at(a),ib=src.at(b),n=src.fr.length;let mid=[];
-    if(data){const m=new Mp3(data);if(!m.fr.length)throw new Error("MP3として読めませんでした。");if(m.f.key!==src.f.key)throw new Error(`音声の形式が違うため、つなげません。\n差し替え用:${m.label()}\n必要な形式:${src.label()}`);mid=[{src:m,i:0,j:m.fr.length}]}else if(silence>0)mid=[{quiet:src,n:Math.max(1,Math.round(silence/src.fd))}];
+  async edit(i,a,b,{data,silence=0,label}){const h=this.hrefs[i],src=new Mp3(await this.light(h));if(!src.fr.length)throw new Error("元の音声が空です。「音声を入れ替え」を使ってください。");a=Math.max(0,a);b=Math.min(src.dur,b);if(b<a)throw new Error("範囲が正しくありません。");const ia=src.at(a),ib=src.at(b),n=src.fr.length;let mid=[];
+    if(data){const m=new Mp3(await this.fit(data,{rate:src.f.rate,mono:src.f.mono,kbps:Math.min(LITE.kbps,Math.max(...src.kb))}));if(!m.fr.length)throw new Error("MP3として読めませんでした。");if(m.f.key!==src.f.key)throw new Error(`音声の形式が違うため、つなげません。\n差し替え用:${m.label()}\n必要な形式:${src.label()}`);mid=[{src:m,i:0,j:m.fr.length}]}else if(silence>0)mid=[{quiet:src,n:Math.max(1,Math.round(silence/src.fd))}];
     if(!mid.length&&!ia&&ib===n)throw new Error("音声全体は削除できません。");const[out,cnt]=assemble([{src,i:0,j:ia},...mid,{src,i:ib,j:n}]),extra=cnt.at(-1)-(n-ib),len=(cnt.slice(1,-1).reduce((x,y)=>x+y,0)+extra)*src.fd,dl=len-(ib-ia)*src.fd,c=this.cur(h),fl=new Set(c.flags);
     const mv=(t,k)=>{if(t>=b-EPS)return t+dl;if(t<=a+EPS)return t;if(mid.length){fl.add(k);return a+(t-a)*Math.max(0,b+dl-a)/(b-a)}return Math.min(a,b+dl)};
     const clips=c.clips.map(([x,y],k)=>{if(!mid.length&&x>=a-EPS&&y<=b+EPS&&y>x&&b>a){fl.delete(k);return[b+dl,b+dl]}return[mv(x,k),mv(y,k)]});await this.push(h,{data:out,clips,flags:[...fl].sort((x,y)=>x-y),label})}
   /* 文のあとごとに無音を入れる。無音は、その前の文の範囲に含める */
-  async padEach(i,sec){const h=this.hrefs[i],s=new Mp3(await this.audio(h));if(!s.fr.length)throw new Error("元の音声が空です。");const c=this.cur(h),n=s.fr.length,cuts=new Map(),q=Math.max(1,Math.round(sec/s.fd));
+  async padEach(i,sec){const h=this.hrefs[i],s=new Mp3(await this.light(h));if(!s.fr.length)throw new Error("元の音声が空です。");const c=this.cur(h),n=s.fr.length,cuts=new Map(),q=Math.max(1,Math.round(sec/s.fd));
     for(const[x,y]of c.clips)if(y>x){const f=s.dur-y<=.2?n:s.at(y);if(!cuts.has(f)||cuts.get(f)>y)cuts.set(f,y)}const K=[...cuts].sort((a,b)=>a[0]-b[0]),parts=[];let p=0;for(const[f]of K){parts.push({src:s,i:p,j:f},{quiet:s,n:q});p=f}parts.push({src:s,i:p,j:n});
     const[data,cnt]=assemble(parts),add=K.map(([f,t],k)=>{const r=parts[2*k+2];return[t,(cnt[2*k+1]+cnt[2*k+2]-(r.j-r.i))*s.fd]}),sh=t=>add.reduce((a,[u,d])=>u<=t+EPS?a+d:a,t);
     await this.push(h,{data,label:PAD,clips:c.clips.map(([x,y])=>[sh(x),sh(y)])})}
   /* 区間の最初か最後に無音を入れる。無音は最初(最後)の文の範囲に含め、再生されるようにする */
-  async pad(i,where,sec){if(where==="each")return this.padEach(i,sec);const h=this.hrefs[i],s=new Mp3(await this.audio(h));if(!s.fr.length)throw new Error("元の音声が空です。");const c=this.cur(h),n=s.fr.length;let R=c.clips.filter(([x,y])=>y>x);if(!R.length)R=[[0,s.dur]];const first=Math.min(...R.map(r=>r[0])),last=Math.max(...R.map(r=>r[1])),st=where==="start",p=st?(first<=.2?0:s.at(first)):(s.dur-last<=.2?n:s.at(last));
+  async pad(i,where,sec){if(where==="each")return this.padEach(i,sec);const h=this.hrefs[i],s=new Mp3(await this.light(h));if(!s.fr.length)throw new Error("元の音声が空です。");const c=this.cur(h),n=s.fr.length;let R=c.clips.filter(([x,y])=>y>x);if(!R.length)R=[[0,s.dur]];const first=Math.min(...R.map(r=>r[0])),last=Math.max(...R.map(r=>r[1])),st=where==="start",p=st?(first<=.2?0:s.at(first)):(s.dur-last<=.2?n:s.at(last));
     const[data,cnt]=assemble([{src:s,i:0,j:p},{quiet:s,n:Math.max(1,Math.round(sec/s.fd))},{src:s,i:p,j:n}]),d=(cnt.reduce((a,x)=>a+x,0)-n)*s.fd;
     await this.push(h,{data,label:PAD,clips:c.clips.map(([x,y])=>st?[x<=first+EPS&&y>x?x:x+d,y+d]:[x>=last-EPS?x+d:x,y>=last-EPS?y+d:y])})}
   async cut(i,a,b){const m=new Mp3(await this.audio(this.hrefs[i]));if(!m.fr.length)throw new Error("音声が空です。");return assemble([{src:m,i:m.at(a),j:m.at(b)}])[0]}
@@ -313,10 +408,13 @@ class Book{
     if(ch.size){let sum=0;for(const v of tot.values())sum+=v;let o=this.opfText.replace(/(<(?:\w+:)?meta\b[^>]*property\s*=\s*["']media:duration["'][^>]*>)([^<]*)(<\/)/g,(m,a,_,z)=>{const r=(attr(a,"refines")||"").replace(/^#/,"");return r&&!tot.has(r)?m:a+clockStr(r?tot.get(r):sum)+z});
       files.set(this.opf,o.replace(/(<(?:\w+:)?meta\b[^>]*property\s*=\s*["']dcterms:modified["'][^>]*>)([^<]*)(<\/)/g,(m,a,_,z)=>a+new Date().toISOString().replace(/\.\d+Z/,"Z")+z))}
     return{ch,files,skipped}}
-  async export(){const{ch,files,skipped}=this.overlay(),w=new ZipOut();await w.add("mimetype",new TextEncoder().encode("application/epub+zip"),this.zip.m.get("mimetype"));
-    for(const[n,e]of this.zip.m){if(n==="mimetype")continue;if(ch.get(n)?.audio)await w.add(n,await this.audio(n),e);else if(files.has(n))await w.add(n,new TextEncoder().encode(files.get(n)),e);else await w.copy(n,e,this.zip)}
+  async export(say){const{ch,files,skipped}=this.overlay(),w=new ZipOut(),slim=new Map(),left=eta(),big=this.hrefs.filter(h=>this.zip.m.has(h)&&/\.mp3$/i.test(h));
+    /* 32kbpsより大きい音声が残っていれば、ここでそろえる */
+    await squeezeAll(big,h=>this.zip.m.get(h).n,async(h,p)=>{const q=await squeeze(await this.audioBlob(h),{prog:p,name:stemOf(h)});if(q.did)slim.set(h,q.blob)},p=>slim.size||p<1?say?.(left(p)):0);
+await w.add("mimetype",new TextEncoder().encode("application/epub+zip"),this.zip.m.get("mimetype"));
+    for(const[n,e]of this.zip.m){if(n==="mimetype")continue;if(slim.has(n)||ch.get(n)?.audio){const b=slim.get(n)||await this.audioBlob(n),u=new Uint8Array(await b.arrayBuffer());w.put(n,0,crc32(u),u.length,u.length,e.dt,b,e)}else if(files.has(n))await w.add(n,new TextEncoder().encode(files.get(n)),e);else await w.copy(n,e,this.zip)}
     const blob=w.done("application/epub+zip"),warn=this.hrefs.flatMap(h=>this.warn(h).map(x=>stemOf(h)+":"+x));for(const[h,v]of ch)if(v.flags.length)warn.push(`${stemOf(h)}:要確認の文が${v.flags.length}件残っています`);
-    return{blob,name:this.name.replace(/\.epub$/i,"")+"_編集済.epub",size:blob.size,tracks:ch.size,skipped,warn}}
+    return{blob,name:this.name.replace(/\.epub$/i,"")+"_編集済.epub",size:blob.size,slim:slim.size,tracks:ch.size,skipped,warn}}
   /* 文章だけの本: 音声と SMIL、それを指す目録の記述を取り除く。本文・目次・表紙・書式はそのまま */
   async textOnly(){const drop=new Set([...this.hrefs,...this.smils.keys()]);let o=this.opfText.replace(/\s*<((?:\w+:)?)item\b[^>]*?(?:\/>|>\s*<\/\1item\s*>)/g,m=>{const p=join(this.opf,attr(m,"href")||""),t=attr(m,"media-type")||"";if(drop.has(p)||/^audio\//.test(t)||t==="application/smil+xml"){drop.add(p);return""}return m.replace(/\s+media-overlay\s*=\s*("[^"]*"|'[^']*')/,"")});
     o=o.replace(/\s*<((?:\w+:)?)meta\b[^>]*property\s*=\s*["']media:[^"']*["'][^>]*>[\s\S]*?<\/\1meta\s*>/g,"").replace(/(<(?:\w+:)?meta\b[^>]*property\s*=\s*["']dcterms:modified["'][^>]*>)([^<]*)(<\/)/g,(m,a,_,z)=>a+new Date().toISOString().replace(/\.\d+Z/,"Z")+z);
@@ -336,6 +434,42 @@ class ZipOut{constructor(){this.p=[];this.c=[];this.n=0;this.k=0}
   async add(name,d,e={}){let b=d,how=0;if(d.length>400&&/\.(smil|opf|x?html|xml|css|ncx)$/i.test(name)&&window.CompressionStream)try{b=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());how=8}catch(e){b=d;how=0}this.put(name,how,crc32(d),b.length,d.length,e.dt,b,e)}
   async copy(name,e,zip){this.put(name,e.how,e.crc,e.c,e.n,e.dt,await zip.raw(name),e)}
   done(type){let n=0;for(const x of this.c)n+=x.byteLength;const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,this.k,true);e.setUint16(10,this.k,true);e.setUint32(12,n,true);e.setUint32(16,this.n,true);return new Blob([...this.p,...this.c,e.buffer],{type})}}
+/* ───────── 音声を 32kbps にそろえる ─────────
+   22.05kHz・モノラル・32kbps のMP3にする。時刻がずれないよう、区切りのよい所で分けて作り、そのままつなぐ。
+   32kbps以下のMP3は作り直さない(音を悪くしないため)。何個かに分けて同時に進める */
+const LITE={rate:22050,mono:true,kbps:32};
+const crew={all:[],idle:[],wait:[],t:0,src:null,
+  async take(){clearTimeout(this.t);const max=Math.max(1,Math.min(4,navigator.hardwareConcurrency||4));if(this.idle.length)return this.idle.pop();if(this.all.length<max){let w=null;try{this.src??=URL.createObjectURL(new Blob([`"use strict";const M=(${MP3MK})();onmessage=async e=>{const q=e.data;try{const o=await M.encode(q.ch,q.rate,q.kbps,null,q.o);postMessage({o},[o.buffer])}catch(x){postMessage({er:String(x&&x.message||x)})}}`],{type:"text/javascript"}));w=new Worker(this.src)}catch(e){w={no:1}}this.all.push(w);return w}return new Promise(r=>this.wait.push(r))},
+  give(w){if(this.wait.length)return this.wait.shift()(w);this.idle.push(w);clearTimeout(this.t);if(this.idle.length===this.all.length)this.t=setTimeout(()=>{for(const x of this.all)x.terminate?.();this.all=[];this.idle=[]},8000)},
+  run(w,ch,f,o){if(w.no)return MP3ENC.encode(ch,f.rate,f.kbps,null,o);return new Promise((ok,ng)=>{w.onmessage=e=>e.data.er?ng(new Error(e.data.er)):ok(e.data.o);w.onerror=e=>{e.preventDefault?.();w.no=1;MP3ENC.encode(ch,f.rate,f.kbps,null,o).then(ok,ng)};w.postMessage({ch,rate:f.rate,kbps:f.kbps,o})})}};
+const ctxs=new Map();async function pcmOf(buf,f){const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;let c=ctxs.get(f.rate);if(!c)ctxs.set(f.rate,c=new C(1,1,f.rate));const b=await new Promise((ok,ng)=>{const p=c.decodeAudioData(buf,ok,ng);if(p&&p.catch)p.catch(ng)}),n=b.numberOfChannels,ch=[...Array(n)].map((_,i)=>b.getChannelData(i));
+  if(!f.mono)return n===1?[ch[0].slice(),ch[0].slice()]:ch.slice(0,2).map(x=>x.slice());const m=ch[0].slice();if(n>1){for(const c of ch.slice(1))for(let i=0;i<m.length;i++)m[i]+=c[i];for(let i=0;i<m.length;i++)m[i]/=n}return[m]}
+const mag=(d,p,s)=>[...s].every((c,i)=>d[p+i]===c.charCodeAt(0)),mean=m=>m.fr.reduce((a,x)=>a+x[1],0)*8/m.dur/1000;
+function wavInfo(v){let p=12,f=null;while(p+8<=v.byteLength){const id=v.getUint32(p),n=v.getUint32(p+4,true);if(id===0x666d7420)f={at:p,tag:v.getUint16(p+8,true),rate:v.getUint32(p+12,true),step:v.getUint16(p+20,true),n};else if(id===0x64617461)return f&&{...f,data:p+8,len:n};p+=8+n+(n&1)}return null}
+/* 先頭の記録に「最初の何サンプルは鳴らさない」とあるMP3は、再生のときと同じだけ詰める */
+function gapless(d){let p=0;if(mag(d,0,"ID3"))p=10+(d[6]<<21|d[7]<<14|d[8]<<7|d[9]);for(const z=Math.min(d.length-400,p+8192);p<z;p++){const h=header(d,p);if(!h)continue;const o=p+4+h.side;if(!/Xing|Info/.test(tag4(d,o)))return 0;const f=d[o+7],t=o+8+(f&1?4:0)+(f&2?4:0)+(f&4?100:0)+(f&8?4:0);return/^(LAME|Lav[cf])/.test(tag4(d,t))?(d[t+21]<<4|d[t+22]>>4)+529:0}return 0}
+/* 戻り値: {blob, did}。did が false なら、もとのまま。fmt: この形式にぴったり合わせる。must: MP3でなければ必ず直す */
+async function squeeze(blob,{fmt=null,must=false,prog=null,name="この音声"}={}){const same={blob,did:false};if(!blob.size)return same;const f=fmt||LITE,out=[],spf=f.rate>=32000?1152:576;
+  const hd=new Uint8Array(await blob.slice(0,12).arrayBuffer()),wav=mag(hd,0,"RIFF")&&mag(hd,8,"WAVE"),other=mag(hd,4,"ftyp")||mag(hd,0,"fLaC")||mag(hd,0,"FORM")||mag(hd,0,"OggS")||mag(hd,0,"caff")||(hd[0]===255&&(hd[1]&0xF6)===0xF0);
+  const bad=()=>new Error(name+" は読み込めない形式でした。"),chunks=async(n,make)=>{let done=0,er=null;await Promise.all([...Array(n)].map(async(_,k)=>{const w=await crew.take();try{if(er)return;const{ch,o}=await make(k);out[k]=await crew.run(w,ch,f,o);prog?.(++done/n)}catch(e){er??=e}finally{crew.give(w)}}));if(er)throw er;return{blob:new Blob(out,{type:"audio/mpeg"}),did:true}};
+  const lite=f.rate===22050&&f.mono;
+  if(!wav&&!other){const d=new Uint8Array(await blob.arrayBuffer()),m=new Mp3(d);if(m.fr.length){if(mean(m)<=f.kbps*1.05&&(!fmt||m.f.rate===f.rate&&m.f.mono===f.mono))return same;
+      if(lite){const n=m.fr.length,G=2560,P=10,cut=gapless(d),s=m.f.ver===3?1152:576,x=s*22050/m.f.rate;
+        return chunks(Math.ceil(n/G),async k=>{const i=k*G,j=Math.min(n,i+G),a=Math.max(0,i-P),b=Math.min(n,j+P),q=silent(m,0,m.tail(a)),c=cat([...q,...m.fr.slice(a,b).map(([p,z])=>d.subarray(p,p+z))]);let ch;try{ch=await pcmOf(c.buffer,f)}catch(e){throw bad()}
+          return{ch,o:{off:Math.round((q.length+i-a)*x+cut*22050/m.f.rate),count:Math.round((j-i)*x/576+.499)+(j===n?2:0)}}})}}
+    else if(!must)return same}
+  if(wav&&lite){const v=new DataView(await blob.slice(0,65536).arrayBuffer()),w=wavInfo(v);if(w&&[1,3,65534].includes(w.tag)&&w.step&&w.rate%25===0){const N=Math.floor(Math.min(w.len,blob.size-w.data)/w.step),G=w.rate*6912/100,P=w.rate,head=new Uint8Array(v.buffer,w.at,8+w.n).slice();if(!N)return same;
+      return chunks(Math.ceil(N/G),async k=>{const i=k*G,j=Math.min(N,i+G),a=Math.max(0,i-P),b=Math.min(N,j+P),len=(b-a)*w.step,h=new DataView(new ArrayBuffer(20+head.length)),u=new Uint8Array(h.buffer);u.set([82,73,70,70]);h.setUint32(4,12+head.length+len,true);u.set([87,65,86,69],8);u.set(head,12);u.set([100,97,116,97],12+head.length);h.setUint32(16+head.length,len,true);
+        let ch;try{ch=await pcmOf(await new Blob([u,blob.slice(w.data+a*w.step,w.data+b*w.step)]).arrayBuffer(),f)}catch(e){throw bad()}return{ch,o:{off:Math.round((i-a)*22050/w.rate),count:Math.ceil((j-i)*22050/w.rate/576-.001)+(j===N?2:0)}}})}}
+  let ch;try{ch=await pcmOf(await blob.arrayBuffer(),f)}catch(e){if(!must)return same;throw bad()}
+  const n=Math.ceil(ch[0].length/spf),G=2646;return chunks(Math.max(1,Math.ceil(n/G)),async k=>{const a=Math.max(0,k*G-10),b=k*G+G+10;return{ch:ch.map(c=>c.slice(a*spf,b*spf)),o:{off:(k*G-a)*spf,count:Math.min(G,n-k*G)+((k+1)*G>=n?2:0)}}})}
+/* 先頭だけを見て、32kbpsより大きいかを調べる */
+async function heavy(zip,n){const e=zip.m.get(n);if(!e||!(e.n??e.size))return false;const get=async k=>zip.head?zip.head(n,k):new Uint8Array(await e.slice(0,k).arrayBuffer());let d=await get(4096);if(mag(d,0,"RIFF"))return true;if(mag(d,4,"ftyp"))return false;
+  let p=0;if(mag(d,0,"ID3")){p=10+(d[6]<<21|d[7]<<14|d[8]<<7|d[9]);if(p+200>d.length)d=await get(p+4096)}for(;p+4<d.length;p++){const h=header(d,p);if(!h||(p+h.size+4<=d.length&&header(d,p+h.size)?.key!==h.key))continue;const o=p+4+h.side;
+    if(/Xing|Info/.test(tag4(d,o))){const v=new DataView(d.buffer,d.byteOffset),fl=v.getUint32(o+4);if((fl&3)===3){const fr=v.getUint32(o+8),by=v.getUint32(o+12);return by*8/(fr*(h.ver===3?1152:576)/h.rate)/1000>LITE.kbps*1.05}}return h.kbps>LITE.kbps}return false}
+/* いくつかの音声を、3つずつ進める。on(大きさで見た進みぐあい 0〜1) */
+async function squeezeAll(list,size,work,on){const tot=list.reduce((a,x)=>a+size(x),0)||1,part=new Map();let i=0,er=null;const show=()=>{let n=0;for(const[x,p]of part)n+=size(x)*p;on(n/tot)};await Promise.all([1,2,3].map(async()=>{while(i<list.length&&!er){const x=list[i++];try{await work(x,p=>{part.set(x,p);show()});part.set(x,1);show()}catch(e){er??=e}}}));if(er)throw er}
+function eta(){const t0=performance.now();return p=>{const s=(performance.now()-t0)/1000;return`${Math.floor(p*100)}%`+(s>6&&p>.01?`・残り${(r=>r<60?"1分以内":`約${Math.ceil(r/60)}分`)(s/p-s)}`:"")}}
 /* ファイルの保存。iPhone・iPadでは、共有画面の「"ファイル"に保存」でフォルダを選べる(ダウンロードは、Safariで決めたフォルダにしか入らない)。
    ホーム画面から開いたときは、ダウンロードが働かないことがあるので、いつも共有画面を使う */
 const alone=()=>navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;
@@ -407,12 +541,12 @@ function lookSave(){if(!B||!G)return;(D.look??={})[B.name]=lookOf(S);save({look:
 const prefs=()=>{Object.assign(S,D.settings||{},D.settings?.c?{}:{at:"center"},{c:1});
   /* 1.19 より前は速さが全体で1つだった。その速さは、すでに聴いた本に引き継ぐ */
   if(!D.rate&&D.settings){const v=D.settings.rate;D.rate=v&&v!==1?Object.fromEntries(Object.keys(D.pos||{}).map(n=>[n,v])):{};save({rate:D.rate})}};
-async function lib(){pause();humOff();store();lookOut();B=null;D=load();prefs();theme();mini();$("rd").hidden=true;$("lib").hidden=false;au.removeAttribute("src");au.load();srcNow="";dropAudio();
+async function lib(){pause();humOff();store();rowsKeep();lookOut();B=null;D=load();prefs();theme();mini();$("rd").hidden=true;$("lib").hidden=false;au.removeAttribute("src");au.load();srcNow="";dropAudio();
   let names=[...mem.keys()],kept=true;try{names=[...new Set([...await store_("readonly",s=>s.getAllKeys()),...names])]}catch(e){kept=false}
   names=await sortOut(names);stamp(names);const editing=new Set();try{const[ks,vs]=await Promise.all([est("state","readonly",s=>s.getAllKeys()),est("state","readonly",s=>s.getAll())]);for(const[i,k]of ks.entries())if(Object.values(vs[i]).some(live)){const j=k.lastIndexOf("|"),n=k.slice(0,j),f=(await store_("readonly",s=>s.get(n)))?.file;if(!f||f.size===+k.slice(j+1))editing.add(n)}}catch(e){}
   const u=$("books");u.textContent="";u.hidden=!names.length&&!S.tab;if(!names.length&&S.tab)u.append(mk("li","nt",`${KINDS.find(k=>k[0]===S.tab)?.[1]||"この種類"}は、まだ本棚にありません。`));const dressL=[];for(const n of ranked(names)){const li=mk("li","bk"),x=mk("button","",n),p=(D.pos||{})[n],d=mk("button","","外す"),em=mk("span","em",KINDS.find(k=>k[0]===kinds.get(n))[2]+" ");em.setAttribute("aria-hidden","true");if(/^[0-9#*©®]/.test(n)||!/^\p{Extended_Pictographic}/u.test(n))x.prepend(em);dressL.push([n,x,em]);
     if(editing.has(n))x.append(mk("span","edt","編集中"));if(p)x.append(mk("small","",`${p.sec||""} ${p.pct}%まで`));x.onclick=()=>{if(kinds.get(n)!=="movie")ready();run(()=>open(n))()};d.setAttribute("aria-label",n+"を本棚から外す");let sure=0;
-    d.onclick=run(async()=>{if(!sure){sure=1;d.textContent="本当に外す";setTimeout(()=>{sure=0;d.textContent="外す"},3000);return}mem.delete(n);try{await store_("readwrite",s=>s.delete(n))}catch(e){}uncover(n);await lib()});if(/\.epub$/i.test(n)){const e=mk("button","ed","編集");e.setAttribute("aria-label",n+"の全区間を編集");e.onclick=run(()=>toEdit(n));li.append(x,e,d)}else if(kinds.get(n)==="book"){const e=mk("button","ed","EPUBに");e.setAttribute("aria-label",n+"をEPUBに変換");e.onclick=run(()=>askEpub(n));li.append(x,e,d)}else li.append(x,d);u.append(li)}
+    d.onclick=run(async()=>{if(!sure){sure=1;d.textContent="本当に外す";setTimeout(()=>{sure=0;d.textContent="外す"},3000);return}mem.delete(n);try{await store_("readwrite",s=>s.delete(n))}catch(e){}uncover(n);await lib()});if(/\.epub$/i.test(n)){const e=mk("button","ed","編集");e.setAttribute("aria-label",n+"の全区間を編集");e.onclick=run(()=>toEdit(n));if(D.fat?.[n]===1)li.append(x,fatBtn(n),e,d);else li.append(x,e,d)}else if(kinds.get(n)==="book"){const e=mk("button","ed","EPUBに");e.setAttribute("aria-label",n+"をEPUBに変換");e.onclick=run(()=>askEpub(n));if(D.fat?.[n]===1)li.append(x,fatBtn(n),e,d);else li.append(x,e,d)}else li.append(x,d);u.append(li)}
   $("fold").textContent="本はこの端末の中だけで読み込み、どこにも送信しません。"+(kept?"":"この環境では本を保存できないため、開くたびに本を選んでください。");shelf(names);weed(names);dress(dressL).catch(e=>console.warn(e))}
 /* 表紙: 本の表紙や曲のジャケット画像を小さくして覚えておき、絵文字の代わりに出す。画像がないものは "" と覚えて、毎回は探さない */
 let cdb;const covers=()=>cdb??=new Promise((ok,ng)=>{const q=indexedDB.open("epub-reader-covers-v1",1);q.onupgradeneeded=()=>q.result.createObjectStore("c");q.onsuccess=()=>ok(q.result);q.onerror=()=>ng(q.error)});
@@ -483,11 +617,14 @@ $("bTwo").onclick=()=>{const has=n=>n&&shelfAll.includes(n)?n:"";twoUp(has(D.two
 /* 1冊を読んでいるときから: 今の本と、前に並べた相手。相手がなければ本棚を出して選ぶ */
 $("bTwo2").onclick=run(async()=>{const c=B.name,has=n=>n&&n!==c&&shelfAll.includes(n)?n:"",l=D.two?.l,r=D.two?.r;c===r&&c!==l?twoUp(has(l),c):twoUp(c,has(r)||has(l))});
 /* もう1つの画面(枠・タブ)で変わったしおりなどを取り込む */
-addEventListener("storage",e=>{if(e.key!==KEY)return;const was=B&&!B.plain?JSON.stringify([D.marks?.[B.name],D.hi?.[B.name]]):"";D=load();if(B&&!B.plain&&JSON.stringify([D.marks?.[B.name],D.hi?.[B.name]])!==was){paintMarks();paintInk();if(!$("bms").hidden){showMarks();showInk()}}});
+addEventListener("storage",e=>{if(e.key!==KEY)return;const was=B&&!B.plain?JSON.stringify([D.marks?.[B.name],D.hi?.[B.name],D.inks]):"";D=load();if(B&&!B.plain&&JSON.stringify([D.marks?.[B.name],D.hi?.[B.name],D.inks])!==was){paintMarks();paintInk();if(!$("bms").hidden){showMarks();showInk()}}});
 /* 本棚から、本ごとのしおり・マーカーの一覧を呼び出す。0件の本も出す。押すと、その本を開いて一覧を出す(再生はしない)。
    記録は本のファイル名で見分けるので、名前の変わった本の記録は持ち主が見つからない。それは、本棚の本へ移せるようにする */
 const RECS=["marks","hi","pos","rate","gap","lh","look"],cnt=(k,b)=>Array.isArray(D[k]?.[b])?D[k][b].length:0;
 /* 記録 a を本 b へ移す。同じ場所は1つにし、b にもうあるものはそのまま残す。b が空なら、ただ消す */
+/* 一覧に出す件数は、本の中の一覧(続きの文をまとめた数)とそろえる。本を閉じるときに数えておき、そのあと記録が変わった本は元の数を出す */
+function rowsKeep(){if(!B||B.plain||!B.at?.size)return;try{const m=marks(),h=hi();if(m.length||h.length)save({num:{[B.name]:{marks:[m.length,markRows().length],hi:[h.length,inkRows_(h).length]}}})}catch(e){}}
+const cntRow=(k,b)=>{const n=cnt(k,b),v=D.num?.[b]?.[k];return(S.pack??1)&&v&&v[0]===n?v[1]:n};
 function moveRec(a,b){const o=load();for(const d of[D,o]){if(b){const m=d.marks?.[a],h=d.hi?.[a];if(Array.isArray(m)){const l=[...(d.marks[b]||[])],s=new Set(l.map(x=>x.key));for(const x of m)if(!s.has(x.key)){s.add(x.key);l.push(x)}d.marks[b]=l}
     if(Array.isArray(h)){const l=[...(d.hi[b]||[])],w=x=>x.d+JSON.stringify(x.s),s=new Set(l.flatMap(x=>[x.id,w(x)]));for(const x of h)if(!s.has(x.id)&&!s.has(w(x)))l.push(x);d.hi[b]=l}
     for(const k of["pos","rate","gap","lh","look"])if(d[k]?.[a]!==undefined&&d[k][b]===undefined)d[k][b]=d[k][a]}
@@ -500,8 +637,8 @@ $("bAll").onclick=()=>{D=load();
   /* 見た目は同じで、中の文字の作りだけが違う名前(濁点の付け方など)は、同じ本として自動で直す */
   for(const a of strays()){const b=shelfAll.find(x=>x.normalize("NFC")===a.normalize("NFC"));if(b)moveRec(a,b)}
   const u=$("al"),L=ranked([...shelfAll]),gone=strays();u.textContent="";
-  const sum=k=>[...L,...gone].reduce((s,b)=>s+cnt(k,b),0);$("as").textContent=`全部で しおり ${sum("marks")}件・マーカー ${sum("hi")}件`;u.hidden=!L.length&&!gone.length;
-  for(const b of[...L,...gone]){const here=L.includes(b),book=!here||kinds.get(b)==="book"||!kinds.get(b),li=mk("li"),g=mk("button","",b);g.append(mk("small","",`しおり ${cnt("marks",b)}件`+(book?`・マーカー ${cnt("hi",b)}件`:"")));
+  const sum=k=>[...L,...gone].reduce((s,b)=>s+cntRow(k,b),0);$("as").textContent=`全部で しおり ${sum("marks")}件・マーカー ${sum("hi")}件`;u.hidden=!L.length&&!gone.length;
+  for(const b of[...L,...gone]){const here=L.includes(b),book=!here||kinds.get(b)==="book"||!kinds.get(b),li=mk("li"),g=mk("button","",b);g.append(mk("small","",`しおり ${cntRow("marks",b)}件`+(book?`・マーカー ${cntRow("hi",b)}件`:"")));
     if(here)g.onclick=run(async()=>{$("all").hidden=true;await open(b);if(B?.name===b)$("bBm").onclick()});else{g.append(mk("small","stray","本棚に同じ名前の本がありません。押すと、本棚の本へ移せます。"));g.onclick=()=>askMove(b)}li.append(g);u.append(li)}
   $("all").hidden=false};
 function askMove(a){$("lkt").textContent=`「${a}」\nしおり ${cnt("marks",a)}件・マーカー ${cnt("hi",a)}件\n\nどの本の記録ですか? 選んだ本へ移します。`;const u=$("lkl");u.textContent="";const L=[...shelfAll].map(b=>[alike(a,b),b]).sort((x,y)=>y[0]-x[0]);u.hidden=!L.length;
@@ -512,9 +649,9 @@ $("bAll2").onclick=()=>{$("keep").hidden=true;(B?$("bBm"):$("bAll")).onclick()};
 const KTYPE="epub-reader-backup",obj=x=>!!x&&typeof x==="object"&&!Array.isArray(x),rows=x=>obj(x)?Object.entries(x).filter(([k])=>!["__proto__","constructor","prototype"].includes(k)):[];
 const tally=d=>{const a=rows(d.marks).filter(([,l])=>Array.isArray(l)&&l.length);const h=rows(d.hi).reduce((n,[,l])=>n+(Array.isArray(l)?l.length:0),0);return[a.reduce((n,[,l])=>n+l.length,0),a.length,rows(d.pos).length,h]},told=([m,b,p,h])=>m||p||h?`しおり ${m}個${b?`(${b}冊)`:""}・マーカー ${h}か所・読んだ位置 ${p}冊`:"";
 /* 控えは、本棚からでも朗読画面からでも同じ。全部の本の記録を1つのファイルにする */
-$("bKeep0").onclick=()=>$("bKeep").onclick();$("bKeepB").hidden=false;$("bKeepB").onclick=()=>{store();$("bms").hidden=true;$("bKeep").onclick()};
+$("bKeepB").hidden=false;$("bKeepB").onclick=()=>{store();$("bms").hidden=true;$("bKeep").onclick()};
 $("bKeep").onclick=()=>{$("all").hidden=true;D=load();const t=told(tally(D));$("kn").textContent=t?"今の記録(全部の本): "+t:"まだ、しおりや読んだ位置はありません。";$("bAll2").textContent=B?"この本の一覧":"一覧";$("kSave").disabled=$("kDown").disabled=!t;pane("kHome")};
-const keepFile=()=>{D=load();const d=new Date(),z=n=>String(n).padStart(2,"0"),name=`しおりとマーカーの控え_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`,o={type:KTYPE,version:1,at:d.toISOString()};for(const k of["marks","hi","pos","rate","gap","lh","look","order","shelf","settings"])if(D[k])o[k]=D[k];
+const keepFile=()=>{D=load();const d=new Date(),z=n=>String(n).padStart(2,"0"),name=`しおりとマーカーの控え_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`,o={type:KTYPE,version:1,at:d.toISOString()};for(const k of["marks","hi","pos","rate","gap","lh","look","inks","order","shelf","settings"])if(D[k])o[k]=D[k];
   return new File([JSON.stringify(o,null,1)],name,{type:"application/json"})};
 const keepPick=()=>canPick("a.json","application/json"),kPut=down=>run(async()=>{const f=keepFile();if(!down&&keepPick()){if(!await pickPlace(f))return}else download(f);$("keep").hidden=true});
 $("kSave").onclick=$("kSave2").onclick=kPut(false);$("kDown").onclick=$("kDown2").onclick=kPut(true);
@@ -535,16 +672,19 @@ $("kf").onchange=run(async()=>{const fs=[...$("kf").files];if(!fs.length)return;
   w.onclick=run(async()=>{if(!sure&&(here||hereI)){sure=1;w.style.color="var(--bm)";w.textContent=`本当に、今のしおり${here}個・マーカー${hereI}か所を置き換える`;w.t=setTimeout(()=>{sure=0;w.style.color="";w.textContent="控えで上書きする"},6000);return}clearTimeout(w.t);await bringIn(all,true)});
   pane("kPick")});
 async function bringIn(all,over){$("keep").hidden=true;const fresh=new Set(over?all.flatMap(named):[]),sum=[0,0,0],books=fresh.size;for(const o of all){const r=putIn(o,fresh);r.forEach((v,i)=>sum[i]+=v)}
-  if(B){paintMarks();paintInk()}else await lib();const[add,ad,at]=sum,any=add||ad||at;
+  drawInks();if(B){paintMarks();paintInk()}else await lib();const[add,ad,at]=sum,any=add||ad||at;
   $("kd").textContent=(over?`${books}冊を、控えの内容に置き換えました。\nしおり ${add}個・マーカー ${ad}か所`:any?`控えの記録を足しました。\n新しく入ったもの: しおり ${add}個・マーカー ${ad}か所・読んだ位置 ${at}冊`:"新しく足すものはありませんでした。\n控えの記録は、もう全部入っています。")+`\n\n今の記録: ${told(tally(D))}`+(any?"\n\n本棚にない本のしおりやマーカーは、同じ名前の本を入れると使えます。":"");pane("kDone")}
 function putIn(o,fresh){
   D=load();const marks_={},pos={},order={},hi_={};let add=0,at=0,ad=0;
   for(const n of fresh)if(named(o).includes(n)){fresh.delete(n);(D.marks??={})[n]=marks_[n]=[];(D.hi??={})[n]=hi_[n]=[];if(D.pos)delete D.pos[n]}
-  for(const[n,l]of rows(o.hi)){if(!Array.isArray(l))continue;const have=[...(Array.isArray(D.hi?.[n])?D.hi[n]:[])],by=new Set(have.map(m=>m.id)),where=m=>m.d+JSON.stringify(m.s),spot=new Set(have.map(where));let c=0;for(const m of l){if(obj(m)&&nm(m)){const q=have.find(x=>x.id===m.id);if(q&&!q.n){q.n=nm(m);c=1}}if(!obj(m)||typeof m.id!=="string"||by.has(m.id)||typeof m.d!=="string"||!INKS.some(x=>x[0]===m.c)||!Array.isArray(m.s))continue;const s=m.s.filter(x=>Array.isArray(x)&&typeof x[0]==="string"&&num(x[1])&&num(x[2])&&typeof x[3]==="string"&&x[3].trim()&&x[2]-x[1]===x[3].length).map(x=>x.slice(0,4));if(!s.length||spot.has(where({d:m.d,s})))continue;spot.add(where({d:m.d,s}));have.push({...(nm(m)?{n:nm(m)}:{}),id:m.id,c:m.c,d:m.d,s,t:said(s),at:num(m.at)?m.at:Date.now()});by.add(m.id);ad++;c=1}if(c)hi_[n]=have}
+  for(const[n,l]of rows(o.hi)){if(!Array.isArray(l))continue;const have=[...(Array.isArray(D.hi?.[n])?D.hi[n]:[])],by=new Set(have.map(m=>m.id)),where=m=>m.d+JSON.stringify(m.s),spot=new Set(have.map(where));let c=0;for(const m of l){if(obj(m)&&nm(m)){const q=have.find(x=>x.id===m.id);if(q&&!q.n){q.n=nm(m);c=1}}if(!obj(m)||typeof m.id!=="string"||by.has(m.id)||typeof m.d!=="string"||!inkKey(m.c)||!Array.isArray(m.s))continue;const s=m.s.filter(x=>Array.isArray(x)&&typeof x[0]==="string"&&num(x[1])&&num(x[2])&&typeof x[3]==="string"&&x[3].trim()&&x[2]-x[1]===x[3].length).map(x=>x.slice(0,4));if(!s.length||spot.has(where({d:m.d,s})))continue;spot.add(where({d:m.d,s}));have.push({...(nm(m)?{n:nm(m)}:{}),id:m.id,c:m.c,d:m.d,s,t:said(s),at:num(m.at)?m.at:Date.now()});by.add(m.id);ad++;c=1}if(c)hi_[n]=have}
   for(const[n,l]of rows(o.marks)){if(!Array.isArray(l))continue;const have=[...(Array.isArray(D.marks?.[n])?D.marks[n]:[])],by=new Map(have.map(m=>[m.key,m]));let c=0;for(const m of l){if(!obj(m)||typeof m.key!=="string"||!num(m.k))continue;const old=by.get(m.key);if(old){if(!old.t&&typeof m.t==="string"&&m.t){old.t=m.t;c=1}continue}const x={key:m.key,k:Math.floor(m.k),t:typeof m.t==="string"?m.t:"",at:num(m.at)?m.at:Date.now()};if(typeof m.f==="string")x.f=m.f;if(num(m.s))x.s=m.s;have.push(x);by.set(x.key,x);add++;c=1}if(c)marks_[n]=have}
   for(const[n,p]of rows(o.pos))if(!D.pos?.[n]&&obj(p)&&num(p.k)){const x={k:Math.floor(p.k),key:String(p.key||""),sec:String(p.sec||""),pct:String(p.pct||"0")};if(num(p.s))x.s=p.s;pos[n]=x;at++}
   for(const[n,l]of rows(o.order))if(!D.order?.[n]&&Array.isArray(l)&&l.every(x=>typeof x==="string"))order[n]=l;
-  const rate={};for(const[n,v]of rows(o.rate))if(D.rate?.[n]===undefined&&num(v)&&v>=.5&&v<=3)rate[n]=v;const gap={};for(const[n,v]of rows(o.gap))if(D.gap?.[n]===undefined&&num(v)&&v<=30)gap[n]=v;const lh={};for(const[n,v]of rows(o.lh))if(D.lh?.[n]===undefined&&num(v)&&v>=1.2&&v<=3)lh[n]=v;const look={};for(const[n,v]of rows(o.look))if(D.look?.[n]===undefined&&obj(v))look[n]=Object.fromEntries(LOOK.filter(k=>v[k]!=null).map(k=>[k,v[k]]));const patch={marks:marks_,hi:hi_,pos,rate,gap,lh,look,order};if(!D.shelf?.list&&Array.isArray(o.shelf?.list))patch.shelf={list:o.shelf.list.filter(x=>typeof x==="string")};
+  const rate={};for(const[n,v]of rows(o.rate))if(D.rate?.[n]===undefined&&num(v)&&v>=.5&&v<=3)rate[n]=v;const gap={};for(const[n,v]of rows(o.gap))if(D.gap?.[n]===undefined&&num(v)&&v<=30)gap[n]=v;const lh={};for(const[n,v]of rows(o.lh))if(D.lh?.[n]===undefined&&num(v)&&v>=1.2&&v<=3)lh[n]=v;const look={};for(const[n,v]of rows(o.look))if(D.look?.[n]===undefined&&obj(v))look[n]=Object.fromEntries(LOOK.filter(k=>v[k]!=null).map(k=>[k,v[k]]));const inks={};for(const[k,v]of rows(o.inks))if(inkKey(k)&&obj(v)&&!v.del&&(!D.inks?.[k]||D.inks[k].del)){const q={};if(/^#[\da-f]{6}$/i.test(v.h))q.h=v.h;if(typeof v.n==="string"&&v.n.trim())q.n=v.n.trim().slice(0,20);if(v.line!=null)q.line=v.line?1:0;if(v.off)q.off=1;if(num(v.at))q.at=v.at;if(!D.inks?.[k]||rows(hi_).some(([,l])=>l.some(m=>m.c===k)))inks[k]=q}
+  /* 削除した色のマーカーが控えから戻ったときは、その色も戻す */
+  for(const l of Object.values(hi_))for(const m of l)if(D.inks?.[m.c]?.del&&!inks[m.c])inks[m.c]={...D.inks[m.c],del:0};else if(!INK0.some(x=>x[0]===m.c)&&!D.inks?.[m.c])inks[m.c]??={at:Date.now()};
+  const patch={inks,marks:marks_,hi:hi_,pos,rate,gap,lh,look,order};if(!D.shelf?.list&&Array.isArray(o.shelf?.list))patch.shelf={list:o.shelf.list.filter(x=>typeof x==="string")};
   if(!D.settings&&obj(o.settings)){const s=o.settings,t={c:1},hex=x=>typeof x==="string"&&/^#[0-9a-f]{6}$/i.test(x);if(num(s.size))t.size=Math.max(12,Math.min(44,s.size));if(num(s.rate))t.rate=Math.max(.5,Math.min(3,s.rate));for(const[k,l]of[["dir",["book","v","h"]],["at",["center","edge"]],["skip",[5,10,15,30,60]],["theme",["paper","sepia","dark"]]])if(l.includes(s[k]))t[k]=s[k];if(hex(s.own?.ink)&&hex(s.own?.bg)&&hex(s.own?.hl)){t.own={ink:s.own.ink,bg:s.own.bg,hl:s.own.hl};if(s.theme==="own")t.theme="own"}patch.settings=t}
   save(patch);if(tally(load())[0]<tally(D)[0]||tally(load())[3]<tally(D)[3]||rows(load().pos).length<rows(D.pos).length)throw new Error("空き容量が足りないなどで、読み込んだ記録を保存できませんでした。");return[add,ad,at]}
 
@@ -568,12 +708,13 @@ async function take(fs){if(!fs.length)return;if(fs.length>1&&!fs.every(f=>SOUND.
 async function shelve(fs,note=""){const b=$("add"),t=b.textContent,used=new Map(),no=[];let n=0;navigator.storage?.persist?.().catch(()=>{});b.disabled=true;
   try{for(const[i,f]of fs.entries()){b.textContent=`本棚に入れています… ${i+1}/${fs.length}`;let name=f.name,k=2;while(used.has(name)&&used.get(name)!==f.size)name=f.name.replace(/(\.[^.]+)$/,` ${k++}$1`);if(used.has(name))continue;used.set(name,f.size);
     try{await store_("readwrite",s=>s.put({name,file:f}));mem.delete(name);n++}catch(e){console.warn(e);mem.set(name,f);no.push(name)}noteKind(name,f)}}finally{b.textContent=t;b.disabled=false}
-  await lib();$("mt").textContent=`${n}冊を本棚に入れました。`+note+(no.length?`\n\n空き容量が足りないなどで、保存できなかった本が${no.length}冊あります。画面を閉じると本棚から消えます。\n`+no.slice(0,8).join("\n")+(no.length>8?`\nほか${no.length-8}冊`:""):"");$("msg").hidden=false}
+  let cut=0,er="";const bk=[...used.keys()].filter(x=>/\.(epub|zip)$/i.test(x)&&!mem.has(x));for(const[i,x]of bk.entries())try{const v=await trim(x,`音声を32kbpsにしています(${i+1}/${bk.length}冊)`);if(v==="stop"){for(const y of bk.slice(i+1))if(/\.(epub|zip)$/i.test(y))save({fat:{[y]:undefined}});break}if(/MB/.test(v))cut++}catch(e){er+="\n\n"+e.message}
+  await lib();$("mt").textContent=`${n}冊を本棚に入れました。`+(cut?`\n${cut}冊の音声を32kbpsにしました。`:"")+er+note+(no.length?`\n\n空き容量が足りないなどで、保存できなかった本が${no.length}冊あります。画面を閉じると本棚から消えます。\n`+no.slice(0,8).join("\n")+(no.length>8?`\nほか${no.length-8}冊`:""):"");$("msg").hidden=false}
 let saving=null;
 async function bring(name,data){mem.set(name,data);noteKind(name,data);await open(name);
   try{navigator.storage?.persist?.().catch(()=>{});await(saving=store_("readwrite",s=>s.put(Array.isArray(data)?{name,files:data}:{name,file:data})))}catch(e){console.warn(e);toast("本を保存できませんでした。次に開くときは、もう一度選んでください。")}
   /* 保存できたら、選んだファイルの一時的な控えではなく、保存したほうを使う */
-  const r=await store_("readonly",s=>s.get(name)).catch(()=>null);if(r&&(Array.isArray(data)?r.files?.length===data.length:r.file?.size===data.size)){mem.delete(name);if(B?.name===name)heal().catch(()=>{})}}
+  const r=await store_("readonly",s=>s.get(name)).catch(()=>null);if(r&&(Array.isArray(data)?r.files?.length===data.length:r.file?.size===data.size)){mem.delete(name);if(B?.name===name)heal().catch(()=>{});try{trimSay(name,await trim(name))}catch(e){fail(e)}}}
 /* フォルダごと: 音声・動画のリストか、ZIPにしていないデイジー図書 */
 $("bSet0").onclick=()=>$("bSet").onclick();
 $("addDir").onclick=()=>{$("dir").value="";$("dir").click()};
@@ -808,8 +949,8 @@ function style(){const v=vertical();document.body.classList.toggle("tate",v);con
 .reader-page img,.reader-page svg{max-width:100%;max-height:90vh}
 .reader-nav{display:block;font:15px/1.4 sans-serif;padding:12px;margin:16px;border:1px solid var(--line);border-radius:10px;background:var(--bar)}
 .reader-page .reader-now,.reader-page .reader-now *{color:var(--hlt)!important}/* ふりがなは、行の外に出る本と、かっこ書きで行の中に入る本がある。どちらでも読めるよう、ふりがな自身にも黄色を敷く */.reader-page .reader-now rt{background:${v?"linear-gradient(to right,transparent 17%,var(--hl) 17%)":"var(--hl)"}!important}
-.reader-page .rd-mk.rd-mk{border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#1c1c1c!important;cursor:pointer}.reader-page .rd-mk.rd-y{background:#f5d547!important}.reader-page .rd-mk.rd-g{background:#a5d88e!important}.reader-page .rd-mk.rd-b{background:#a3c4f0!important}.reader-page .rd-mk.rd-p{background:#f2a7b9!important}.reader-page .rd-mk.rd-v{background:#c7b5ef!important}
-.reader-page .rd-mk.rd-u{color:inherit!important;text-decoration:underline 2px #e5483c!important;text-underline-position:${v?"right":"under"};text-decoration-skip-ink:none}
+.reader-page .rd-mk.rd-mk{border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--mt,#1c1c1c)!important;background:var(--mk)!important;cursor:pointer}
+.reader-page .rd-mk.rd-u{background:transparent!important;color:inherit!important;text-decoration:underline 2px var(--mk,#e5483c)!important;text-underline-position:${v?"right":"under"};text-decoration-skip-ink:none}
 .reader-page a[href*=".smil"]{text-decoration:none!important}
 /* 章のタイトルと、前の文章の間 */.reader-sec.reader-ch:not(:first-child){margin-block-start:${Math.round(S.size*lh*2)}px}${B?.daisy?[[1,2],[2,1.5],[3,1]].map(([n,k])=>`.reader-page h${n}{margin-block-start:${Math.round(S.size*lh*k)}px!important;margin-block-end:${Math.round(S.size*lh*.7)}px!important}`).join("")+".reader-page :is(h1,h2,h3)+:is(h2,h3){margin-block-start:0!important}":""}
 .reader-page .pagenum,.reader-page [class^="page-"]{font-size:.7em;opacity:.65}
@@ -982,28 +1123,33 @@ const wiped={};
 function wipeBtn(id,what,l,done){const b=$(id),w=wiped[id]?.name===B.name?wiped[id]:null,back=!l.length&&w;clearTimeout(b.t);b.classList.remove("sure");b.hidden=!l.length&&!back;b.textContent=back?`外した${w.old.length}個の${what}を元に戻す`:`この本の${what}を全部外す`;let sure=0;
   b.onclick=()=>{if(back){delete wiped[id];l.push(...w.old);return done()}if(!sure){sure=1;b.classList.add("sure");b.textContent=`本当に${l.length}個の${what}を全部外す`;b.t=setTimeout(()=>{if(sure)wipeBtn(id,what,l,done)},5000);return}wiped[id]={name:B.name,old:l.splice(0)};done()}}
 function dropMark(m){const l=marks(),i=l.findIndex(x=>x.key===m.key);if(i>=0)l.splice(i,1);saveMarks();if(B.plain)view(true);showMarks()}
-function showMarks(){const n=marks().length;$("bh").textContent=`しおり(${n})`;$("bl").hidden=!marks().length;$("bn").hidden=!!marks().length;wipeBtn("bw","しおり",marks(),()=>{saveMarks();if(B.plain)view(true);showMarks()});mvBtns();
+const markRows=()=>bundle_(marks().map(m=>({...m,k:B.at.get(m.key)??Math.min(m.k,B.clips.length-1),ok:B.at.has(m.key)})).sort((x,y)=>x.k-y.k),(a,b)=>a.ok&&b.ok&&b.k-a.k<=1);
+function inkRows_(l){const at=(m,x)=>B.at.get(m.d+"#"+x[0])??-1,L=l.map(m=>({m,k:at(m,m.s[0]),z:at(m,m.s.at(-1))})).sort((a,b)=>a.k-b.k||a.m.s[0][1]-b.m.s[0][1]);return bundle_(L,(a,b,g)=>a.k>=0&&b.k>=0&&a.m.c===b.m.c&&b.k-a.z===1&&b.m.s[0][1]<=1&&(!b.m.n||!g.some(x=>x.m.n)||g.some(x=>x.m.n===b.m.n)))}
+function showMarks(){const n=B.plain?marks().length:markRows().length;$("bh").textContent=`しおり(${n})`;$("bl").hidden=!marks().length;$("bn").hidden=!!marks().length;wipeBtn("bw","しおり",marks(),()=>{saveMarks();if(B.plain)view(true);showMarks()});mvBtns();
   const u=$("bl");u.textContent="";if(B.plain){for(const x of sorted().sort((a,b)=>byAdd(a.m,b.m))){const li=mk("li"),g=mk("button","",x.t||"(メモなし)");g.append(mk("small","",title(x.k)+"・"+tm(x.s)));g.onclick=()=>{$("bms").hidden=true;want=true;go(x.k,x.s).catch(fail)};li.append(g);offBtn(li,tm(x.s)+"のしおり",()=>dropMark(x.m));u.append(li)}return}
-  const L=marks().map(m=>({...m,k:B.at.get(m.key)??Math.min(m.k,B.clips.length-1),ok:B.at.has(m.key)})).sort((x,y)=>x.k-y.k);
-  for(const g of bundle_(L,(a,b)=>a.ok&&b.ok&&b.k-a.k<=1)){const m=g[0],keys=g.map(x=>x.key),li=mk("li"),b=mk("button","",g.map(x=>x.t||"(文章なし)").join(""));
+  for(const g of markRows()){const m=g[0],keys=g.map(x=>x.key),li=mk("li"),b=mk("button","",g.map(x=>x.t||"(文章なし)").join(""));
     b.append(mk("small","",(g.length>1?g.length+"文・":"")+title(m.k)+"・"+tm(B.sum[m.k])));b.onclick=()=>{$("bms").hidden=true;follow=true;want=true;go(m.k).catch(fail)};
     li.append(b);{const e=mk("button","ed","マーカーへ");e.setAttribute("aria-label","このしおりをマーカーにする");e.onclick=()=>mvAsk(keys);li.append(e)}offBtn(li,"しおり",()=>{const l=marks();for(const k of keys){const i=l.findIndex(x=>x.key===k);if(i>=0)l.splice(i,1)}saveMarks();showMarks()});u.append(li)}}
 /* 続きの文を1行にまとめる。見せ方だけで、しおりやマーカーそのものは1文ずつのまま。まとめない設定もできる */
 function bundle_(L,near){const o=[];for(const x of L){const g=o.at(-1);if(g&&(S.pack??1)&&near(g.at(-1),x,g))g.push(x);else o.push([x])}const at=g=>Math.max(...g.map(x=>(x.m||x).at||0));return S.mk==="add"?o.sort((a,b)=>at(b)-at(a)):o}
-function showInk(){const p=!!B.plain,l=p?[]:hi(),u=$("il");$("ih").hidden=p;$("in").hidden=p||!!l.length;u.hidden=!l.length;$("ih").textContent=`マーカー(${l.length})`;u.textContent="";wipeBtn("iw","マーカー",l,()=>{saveInk();showInk()});
-  const at=(m,x)=>B.at.get(m.d+"#"+x[0])??-1,L=l.map(m=>({m,k:at(m,m.s[0]),z:at(m,m.s.at(-1))})).sort((a,b)=>a.k-b.k||a.m.s[0][1]-b.m.s[0][1]);
-  for(const g of bundle_(L,(a,b,g)=>a.k>=0&&b.k>=0&&a.m.c===b.m.c&&b.k-a.z===1&&b.m.s[0][1]<=1&&(!b.m.n||!g.some(x=>x.m.n)||g.some(x=>x.m.n===b.m.n)))){const{m,k}=g[0],all=g.map(x=>x.m),n=all.find(x=>x.n)?.n,t=all.map(x=>x.t).join(""),c=new Set(all.flatMap(x=>x.s.map(y=>x.d+y[0]))).size,li=mk("li"),b=mk("button"),d=mk("span","dot "+m.c);b.append(d);if(n)b.append(mk("b","",n),mk("span","mt",t));else b.append(t);b.append(mk("small","",k<0?"この本には、同じ場所が見つかりません":(c>1?c+"文・":"")+title(k)+"・"+tm(B.sum[k])));b.disabled=k<0;b.onclick=()=>{$("bms").hidden=true;follow=true;want=true;go(k).catch(fail)};li.append(b);{const e=mk("button","ed","題名");e.setAttribute("aria-label","マーカーの題名を変える");e.onclick=()=>nameIt(all.find(x=>x.n)||m,true,all);li.append(e)}offBtn(li,"マーカー",()=>{const l=hi();for(const x of all){const i=l.indexOf(x);if(i>=0)l.splice(i,1)}saveInk();showInk()});u.append(li)}}
+function showInk(){const p=!!B.plain,all_=p?[]:hi(),l=all_.filter(seen_),hid=all_.filter(m=>!seen_(m)),u=$("il");$("ihc").hidden=p;$("ihn").textContent=hid.length?`隠している色のマーカーが${hid.length}か所あります。`:"";$("ih").hidden=p;$("in").hidden=p||!!l.length;u.hidden=!l.length;const G=p?[]:inkRows_(l);$("ih").textContent=`マーカー(${G.length})`;u.textContent="";wipeBtn("iw","マーカー",l,()=>{all_.splice(0,1/0,...hid,...l);saveInk();showInk()});
+  for(const g of G){const{m,k}=g[0],all=g.map(x=>x.m),n=all.find(x=>x.n)?.n,t=all.map(x=>x.t).join(""),c=new Set(all.flatMap(x=>x.s.map(y=>x.d+y[0]))).size,li=mk("li"),b=mk("button"),q=inkOf(m.c),d=mk("span","dot"+(q.line?" u":""));d.style.background=q.h;b.append(d);if(n)b.append(mk("b","",n),mk("span","mt",t));else b.append(t);b.append(mk("small","",k<0?"この本には、同じ場所が見つかりません":(c>1?c+"文・":"")+title(k)+"・"+tm(B.sum[k])));b.disabled=k<0;b.onclick=()=>{$("bms").hidden=true;follow=true;want=true;go(k).catch(fail)};li.append(b);{const e=mk("button","ed","題名");e.setAttribute("aria-label","マーカーの題名を変える");e.onclick=()=>nameIt(all.find(x=>x.n)||m,true,all);li.append(e)}offBtn(li,"マーカー",()=>{const l=hi();for(const x of all){const i=l.indexOf(x);if(i>=0)l.splice(i,1)}saveInk();showInk()});u.append(li)}}
 /* 一覧は、しおりとマーカーを上のボタンで切り替える。どちらを見ていたかは覚えておく */
 /* 並べ方: ページ順(本の順番)か、追加順(新しく付けたものが上) */
 const byAdd=(a,b)=>S.mk==="add"?(b.at||0)-(a.at||0):0;
-function mkSort(){const o=$("mkSort");o.textContent="";for(const[k,t]of[["page",B.plain?"順番どおり":"ページ順"],["add","追加順"]]){const b=mk("button","",t);b.setAttribute("aria-pressed",(S.mk||"page")===k);b.onclick=()=>{S.mk=k;save({settings:keepS()});showMarks();showInk();mkSort()};o.append(b)}if(!B.plain){const on=!!(S.pack??1),b=mk("button","","続きの文をまとめる");b.setAttribute("aria-pressed",on);b.onclick=()=>{S.pack=on?0:1;save({settings:keepS()});showMarks();showInk();mkSort()};o.append(b)}}
+function mkSort(){const o=$("mkSort");o.textContent="";for(const[k,t]of[["page",B.plain?"順番どおり":"ページ順"],["add","追加順"]]){const b=mk("button","",t);b.setAttribute("aria-pressed",(S.mk||"page")===k);b.onclick=()=>{S.mk=k;save({settings:keepS()});showMarks();showInk();mkSort()};o.append(b)}}
 function which(k){mkSort();const i=k==="i"&&!B.plain;$("pb").hidden=i;$("pi").hidden=!i;$("bh").setAttribute("aria-pressed",!i);$("ih").setAttribute("aria-pressed",i);$("bms").firstElementChild.scrollTop=0}
 for(const[id,k]of[["bh","b"],["ih","i"]])$(id).onclick=()=>{which(k);if(!B.plain&&S.list!==k){S.list=k;save({settings:keepS()})}};
 $("bBm").onclick=()=>{showMarks();showInk();$("bms").hidden=false;which(S.list)};
 
 /* ── マーカー ──
    文(id)ごとに「何文字目から何文字目まで」と、その文字を覚える。ふりがなは数えない。本を直して位置がずれても、同じ文字を探して付け直す */
-const INKS=[["y","黄"],["g","緑"],["b","青"],["p","桃"],["v","紫"],["u","下線"]],hi=()=>((D.hi??={})[B.name]??=[]);
+/* 色は D.inks に、初めの6色から変えたところと、増やした色だけを覚える。off=隠す del=削除 */
+const INK0=[["y","黄","#f5d547"],["g","緑","#a5d88e"],["b","青","#a3c4f0"],["p","桃","#f2a7b9"],["v","紫","#c7b5ef"],["u","下線","#e5483c",1]],inkKey=k=>INK0.some(x=>x[0]===k)||/^c[\da-z]{4,12}$/.test(k);
+function inkOf(k){const b=INK0.find(x=>x[0]===k),o=D.inks?.[k]||{};return{k,n:o.n||b?.[1]||"色",h:/^#[\da-f]{6}$/i.test(o.h)?o.h:b?.[2]||"#f5d547",line:o.line??b?.[3]??0,off:!!o.off&&!o.del,del:!!o.del,at:o.at||0}}
+const inkList=()=>[...INK0.map(x=>x[0]),...Object.keys(D.inks||{}).filter(k=>!INK0.some(x=>x[0]===k)&&inkKey(k)).sort((a,b)=>(D.inks[a].at||0)-(D.inks[b].at||0))].map(inkOf).filter(x=>!x.del),seen_=m=>!inkOf(m.c).off;
+function inkFace(x){const e=mk(x.line?"b":"i","",x.line?"U":"");x.line?e.style.textDecorationColor=x.h:e.style.background=x.h;return e}
+const hi=()=>((D.hi??={})[B.name]??=[]);
 function bare(e){const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),o=[];for(let n;n=w.nextNode();)if(!n.parentElement.closest("rt,rp"))o.push(n);return o}
 const owner=n=>{const P=pathOf(n);if(P)for(let e=n.parentElement;e;e=e.parentElement)if(e.id&&B.at.has(P+"#"+e.id))return e;return null};
 /* 選んでいる範囲。本文は shadow DOM の中なので、ブラウザごとに取り方が違う */
@@ -1014,43 +1160,43 @@ function segs(r){const c=r.commonAncestorContainer,L=c.nodeType===3?[c]:bare(c),
   return o.filter(x=>x[3].trim())}
 const said=s=>s.map(x=>x[3]).join("").replace(/\s+/g," ").trim().slice(0,160);
 function paintInk(){const old=root.querySelectorAll(".rd-mk"),up=new Set();old.forEach(x=>{up.add(x.parentNode);x.replaceWith(...x.childNodes)});up.forEach(x=>x.normalize());if(!doc||B.plain)return;
-  const wrap=(n,m)=>{const x=mk("span","rd-mk rd-"+m.c);x.dataset.h=m.id;n.replaceWith(x);x.append(n)};
-  for(const m of hi())for(const[id,s0,e0,t]of m.s){const e=el(m.d,id);if(!e)continue;let L=bare(e),all=L.map(n=>n.data).join(""),s=s0;if(all.slice(s0,e0)!==t){s=all.indexOf(t);if(s<0)continue}const z=s+t.length;let p=0;
+  const wrap=(n,m)=>{const c=inkOf(m.c),x=mk("span","rd-mk"+(c.line?" rd-u":""));x.style.setProperty("--mk",c.h);if(!c.line)x.style.setProperty("--mt",best(c.h,"#1c1c1c","#ffffff"));x.dataset.h=m.id;n.replaceWith(x);x.append(n)};
+  for(const m of hi().filter(seen_))for(const[id,s0,e0,t]of m.s){const e=el(m.d,id);if(!e)continue;let L=bare(e),all=L.map(n=>n.data).join(""),s=s0;if(all.slice(s0,e0)!==t){s=all.indexOf(t);if(s<0)continue}const z=s+t.length;let p=0;
     for(let n of L){const a=Math.max(0,s-p),b=Math.min(n.length,z-p);p+=n.length;if(a>=b)continue;if(b<n.length)n.splitText(b);if(a)n=n.splitText(a);if(n.data.trim())wrap(n,m)}
     /* かっこ書きで行の中に入るふりがなは、漢字と一緒に塗る */
     for(const q of e.querySelectorAll("ruby")){if(!bare(q).every(n=>!n.data.trim()||n.parentElement.closest(".rd-mk")?.dataset.h===m.id))continue;for(const y of q.querySelectorAll("rt,rp"))if(/^(inline|contents)/.test(getComputedStyle(y).display))for(const n of[...y.childNodes])if(n.nodeType===3&&n.data.trim())wrap(n,m)}}}
 function saveInk(){save({hi:{[B.name]:hi()}});paintInk()}
 /* 重ねて塗ったところは、あとから塗ったほうにする */
-function erase(d,S2){const l=hi();for(let i=l.length-1;i>=0;i--){const m=l[i];if(m.d!==d)continue;let hit=false;const o=[];for(const g of m.s){let parts=[g];for(const[id,s,e]of S2)if(id===g[0])parts=parts.flatMap(([q,a,b,t])=>{if(e<=a||s>=b)return[[q,a,b,t]];hit=true;const r=[];if(s>a)r.push([q,a,s,t.slice(0,s-a)]);if(e<b)r.push([q,e,b,t.slice(e-a)]);return r});o.push(...parts)}if(!hit)continue;m.s=o.filter(x=>x[3].trim());m.t=said(m.s);if(!m.s.length)l.splice(i,1)}}
+function erase(d,S2){const l=hi();for(let i=l.length-1;i>=0;i--){const m=l[i];if(m.d!==d||!seen_(m))continue;let hit=false;const o=[];for(const g of m.s){let parts=[g];for(const[id,s,e]of S2)if(id===g[0])parts=parts.flatMap(([q,a,b,t])=>{if(e<=a||s>=b)return[[q,a,b,t]];hit=true;const r=[];if(s>a)r.push([q,a,s,t.slice(0,s-a)]);if(e<b)r.push([q,e,b,t.slice(e-a)]);return r});o.push(...parts)}if(!hit)continue;m.s=o.filter(x=>x[3].trim());m.t=said(m.s);if(!m.s.length)l.splice(i,1)}}
 /* しおりを、その文全体のマーカーへ移す。すでにマーカーのある文は、そのマーカーを残して、しおりだけ外す。同じ本を開いている間は元に戻せる */
 let shifted=null;
 function mvBtns(){$("mvAll").hidden=!!B.plain||marks().length<2;const v=shifted?.name===B.name&&!B.plain;$("mvBack").hidden=!v;if(v)$("mvBack").textContent=`マーカーにした${shifted.old.length}個を取り消す`}
 function mvKeep(){document.querySelectorAll("#mvk button").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.k===(S.mvk?1:0));b.onclick=()=>{S.mvk=+b.dataset.k;save({settings:keepS()});mvKeep()}})}
 function mvAsk(keys){mvKeep();const m=marks().find(m=>m.key===keys[0]);$("mvt").textContent=(keys.length>1?`しおり${keys.length}個を、それぞれの文のマーカーにします。`:`「${(m?.t||"").slice(0,80)}」`)+"\n色を選ぶと、マーカーになります。";const c=$("mvc");c.textContent="";
-  for(const[k,l]of INKS){const b=mk("button","i-"+k);b.append(k==="u"?mk("b","","U"):mk("i"));b.setAttribute("aria-label",k==="u"?"下線":l);b.onclick=run(async()=>{$("mv").hidden=true;await mvGo(keys,k)});c.append(b)}$("mv").hidden=false}
+  for(const x of inkList().filter(x=>!x.off)){const k=x.k,b=mk("button");b.dataset.c=k;b.append(inkFace(x));b.setAttribute("aria-label",x.n);b.onclick=run(async()=>{$("mv").hidden=true;await mvGo(keys,k)});c.append(b)}$("mv").hidden=false}
 async function mvGo(keys,c){const b=B,add=[],done=[];let bad=0;for(const key of keys){const m=marks().find(m=>m.key===key),n=key.lastIndexOf("#"),d=key.slice(0,n),id=key.slice(n+1);if(!m||!B.at.has(key)){bad++;continue}let t="";try{const e=(await getDoc(d)).body.querySelector("#"+CSS.escape(id));t=e?bare(e).map(x=>x.data).join(""):""}catch(e){}if(B!==b)return;if(!t.trim()){bad++;continue}
-    done.push(m);if(!hi().some(h=>h.d===d&&h.s.some(x=>x[0]===id)))add.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),c,d,s:[[id,0,t.length,t]],t:said([[id,0,t.length,t]]),at:m.at||Date.now()})}
+    done.push(m);if(!hi().some(h=>seen_(h)&&h.d===d&&h.s.some(x=>x[0]===id)))add.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),c,d,s:[[id,0,t.length,t]],t:said([[id,0,t.length,t]]),at:m.at||Date.now()})}
   if(done.length){const same=shifted?.name===b.name?shifted:{name:b.name,old:[],ids:[]};shifted={name:b.name,old:[...same.old,...done],ids:[...same.ids,...add.map(x=>x.id)]};const l=marks();if(!S.mvk)for(const m of done){const i=l.indexOf(m);if(i>=0)l.splice(i,1)}hi().push(...add);saveMarks();saveInk()}
   showMarks();showInk();toast((done.length?`${done.length}個をマーカーに${S.mvk?"しました。しおりも残っています。":"移しました。"}`:"")+(bad?`${bad}個は、本の中に同じ文が見つからないため、しおりのままです。`:""))}
 $("mvAll").onclick=()=>mvAsk(marks().map(m=>m.key));
 $("mvBack").onclick=()=>{if(shifted?.name!==B.name)return;const l=marks(),h=hi();for(const m of shifted.old)if(!l.some(x=>x.key===m.key))l.push(m);for(let i=h.length-1;i>=0;i--)if(shifted.ids.includes(h[i].id))h.splice(i,1);shifted=null;saveMarks();saveInk();showMarks();showInk()};
 let pickSeg=null,inkEdit=null,held=false,inkOn=false,gone=0,inkT;
-for(const[c,l]of INKS){const b=mk("button","i-"+c);b.append(c==="u"?mk("b","","U"):mk("i"));b.setAttribute("aria-label",c==="u"?"下線を引く":l+"のマーカーを付ける");b.dataset.c=c;b.onclick=run(()=>ink(c));$("ink").append(b)}
+function drawInks(){document.querySelectorAll("#ink [data-c]").forEach(b=>b.remove());for(const x of inkList().filter(x=>!x.off)){const b=mk("button");b.append(inkFace(x));b.setAttribute("aria-label",x.n+(x.line?"を引く":"のマーカーを付ける"));b.dataset.c=x.k;b.onclick=run(()=>ink(x.k));$("inkName").before(b)}}
 {const s=mk("div","snap");for(const[k,t]of[[0,"選んだ所だけ"],[1,"文を全部"]]){const b=mk("button","",t);b.dataset.snap=k;b.onclick=()=>{S.snap=k;save({settings:keepS()});if(pickSeg?.raw)setPick(pickSeg.raw);snapOn()};s.append(b)}const t=mk("span","","ハイライトの文に付けます");t.id="snapT";s.append(t);$("ink").prepend(s);
-  const n=mk("button","tx","題名");n.id="inkName";n.onclick=()=>{const m=inkEdit;inkHide();if(m)nameIt(m,true)};$("ink").append(n)}
+  const n=mk("button","tx","題名");n.id="inkName";n.onclick=()=>{const m=inkEdit;inkHide();if(m)nameIt(m,true)};const q=mk("button","tx","色…");q.id="inkMore";q.setAttribute("aria-label","マーカーの色を決める");q.onclick=()=>{inkHide();inkSheet()};$("ink").append(n,q);}
 const snapOn=()=>document.querySelectorAll("#ink [data-snap]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.snap===(S.snap?1:0)));
 /* 選んだ所にかかる文を、まるごとにする */
 function whole(s){const o=[],seen=new Set();for(const x of s){const p=x.path||doc.path,k=p+"#"+x[0];if(seen.has(k))continue;seen.add(k);const e=el(p,x[0]);if(!e)continue;const t=bare(e).map(n=>n.data).join(""),q=[x[0],0,t.length,t];q.path=p;if(t.trim())o.push(q)}return o}
 function setPick(raw){const s=S.snap?whole(raw):raw,g=new Map();for(const x of s){const k=x.path||doc.path;g.has(k)?g.get(k).push(x):g.set(k,[x])}const all=[...g].map(([d,s])=>({d,s}));pickSeg={...all[0],all,raw}}
 /* 光っている文(読んでいる文)に、選ばずに付ける。すでに付いていれば、その色や題名を変える */
-$("bHi").onclick=()=>{if(!$("ink").hidden)return inkHide();if(B.plain||!hl)return;const c=B.clips[cur],q=[c.id,0,0,""];q.path=c.doc;const s=whole([q]);if(!s.length)return toast("この文には、マーカーを付ける文字がありません。");getSelection()?.removeAllRanges();const old=hi().find(m=>m.d===c.doc&&m.s.length===1&&m.s[0][0]===c.id&&m.s[0][3]===s[0][3]);if(old){inkEdit=old;pickSeg=null}else{inkEdit=null;pickSeg={d:c.doc,s,all:[{d:c.doc,s}]}}inkOn=true;setTimeout(()=>inkOn=false,700);inkShow(hl.getBoundingClientRect())};
+$("bHi").onclick=()=>{if(!$("ink").hidden)return inkHide();if(B.plain||!hl)return;const c=B.clips[cur],q=[c.id,0,0,""];q.path=c.doc;const s=whole([q]);if(!s.length)return toast("この文には、マーカーを付ける文字がありません。");getSelection()?.removeAllRanges();const old=hi().find(m=>seen_(m)&&m.d===c.doc&&m.s.length===1&&m.s[0][0]===c.id&&m.s[0][3]===s[0][3]);if(old){inkEdit=old;pickSeg=null}else{inkEdit=null;pickSeg={d:c.doc,s,all:[{d:c.doc,s}]}}inkOn=true;setTimeout(()=>inkOn=false,700);inkShow(hl.getBoundingClientRect())};
 /* マーカーの題名。付けなくてもよい */
 let naming=null,namingAll=null;function nameIt(m,focus,all){naming=m;namingAll=all||[m];$("nt").textContent="「"+m.t+"」";$("ni").value=m.n||"";$("nq").hidden=!!focus;$("nn").textContent=m.n?"題名を消す":"題名なしにする";$("nm").hidden=false;if(focus)$("ni").focus()}
 function named_(v){const m=naming;$("nm").hidden=true;naming=null;if(!m||!hi().includes(m))return;v=v.replace(/\s+/g," ").trim();for(const x of namingAll)if(v)x.n=v;else delete x.n;saveInk();if(!$("bms").hidden)showInk()}
 $("ny").onclick=()=>named_($("ni").value);$("nn").onclick=()=>named_("");$("nq").onclick=()=>{S.ask=0;save({settings:keepS()});named_("");toast("次から聞きません。題名は、付けたマーカーをタップすると付けられます。設定で戻せます。")};
 $("ni").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();named_($("ni").value)}});
 {const a=mk("button","tx","外す"),b=mk("button","tx","▶");a.id="inkDel";b.id="inkPlay";b.setAttribute("aria-label","ここから再生");a.onclick=()=>{const l=hi(),i=l.indexOf(inkEdit);if(i>=0)l.splice(i,1);saveInk();inkHide()};b.onclick=()=>{const k=B.at.get(inkEdit.d+"#"+inkEdit.s[0][0]);inkHide();if(k!=null){follow=true;want=true;go(k).catch(fail)}};$("ink").append(a,b)}
-function inkShow(r){const v=$("ink"),o=$("mid").getBoundingClientRect();v.hidden=false;$("inkDel").hidden=$("inkPlay").hidden=$("inkName").hidden=!inkEdit;{const s=document.querySelector("#ink .snap");s.hidden=!!inkEdit;s.querySelectorAll("button").forEach(b=>b.hidden=!pickSeg?.raw);$("snapT").hidden=!!pickSeg?.raw;snapOn()}v.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",inkEdit?.c===b.dataset.c));v.classList.toggle("top",!!r&&r.top-o.top>o.height*.5&&r.top-o.top>90)}
+function inkShow(r){drawInks();const v=$("ink"),o=$("mid").getBoundingClientRect();v.hidden=false;$("inkDel").hidden=$("inkPlay").hidden=$("inkName").hidden=!inkEdit;{const s=document.querySelector("#ink .snap");s.hidden=!!inkEdit;s.querySelectorAll("button").forEach(b=>b.hidden=!pickSeg?.raw);$("snapT").hidden=!!pickSeg?.raw;snapOn()}v.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",inkEdit?.c===b.dataset.c));v.classList.toggle("top",!!r&&r.top-o.top>o.height*.5&&r.top-o.top>90)}
 function inkHide(){clearTimeout(inkT);$("ink").hidden=true;pickSeg=inkEdit=null;if(held){held=false;if(want||hl&&visible())follow=true;away()}}
 function ink(c){if(inkEdit){inkEdit.c=c;saveInk();return inkHide()}let first=null;if(!pickSeg?.s.length)return inkHide();for(const{d,s}of pickSeg.all||[pickSeg]){erase(d,s);const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),c,d,s:s.map(x=>[...x]),t:said(s),at:Date.now()};hi().push(m);first??=m}getSelection()?.removeAllRanges();gone=Date.now();saveInk();inkHide();if(first&&(S.ask??1))nameIt(first)}
 $("ink").addEventListener("pointerdown",()=>{inkOn=true;setTimeout(()=>inkOn=false,700)});for(const n of["mousedown","touchstart"])$("ink").addEventListener(n,e=>{if(n==="mousedown")e.preventDefault();inkOn=true},{passive:n!=="mousedown"});
@@ -1058,6 +1204,31 @@ function choose(){if(!B||B.plain||!doc||$("rd").hidden)return;const r=picked();i
 const chooseSoon=()=>{clearTimeout(inkT);inkT=setTimeout(choose,250)};document.addEventListener("selectionchange",chooseSoon);root.addEventListener("selectionchange",chooseSoon);for(const n of["pointerup","touchend","keyup"])box.addEventListener(n,chooseSoon,{passive:true});
 /* タップしたとき: 選んでいる途中なら何もしない。マーカーの上なら色の変更や取り消しを出す */
 function inkTap(e){if(picked()||Date.now()-gone<400)return true;if(inkEdit){inkHide();return true}const x=e.target.closest?.(".rd-mk"),m=x&&hi().find(m=>m.id===x.dataset.h);if(!m)return false;inkEdit=m;pickSeg=null;inkShow(x.getBoundingClientRect());return true}
+
+/* ── マーカーの色を決める ── */
+function inkSave(o){D.inks={...D.inks,...o};save({inks:o});inkRedo()}
+function inkRedo(){drawInks();if(B&&!B.plain){paintInk();if(!$("bms").hidden)showInk()}if(!$("ik").hidden)inkRows()}
+const inkUse=k=>Object.values(D.hi||{}).reduce((n,l)=>n+(Array.isArray(l)?l.filter(m=>m.c===k).length:0),0);
+function inkSheet(){inkRows();$("ik").hidden=false;$("ik").firstElementChild.scrollTop=0}
+$("ihc").onclick=inkSheet;
+function inkRows(){const u=$("ikl");u.textContent="";const L=inkList();for(const x of L){const li=mk("li","ikr"+(x.off?" hid":"")),w=mk("span","sw"+(x.line?" ln":"")),n=inkUse(x.k),t=mk("b","",x.n);w.style.background=x.h;if(n)t.append(mk("small","",n+"か所"));const B3=[[x.off?"表示":"隠す",()=>inkSave({[x.k]:{...D.inks?.[x.k],off:x.off?0:1}})],["変える",()=>inkMake(x)],["削除",()=>inkDrop(x)]].map(([t,f])=>{const b=mk("button","",t);b.setAttribute("aria-label",x.n+"を"+t);b.onclick=f;return b});li.append(w,t,...B3);u.append(li)}
+  $("ika").hidden=L.length>=24;$("ikb").hidden=!INK0.some(([k])=>{const o=D.inks?.[k];return o&&(o.h||o.n||o.off||o.del||o.line!=null)})}
+$("ikb").onclick=()=>{inkSave(Object.fromEntries(INK0.map(([k])=>[k,{}])));toast("はじめの6色に戻しました。増やした色はそのままです。")};
+/* 色を作る・変える */
+let making=null;
+{const bars=$("ieb");let mix=[0,0,0],sh=50;const put=c=>{making.h=c;show()},sl=(l,c,f,o)=>{const a=mk("label",o?"wb":""),i=mk("input"),v=mk("span","",o?"黒":"");i.type="range";i.min=0;i.max=100;i.step=1;if(c)i.style.accentColor=c;i.setAttribute("aria-label",o?"白から黒":l);i.oninput=()=>{f(+i.value);put(shade(mix,sh))};a.append(mk("span","",l),i,v);bars.append(a);return[i,v]},
+  R=[["赤","#e53935"],["青","#1e66e0"],["黄","#f2c200"]].map(([l,c],k)=>sl(l,c,v=>mix[k]=v*2.55)),[w]=sl("白","",v=>sh=Math.abs(v-50)<3?50:v,1);
+  function show(){R.forEach(([i,v],k)=>{const x=Math.round(mix[k]/2.55);if(+i.value!==x)i.value=x;v.textContent=x});w.value=sh;w.style.background=`linear-gradient(to right,#fff,${fromRyb(mix)},#000)`;$("iep").value=making.h;document.querySelectorAll("#ieq button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===making.h));const e=$("ies").querySelector("span");e.style.cssText=making.line?`text-decoration:underline 2px ${making.h};text-underline-offset:4px`:`background:${making.h};color:${best(making.h,"#1c1c1c","#ffffff")};border-radius:3px`;document.querySelectorAll("#iel button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===(making.line?1:0)))}
+  $("iep").oninput=()=>{mix=toRyb($("iep").value);sh=50;put($("iep").value)};document.querySelectorAll("#iel button").forEach(b=>b.onclick=()=>{making.line=+b.dataset.l;show()});
+  for(const[,l,h,ln]of INK0){const b=mk("button"),i=mk("i");i.style.background=h;b.dataset.h=h;b.setAttribute("aria-label",ln?"赤":l);b.append(i);b.onclick=()=>{mix=toRyb(h);sh=50;put(h)};$("ieq").append(b)}
+  window.inkMake=x=>{making=x?{...x}:{k:"",n:"",h:"#ffb870",line:0};mix=toRyb(making.h);sh=50;$("iet").textContent=x?"色を変える":"色を増やす";$("ien").value=making.n;$("ieo").textContent=x?"決める":"増やす";$("ie").hidden=false;$("ie").firstElementChild.scrollTop=0;show()}}
+$("ika").onclick=()=>inkMake();
+$("ieo").onclick=()=>{const m=making,n=$("ien").value.replace(/\s+/g," ").trim().slice(0,20)||m.n||"色"+(inkList().length+1),k=m.k||"c"+Date.now().toString(36);$("ie").hidden=true;inkSave({[k]:{...D.inks?.[k],n,h:m.h,line:m.line?1:0,...(m.k?{}:{at:Date.now()})}})};
+/* 削除。使っているマーカーがあれば、ほかの色に変えるか、一緒に消すかを選ぶ */
+function inkDrop(x){const n=inkUse(x.k),c=$("ixc"),d=$("ixd");let sure=0;clearTimeout(d.t);c.textContent="";$("ixt").textContent=`「${x.n}」を色の一覧から消します。`+(n?`\nこの色のマーカーが、全部の本で${n}か所あります。\n\n残したいときは、変える先の色を選んでください。`:"");
+  const end=to=>{const hi_={};for(const[b,l]of Object.entries(D.hi||{}))if(Array.isArray(l)&&l.some(m=>m.c===x.k))hi_[b]=to?l.map(m=>m.c===x.k?{...m,c:to}:m):l.filter(m=>m.c!==x.k);if(Object.keys(hi_).length){D.hi={...D.hi,...hi_};save({hi:hi_})}$("ix").hidden=true;inkSave({[x.k]:{...D.inks?.[x.k],del:1}});toast(`「${x.n}」を削除しました。`+(n?to?`マーカー${n}か所は「${inkOf(to).n}」に変えました。`:`マーカー${n}か所も消しました。`:""))};
+  if(n)for(const y of inkList().filter(y=>y.k!==x.k)){const b=mk("button");b.append(inkFace(y));b.setAttribute("aria-label",y.n+"に変える");b.onclick=()=>end(y.k);c.append(b)}
+  const say=n?`マーカー${n}か所も一緒に消す`:"削除する";d.textContent=say;d.onclick=()=>{if(n&&!sure){sure=1;d.textContent="本当に消す(元に戻せません)";d.t=setTimeout(()=>{sure=0;d.textContent=say},4000);return}clearTimeout(d.t);end("")};$("ix").hidden=false}
 
 /* ── 操作部分をたたむ ── */
 function mini(){document.body.classList.toggle("mini",!!S.mini);$("mini").textContent=S.mini?"▲":"▼";$("mini").setAttribute("aria-label",S.mini?"操作を全部出す":"操作をたたむ");$("mini").setAttribute("aria-expanded",!S.mini)}
@@ -1089,14 +1260,17 @@ function palette(o){const keep=()=>lookSave()||save({settings:keepS()}),d=mk("di
   const z=mk("div","bs");for(const[l,k]of[["白の色に戻す","paper"],["セピアの色に戻す","sepia"],["黒の色に戻す","dark"]]){const b=mk("button","",l);b.onclick=()=>{S.own={...PAL[k]};from();theme();show();keep()};z.append(b)}
   show();d.append(s,n,r,bars,mk("p","sub","赤・青・黄を混ぜて色を作ります(青と黄で緑)。いちばん下は、真ん中が混ぜた色、左へ動かすと白、右へ動かすと黒に近づきます。"),q,z);o.append(d)}
 function opts(){const o=$("opts");o.textContent="";const sl=sleep==null?null:sleep==="sec"?"sec":"on";
-  const row=(l,items,get,set)=>{const d=mk("div","opt");d.append(mk("span","sub",l));const r=mk("div");for(const[t,v]of items){const b=mk("button",get(v)?"on":"",t);b.onclick=()=>{set(v);lookSave();opts();save({settings:keepS()})};r.append(b)}d.append(r);o.append(d)};
-  row("文字の大きさ("+S.size+")",[["小さく",-2],["大きく",2]],()=>false,v=>{S.size=Math.max(12,Math.min(44,S.size+v));style();reveal(true)});
+  let to=o;const row=(l,items,get,set)=>{const d=mk("div","opt");d.append(mk("span","sub",l));const r=mk("div");for(const[t,v]of items){const b=mk("button",get(v)?"on":"",t);b.onclick=()=>{set(v);lookSave();opts();save({settings:keepS()})};r.append(b)}d.append(r);to.append(d)};
+  /* 文字の大きさと行間は左右に並べる。「標準」で、はじめの値に戻す */
+  to=mk("div","pair");o.append(to);row("文字の大きさ("+S.size+")",[["小さく",-2],["大きく",2],["標準",0]],v=>!v&&S.size===20,v=>{S.size=v?Math.max(12,Math.min(44,S.size+v)):20;style();reveal(true)});
+  if(B&&!B.plain)row("この本の行間("+lhOf().toFixed(1)+")",[["狭く",-.1],["広く",.1],["標準",0]],v=>!v&&typeof D.lh?.[B.name]!=="number",v=>{const n=Math.max(1.2,Math.min(3,Math.round((lhOf()+v)*10)/10));(D.lh??={})[B.name]=v?n:undefined;if(v&&n===(B.daisy?1.7:1.9))D.lh[B.name]=undefined;save({lh:D.lh});style();reveal(true)});to=o;
   if(!B?.plain)row("文字の向き",[["本の指定","book"],["縦書き","v"],["横書き","h"]],v=>S.dir===v,v=>{S.dir=v;style();reveal(true)});
   if(!B?.plain)row("読んでいる文の位置",[["いつも中央","center"],["端から順に","edge"]],v=>S.at===v,v=>{S.at=v;follow=true;style();reveal(true)});
   row("配色",[["白","paper"],["セピア","sepia"],["黒","dark"],["自分で選ぶ","own"]],v=>S.theme===v,v=>{if(v==="own")S.own??={...PAL[S.theme]};S.theme=v;theme();style()});if(S.theme==="own"&&S.own)palette(o);
   if(!B||B.plain){row((B?"":"音楽・動画の")+"「−秒」「+秒」で動く長さ",[5,10,15,30,60].map(v=>[v+"秒",v]),v=>S.skip===v,v=>{S.skip=v;keys()});}
   if(!B?.plain)row("マーカーを付けたとき、題名を",[["聞く",1],["聞かない",0]],v=>(S.ask??1)===v,v=>{S.ask=v});
-  if(B&&!B.plain)row("この本の行間",[["せまい",1.5],["やや狭い",1.7],["ふつう",1.9],["広い",2.3]],v=>lhOf()===v,v=>{(D.lh??={})[B.name]=v;save({lh:D.lh});style();reveal(true)});
+  if(!B?.plain)row("しおり・マーカーの一覧で、続きの文を",[["まとめる",1],["1文ずつ出す",0]],v=>(S.pack??1)===v,v=>{S.pack=v});
+  if(!B?.plain){const d=mk("div","opt"),w=mk("div"),b=mk("button","","色を決める・増やす・隠す");b.onclick=inkSheet;w.append(b);d.append(mk("span","sub","マーカーの色"),w);o.append(d)}
   if(B&&!B.plain)row("この本の、文と文の間の無音",GAPS.map(v=>[v?v+"秒":"なし",v]),v=>gapOf()===v,v=>{(D.gap??={})[B.name]=v;save({gap:D.gap});typeof regap==="function"?regap()?.catch(fail):rest&&!v&&go(cur+1).catch(fail)});
   if(B)row("この"+(B.plain?"リスト":"本")+"の速さ",RATES.map(v=>[v+"倍",v]),v=>S.rate===v,setRate);
   row("バックグラウンド再生(画面を消したとき・ほかのアプリに移ったとき)",[["オン",1],["オフ",0]],v=>(S.bg??1)===v,v=>{S.bg=v});
@@ -1150,7 +1324,7 @@ icon();run(async()=>{const q=new URLSearchParams(location.search),n=q.get("book"
 addEventListener("pageshow",e=>{if(!e.persisted)return;if(B&&!$("rd").hidden)location.replace(location.pathname+"?"+new URLSearchParams({book:B.name,key:keyOf(cur)}));else run(lib)()});
 
 /* ── EPUB と デイジー図書(2.02) の変換 ──
-   今開いている本(B)の文・時刻・目次から作る。音声は作り直さずにそのまま移す。元の本は変えない */
+   今開いている本(B)の文・時刻・目次から作る。音声は32kbpsにそろえる(32kbps以下のMP3は作り直さず、そのまま移す)。元の本は変えない */
 const XE=s=>String(s??"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),U8=s=>new TextEncoder().encode(s),pad=(n,w=4)=>String(n).padStart(w,"0"),
   NC=/^[A-Za-z_][A-Za-z0-9_.-]*$/,KEEP=/^(id|class|lang|dir|title|src|href|alt|colspan|rowspan)$/,GONE="script,iframe,object,embed,link,meta,base,form,style,template,audio,video,input,button,select,textarea";
 async function cvDoc(path){let x=/\.xml$/i.test(path)?await xml(path):await page(path);const pi=[...x.childNodes].filter(n=>n.nodeType===7&&n.target==="xml-stylesheet").map(n=>/href\s*=\s*["']([^"']+\.css)["']/i.exec(n.data)?.[1]).filter(Boolean);
@@ -1194,7 +1368,8 @@ function cvToc(first){const L=B.toc.filter(t=>t.k!=null&&t.title).map((t,i)=>({.
 async function cvMeta(){const N=[...B.names.values()],ncc=N.find(n=>/(^|\/)ncc\.html?$/i.test(n)),opf=N.filter(n=>/\.opf$/i.test(n))[0],g={};try{if(ncc&&B.daisy)for(const m of tags(await page(ncc),"meta")){const k=(m.getAttribute("name")||"").toLowerCase();if(k&&!g[k])g[k]=(m.getAttribute("content")||"").trim()}else if(opf)for(const e of tags(await xml(opf),"*"))if(/purl\.org\/dc/.test(e.namespaceURI||"")||/^dc:/i.test(e.nodeName)){const k="dc:"+e.localName.toLowerCase();g[k]??=e.textContent.trim()}}catch(e){console.warn(e)}
   return{title:B.title||B.name,by:g["dc:creator"]||"",pub:g["dc:publisher"]||"",lang:/^[a-z]{2,3}(-[a-z0-9]+)*$/i.test(g["dc:language"]||"")?g["dc:language"]:"ja",nar:g["ncc:narrator"]||"",src:g["dc:source"]||""}}
 const uuid=()=>crypto.randomUUID?.()||"xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g,()=>(Math.random()*16|0).toString(16)),iso=()=>new Date().toISOString().replace(/\.\d+Z/,"Z");
-const sndExt=s=>(/\.([a-z0-9]+)$/i.exec(s)?.[1]||"mp3").toLowerCase();
+const sndExt=()=>"mp3";
+async function cvSound(kit,snd,dir,say){const left=eta(),L=[...snd],size=([s])=>B.zip.m.get(s)?.n??B.zip.m.get(s)?.size??0;await squeezeAll(L,size,async([s,f],p)=>{const b=await B.zip.blob(s,typeOf(s)),q=await squeeze(b,{must:!/\.mp3$/i.test(s),prog:p,name:s.split("/").pop()});await kit.put(dir+f,q.blob,q.did?null:s)},p=>say(`音声を入れています…(${left(p)})`))}
 
 /* ── デイジー図書 → EPUB3 ── */
 async function toEpub(vert,say){const kit=cvKit("OEBPS/images/"),{w}=kit,M=await cvMeta(),docs=[];await w.add("mimetype",U8("application/epub+zip"));
@@ -1214,7 +1389,7 @@ async function toEpub(vert,say){const kit=cvKit("OEBPS/images/"),{w}=kit,M=await
   const snd=new Map();for(const c of clips)if(!snd.has(c.src))snd.set(c.src,`a${pad(snd.size+1)}.${sndExt(c.src)}`);
   for(const d of docs){if(!d.C.length)continue;let s=0;const ps=d.C.map((c,i)=>{s+=c.e-c.b;return`<par id="p${i+1}"><text src="../text/${d.file}.xhtml#${c.id}"/><audio src="../audio/${snd.get(c.src)}" clipBegin="${clockStr(c.b)}" clipEnd="${clockStr(c.e)}"/></par>`});total+=s;smils.push([d.file,s]);d.smil=true;
     await kit.text(`OEBPS/smil/${d.file}.smil`,`<?xml version="1.0" encoding="UTF-8"?>\n<smil xmlns="http://www.w3.org/ns/SMIL" xmlns:epub="http://www.idpf.org/2007/ops" version="3.0"><body><seq id="s1" epub:textref="../text/${d.file}.xhtml">\n${ps.join("\n")}\n</seq></body></smil>`)}
-  let n=0;for(const[s,f]of snd){say(`音声を入れています…(${++n}/${snd.size})`);await kit.put("OEBPS/audio/"+f,await B.zip.blob(s,typeOf(s)),s)}
+  await cvSound(kit,snd,"OEBPS/audio/",say);
   const cov=await cvCover(kit,"OEBPS/images/");
   const at=new Map(clips.map(c=>[c.k,c])),hit=k=>{for(let i=k;i<B.clips.length;i++)if(at.has(i))return at.get(i);return clips.at(-1)},T=cvToc(false).map(t=>{const c=hit(t.k);return{...t,to:`text/${c.d.file}.xhtml#${c.id}`}});
   let nav="",lv=-1;for(const t of T){if(t.lv>lv)nav+="<ol>";else{nav+="</li>";for(let i=lv;i>t.lv;i--)nav+="</ol></li>"}nav+=`<li><a href="${XE(t.to)}">${XE(t.title)}</a>`;lv=t.lv}for(let i=lv;i>=0;i--)nav+="</li></ol>";
@@ -1234,12 +1409,11 @@ const cvMap=(docs,f)=>{const m=new Map(docs.map(d=>[d.path,d]));return(p,id)=>{c
 async function toDaisy(say){const kit=cvKit("img_"),{w}=kit,M=await cvMeta(),docs=[],OK=/^(p|div|span|h[1-6]|a|em|strong|i|b|small|sub|sup|br|hr|img|ruby|rt|rp|ul|ol|li|dl|dt|dd|table|caption|thead|tbody|tfoot|tr|td|th|blockquote|q|cite|code|pre|kbd|samp|var|abbr|dfn|del|ins|address|bdo)$/,DV=/^(section|article|aside|header|footer|main|nav|figure|figcaption|center|details|summary|hgroup)$/,o={svg:false,style:false,tag:l=>OK.test(l)?l:DV.test(l)?"div":"span",rel:q=>q};
   for(const[i,p]of B.docs.entries()){const d=await cvDoc(p);d.file=`c${pad(i+1)}.html`;d.make=await cvBody(d,kit,o);docs.push(d)}
   const{clips,lost}=await cvClips(docs,say);if(!clips.length)throw new Error("音声の付いた文が見つからないため、変換できませんでした。");
-  const bad=[...new Set(clips.map(c=>c.src))].filter(s=>!/\.(mp3|wav)$/i.test(s));if(bad.length)throw new Error("デイジー2.02に入れられる音声は、MP3とWAVだけです。この本には、ほかの形式の音声が入っています。\n"+bad[0].split("/").pop());
   const by=new Map(docs.map(d=>[d.path,d])),link=(from,h)=>{if(/^(https?|mailto):/i.test(h))return h;if(/^[a-z]+:/i.test(h))return"";const[p,id]=res(from,h),d=by.get(p);return d&&(!id||d.ids.get(id))?d.file+(id?"#"+d.ids.get(id):""):""};
   const HD=(t,extra="")=>`<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n<html xmlns="http://www.w3.org/1999/xhtml" lang="${M.lang}" xml:lang="${M.lang}"><head><meta http-equiv="Content-type" content="text/html; charset=utf-8"/><title>${XE(t)}</title>${extra}<link rel="stylesheet" type="text/css" href="default.css"/></head><body>`;
   const cov=await cvCover(kit,"");for(const d of docs){say(`本文を作っています…(${docs.indexOf(d)+1}/${docs.length})`);let h=await d.make(link);if(d.top)h='<div id="top0"></div>'+h;if(cov&&d===docs[0]&&!/^\s*(<div[^>]*>\s*)*<img/.test(h))h=`<div class="cover"><img src="${cov}" alt="表紙"/></div>`+h;await kit.text(d.file,HD(M.title)+h+"</body></html>")}
   await kit.text("default.css","body{line-height:1.8;margin:1em}\np{margin:.3em 0}\nh1{font-size:1.5em}\nh2{font-size:1.3em}\nh3,h4,h5,h6{font-size:1.1em}\nimg{max-width:100%}\n");
-  const snd=new Map();for(const c of clips)if(!snd.has(c.src))snd.set(c.src,`a${pad(snd.size+1)}.${sndExt(c.src)}`);let n=0;for(const[s,f]of snd){say(`音声を入れています…(${++n}/${snd.size})`);await kit.put(f,await B.zip.blob(s,typeOf(s)),s)}
+  const snd=new Map();for(const c of clips)if(!snd.has(c.src))snd.set(c.src,`a${pad(snd.size+1)}.${sndExt(c.src)}`);await cvSound(kit,snd,"",say);
   /* 目次の見出しごとに SMIL を分ける */
   say("目次を作っています…");const T=cvToc(true),at=new Map(clips.map((c,i)=>[c.k,i])),hit=k=>{for(let i=k;i<B.clips.length;i++)if(at.has(i))return at.get(i);return clips.length-1};for(const t of T)t.i=hit(t.k);T[0].i=0;
   const starts=[...new Set(T.map(t=>t.i))].sort((a,b)=>a-b),uid="urn:uuid:"+uuid(),sec=x=>x.toFixed(3)+"s",hms=(x,ms)=>{const q=Math.round(x*1000),t=Math.floor(q/1000);return`${ms?Math.floor(t/3600):pad(Math.floor(t/3600),2)}:${pad(Math.floor(t/60)%60,2)}:${pad(t%60,2)}`+(ms?"."+pad(q%1000,3):"")},files=new Map();let past=0,master="";
@@ -1267,108 +1441,38 @@ function cvCarry(from,to,map){const o={},key=k=>{const n=k.lastIndexOf("#"),v=ma
   const p=D.pos?.[from];if(p){const k=p.key&&key(p.key);if(k)o.pos={[to]:{...p,key:k}}}for(const k of["rate","gap","lh","look"])if(D[k]?.[from]!=null)o[k]={[to]:D[k][from]};save(o)}
 /* 本棚の「EPUBに」: 縦書きか横書きかを選んでから変換する */
 async function askEpub(n){await open(n);if(!B||B.name!==n)return;const go_=v=>run(()=>cvRun("epub",v));cvShow("EPUBに変換",`${n}\n\n元のデイジー図書は変わりません。新しいEPUBを作ります。\n文字の向きを選んでください。`,[["縦書きのEPUB",go_(true),vertical()?"p":""],["横書きのEPUB",go_(false),vertical()?"":"p"],["やめる",run(async()=>{$("cv").hidden=true;await lib()})]])}
+
+/* ── 取り込んだ本の音声を 32kbps にする ── */
+let trimming=null;
+async function fatOf(zip,all){const L=[...zip.m.keys()].filter(n=>/\.(mp3|wav)$/i.test(n)),o=[];for(const n of all?L:L.filter((_,i)=>i%Math.ceil(L.length/4||1)===0))try{if(await heavy(zip,n))o.push(n)}catch(e){}return o}
+/* 文字の種類を変えずに、中の音声の名前だけを書き換える */
+const raw1=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return s},back1=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function trim(name,head=""){const r=await store_("readonly",s=>s.get(name)).catch(()=>null),data=r?.files||r?.file;if(!data||kindOf(data)!=="book")return"";const pack=Array.isArray(data),zip=pack?new Pack(data):await Zip.open(data);let L=await fatOf(zip,true);const mark=v=>save({fat:{[name]:v}});if(!L.length){mark(0);return""}
+  if(!pack&&await isEdited(editId(name,data))){mark(1);return"edited"}
+  pause();const job=trimming={stop:false},over=()=>{if(job.stop)throw job},size=n=>zip.m.get(n).n??zip.m.get(n).size,T=head||"音声を32kbpsにしています",line=p=>cvSay(`${name}\n${p}\n\n終わるまで、この画面を開いたままにしてください。画面を消したり、ほかのアプリに移ったりすると、止まることがあります。`),left=eta();let lock=null;
+  cvShow(T,"",[["今はしない(このまま使う)",()=>{job.stop=true;cvSay("止めています…")}]]);line("準備しています…");$("cv").dataset.busy=1;
+  try{try{lock=await navigator.wakeLock?.request("screen")}catch(e){}
+    /* WAV は名前が .mp3 に変わるので、本の中の参照も直す(文字の種類は変えず、拡張子だけ)。そろえられないときは、WAVは残す */
+    const ren=new Map(),txt=new Map(),wav=[...zip.m.keys()].filter(n=>/\.wav$/i.test(n));
+    if(wav.length){const up=new Set([...zip.m.keys()].map(n=>n.toLowerCase()));if(wav.every(n=>L.includes(n)&&!up.has(n.toLowerCase().replace(/wav$/,"mp3")))){for(const n of wav)ren.set(n,n.replace(/wav$/i,"mp3"));
+        for(const n of zip.m.keys())if(/\.(smil|opf|ncx|x?html?|xml)$/i.test(n)){const a=raw1(new Uint8Array(await(await zip.blob(n)).arrayBuffer()));let s=a.replace(/\.wav(?=["'#?])/gi,".mp3");if(/\.opf$/i.test(n))s=s.replace(/audio\/(x-|vnd\.)?wave?\b/gi,"audio/mpeg");if(s!==a)txt.set(n,s)}}
+      else L=L.filter(n=>!/\.wav$/i.test(n))}
+    const got=new Map();await squeezeAll(L,size,async(n,p)=>{over();const q=await squeeze(await zip.blob(n),{name:n.split("/").pop(),must:ren.has(n),prog:v=>{over();p(v)}});over();if(q.did)got.set(n,q.blob)},p=>{if(!job.stop)line(left(p))});over();if(!got.size){mark(0);return""}
+    line("本にまとめています…");let out,was,now;
+    if(pack){out=data.map(x=>{const n=x.p??x.name,f=got.get(n),t=txt.get(n);if(!f&&!t)return x;const p=ren.get(n)||n,F=new File([f||back1(t)],p.split("/").pop(),{type:f?"audio/mpeg":""});return{p,f:F}});const sum=a=>a.reduce((s,x)=>s+(x.f||x).size,0);was=sum(data);now=sum(out)}
+    else{const w=new ZipOut();for(const[n,v]of zip.m){const e={...v,flag:undefined};if(got.has(n)){const u=new Uint8Array(await got.get(n).arrayBuffer());w.put(ren.get(n)||n,0,crc32(u),u.length,u.length,e.dt,got.get(n),e)}else if(txt.has(n))await w.add(n,back1(txt.get(n)),e);else await w.copy(n,e,zip)}
+      const b=w.done(data.type||(/\.epub$/i.test(name)?"application/epub+zip":"application/zip"));out=new File([b],data.name||name,{type:b.type});was=data.size;now=out.size;await Zip.open(out)}
+    over();await store_("readwrite",s=>s.put(pack?{name,files:out}:{name,file:out}));mem.delete(name);mark(0);if(B?.name===name){store();await open(name)}return`${(was/1048576).toFixed(0)} MB → ${(now/1048576).toFixed(0)} MB`}
+  catch(e){mark(1);if(e===job)return"stop";console.warn(e);throw new Error(`${name}\n音声を32kbpsにできませんでした。本は元のまま使えます。\n`+(/quota/i.test(e?.name||"")?"空き容量が足りません。":e.message||e))}
+  finally{lock?.release?.().catch(()=>{});delete $("cv").dataset.busy;$("cv").hidden=true;trimming=null}}
+const trimSay=(n,r)=>{if(r==="edited")toast("編集中の本です。「編集」の「EPUBを書き出す」で、32kbpsの本ができます。");else if(r==="stop")toast("元の音声のまま使います。あとで変えるときは、本棚の「軽くする」を押してください。");else if(r)toast(`音声を32kbpsにしました。${r}`)};
+function fatBtn(n){const b=mk("button","ed","軽くする");b.setAttribute("aria-label",n+"の音声を32kbpsにする");b.onclick=run(async()=>{const r=await trim(n);await lib();trimSay(n,r)});return b}
+/* 前から本棚にある本は、開いたときに調べて、大きければ本棚に「軽くする」を出す */
+async function fatLook(b){if(!b||b.plain||D.fat?.[b.name]!==undefined)return;const L=await fatOf(b.zip,false);if(D.fat?.[b.name]===undefined)save({fat:{[b.name]:L.length?1:0}})}
+{const o=noteKind;noteKind=(n,d)=>{save({fat:{[n]:undefined}});o(n,d)};const p=open;open=async(...a)=>{await p(...a);if(!trimming)fatLook(B).catch(()=>{})}}
 </script>
 <script type="text/plain" id="editor-js">
 "use strict";
-/* ───────── MP3 変換(MPEG-1/2 Layer III)─────────
-   通信も外部ライブラリも使わない。表の数値は ISO/IEC 11172-3・13818-3 の規格値。 */
-const MP3ENC=(()=>{
-const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const HT={};for(const[k,[n,c,l]]of Object.entries({1:[2,"AQABAAEAAAA=","AQMCAw=="],2:[3,"AQACAAEAAwABAAEAAwACAAAA","AQMGAwMFBQUG"],3:[3,"AwACAAEAAQABAAEAAwACAAAA","AgIGAwIFBQUG"],5:[4,"AQACAAYABQADAAEABAAEAAcABQAHAAEABgABAAEAAAA=","AQMGBwMDBgcGBgcIBwYHCA=="],6:[4,"BwADAAUAAQAGAAIAAwACAAUABAAEAAEAAwADAAIAAAA=","AwMFBwMCBAUEBAUGBgUGBw=="],7:[6,"AQACAAoAEwAQAAoAAwADAAcACgAFAAMACwAEAA0AEQAIAAQADAALABIADwALAAIABwAGAAkADgADAAEABgAEAAUAAwACAAAA","AQMGCAgJAwQGBwcIBgUHCAgJBwcICQkJBwcICQkKCAgJCgoK"],8:[6,"AwAEAAYAEgAMAAUABQABAAIAEAAJAAMABwADAAUADgAHAAMAEwARAA8ADQAKAAQADQAFAAgACwAFAAEADAAEAAQAAQABAAAA","AgMGCAgJAwIECAgIBgQGCAgJCAgICQkKCAcICQoKCQgJCQsL"],9:[6,"BwAFAAkADgAPAAcABgAEAAUABQAGAAcABwAGAAgACAAIAAUADwAGAAkACgAFAAEACwAHAAkABgAEAAEADgAEAAYAAgAGAAAA","AwMFBggJAwMEBQYIBAQFBgcIBgUGBwcIBwYHBwgJCAcICAkJ"],10:[8,"AQACAAoAFwAjAB4ADAARAAMAAwAIAAwAEgAVAAwABwALAAkADwAVACAAKAATAAYADgANABYAIgAuABcAEgAHABQAEwAhAC8AGwAWAAkAAwAfABYAKQAaABUAFAAFAAMADgANAAoACwAQAAYABQABAAkACAAHAAgABAAEAAIAAAA=","AQMGCAkJCQoDBAYHCAkICAYGBwgJCgkJBwcICQoKCQoICAkKCgoKCgkJCgoLCwoLCAgJCgoKCwsJCAkKCgsLCw=="],11:[8,"AwAEAAoAGAAiACEAFQAPAAUAAwAEAAoAIAARAAsACgALAAcADQASAB4AHwAUAAUAGQALABMAOwAbABIADAAFACMAIQAfADoAHgAQAAcABQAcABoAIAATABEADwAIAA4ADgAMAAkADQAOAAkABAABAAsABAAGAAYABgADAAIAAAA=","AgMFBwgJCAkDAwQGCAgHCAUFBgcICQgIBwYHCQgKCAkICAgJCQoJCggICQoKCwoLCAcHCAkKCgoIBwgJCgoKCg=="],12:[8,"CQAGABAAIQApACcAJgAaAAcABQAGAAkAFwAQABoACwARAAcACwAOABUAHgAKAAcAEQAKAA8ADAASABwADgAFACAADQAWABMAEgAQAAkABQAoABEAHwAdABEADQAEAAIAGwAMAAsADwAKAAcABAABABsADAAIAAwABgADAAEAAAA=","BAMFBwgJCQkDAwQFBwcICAUEBQYHCAcIBgUGBgcICAgHBgcHCAgICQgHCAgICQgJCAcHCAgJCQoJCAgJCQkJCg=="],13:[16,"AQAFAA4AFQAiADMALgBHACoANABEADQAQwAsACsAEwADAAQADAATAB8AGgAsACEAHwAYACAAGAAfACMAFgAOAA8ADQAXACQAOwAxAE0AQQAdACgAHgAoABsAIQAqABAAFgAUACUAPQA4AE8ASQBAACsATAA4ACUAGgAfABkADgAjABAAPAA5AGEASwByAFsANgBJADcAKQAwADUAFwAYADoAGwAyAGAATABGAF0AVABNADoATwAdAEoAMQApABEALwAtAE4ASgBzAF4AWgBPAEUAUwBHADIAOwAmACQADwBIACIAOABfAFwAVQBbAFoAVgBJAE0AQQAzACwAKwAqACsAFAAeACwANwBOAEgAVwBOAD0ALgA2ACUAHgAUABAANQAZACkAJQAsADsANgBRAEIATAA5ADYAJQASACcACwAjACEAHwA5ACoAUgBIAFAALwA6ADcAFQAWABoAJgAWADUAGQAXACYARgA8ADMAJAA3ABoAIgAXABsADgAJAAcAIgAgABwAJwAxAEsAHgA0ADAAKAA0ABwAEgARAAkABQAtABUAIgBAADgAMgAxAC0AHwATAAwADwAKAAcABgADADAAFwAUACcAJAAjADUAFQAQABcADQAKAAYAAQAEAAIAEAAPABEAGwAZABQAHQALABEADAAQAAgAAQABAAAAAQA=","AQQGBwgJCQoJCgsLDAwNDQMEBgcICAkJCQkKCgsMDAwGBgcICQkKCgkKCgsLDA0NBwcICQkKCgoKCwsLCwwNDQgHCQkKCgsLCgsLDAwNDQ4JCAkKCgoLCwsLDAsNDQ4OCQkKCgsLCwsLDAwMDQ0ODgoJCgsLCwwMDAwNDQ0OEBAJCAkKCgsLDAwMDA0NDg8PCgkKCgsLCw0MDQ0ODg4QDwoKCgsLDAwNDA0ODQ4PEBELCgoLDAwMDA0NDQ4PDw8QCwsLDAwNDA0ODg8PDxAQEAwLDA0NDQ4ODg4ODxAPEBANDAwNDQ0PDg4RDw8PERAQDAwNDg4ODw4PDxAQExITEA=="],15:[16,"BwAMABIANQAvAEwAfABsAFkAewBsAHcAawBRAHoAPwANAAUAEAAbAC4AJAA9ADMAKgBGADQAUwBBACkAOwAkABMAEQAPABgAKQAiADsAMAAoAEAAMgBOAD4AUAA4ACEAHQAcABkAKwAnAD8ANwBdAEwAOwBdAEgANgBLADIAHQA0ABYAKgAoAEMAOQBfAE8ASAA5AFkARQAxAEIALgAbAE0AJQAjAEIAOgA0AFsASgA+ADAATwA/AFoAPgAoACYAfQAgADwAOAAyAFwATgBBADcAVwBHADMASQAzAEYAHgBtADUAMQBeAFgASwBCAHoAWwBJADgAKgBAACwAFQAZAFoAKwApAE0ASQA/ADgAXABNAEIALwBDADAANQAkABQARwAiAEMAPAA6ADEAWABMAEMAagBHADYAJgAnABcADwBtADUAMwAvAFoAUgA6ADkAMABIADkAKQAXABsAPgAJAFYAKgAoACUARgBAADQAKwBGADcAKgAZAB0AEgALAAsAdgBEAB4ANwAyAC4ASgBBADEAJwAYABAAFgANAA4ABwBbACwAJwAmACIAPwA0AC0AHwA0ABwAEwAOAAgACQADAHsAPAA6ADUALwArACAAFgAlABgAEQAMAA8ACgACAAEARwAlACIAHgAcABQAEQAaABUAEAAKAAYACAAGAAIAAAA=","AwQFBwcICQkJCgoLCwsMDQQDBQYHBwgICAkJCgoKCwsFBQUGBwcICAgJCQoKCwsLBgYGBwcICAkJCQoKCgsLCwcGBwcICAkJCQkKCgoLCwsIBwcICAgJCQkJCgoLCwsMCQcICAgJCQkJCgoKCwsMDAkICAkJCQkKCgoKCgsLCwwJCAgJCQkJCgoKCgsLDAwMCQgJCQkJCgoKCwsLCwwMDAoJCQkKCgoKCgsLCwsMDQwKCQkJCgoKCgsLCwsMDAwNCwoJCgoKCwsLCwsLDAwNDQsKCgoKCwsLCwwMDAwMDQ0MCwsLCwsLCwwMDAwNDQwNDAsLCwsLCwwMDAwMDQ0NDQ=="],16:[16,"AQAFAA4ALABKAD8AbgBdAKwAlQCKAPIA4QDDAHgBEQADAAQADAAUACMAPgA1AC8AUwBLAEQAdwDJAGsAzwAJAA8ADQAXACYAQwA6AGcAWgChAEgAfwB1AG4A0QDOABAALQAVACcARQBAAHIAYwBXAJ4AjAD8ANQAxwCDAW0BGgBLACQARABBAHMAZQCzAKQAmwAIAfYA4gCLAX4BagEJAEIAHgA7ADgAZgC5AK0ACQGOAP0A6ACQAYQBegG9ARAAbwA2ADQAZAC4ALIAoACFAAEB9ADkANkAgQFuAcsCCgBiADAAWwBYAKUAnQCUAAUB+ACXAY0BdAF8AXkDdAMIAFUAVABRAJ8AnACPAAQB+QCrAZEBiAF/AdcCyQLEAgcAmgBMAEkAjQCDAAAB9QCqAZYBigGAAd8CZwHGAmABCwCLAIEAQwB9APcA6QDlANsAiQHnAuEC0AJ1A3IDtwEEAPMAeAB2AHMA4wDfAIwB6gLmAuAC0QLIAsIC3wC0AQYAygDgAN4A2gDYAIUBggF9AWwBeAO7AcMCuAG1AcAGBADrAtMA0gDQAHIBewHeAtMCygLHBnMDbQNsA4MNYQMCAHkBcQFmALsA1gLSAmYBxwLFAmIDxgZnA4INZgOyAQAADAAKAAcACwAKABEACwAJAA0ADAAKAAcABQADAAEAAwA=","AQQGCAkJCgoLCwsMDAwNCQMEBgcICQkJCgoKCwwLDAgGBgcICQkKCgsKCwsLDAwJCAcICQkKCgoLCwwMDA0NCgkICQkKCgsLCwwMDA0NDQkJCAkJCgsLDAsMDA0NDQ4KCgkJCgsLCwsMDAwMDQ0OCgoJCgoLCwsMDA0NDQ0PDwoKCgoLCwsMDA0NDQ0ODg4KCwoKCwsMDA0NDQ0ODQ4NCwsLCgsMDAwMDQ4ODg8PDgoMCwsLDAwNDg4ODg4ODQ4LDAwMDAwNDQ0NDw4ODg4QCw4MDAwNDQ4ODhAPDw8RDwsNDQsMDg4NDg4PEA8RDw4LCQgICQkKCgoLCwsLCwsLCA=="],24:[16,"DwANAC4AUACSAAYB+ACyAaoBnQKNAokCbQIFAggEWAAOAAwAFQAmAEcAggB6ANgA0QDGAEcBWQE/ASkBFwEqAC8AFgApAEoARACAAHgA3QDPAMIAtgBUATsBJwEdAhIAUQAnAEsARgCGAH0AdADcAMwAvgCyAEUBNwElAQ8BEACTAEgARQCHAH8AdgBwANIAyAC8AGABQwEyAR0BHAIOAAcBQgCBAH4AdwByANYAygDAALQAVQE9AS0BGQEGAQwA+QB7AHkAdQBxANcAzgDDALkAWwFKATQBIwEQAQgCCgCzAXMAbwBtANMAywDEALsAYQFMATkBKgEbARMCfQERAKsB1ADQAM0AyQDBALoAsQCpAEABLwEeAQwBAgJ5ARAATwHHAMUAvwC9ALUArgBNAUEBMQEhARMBCQJ7AXMBCwCcArgAtwCzAK8AWAFLAToBMAEiARUBEgJ/AXUBbgEKAIwCWgGrAKgApAA+ATUBKwEfARQBBwEBAncBcAFqAQYAiAJCATwBOAEzAS4BJAEcAQ0BBQEAAngBcgFsAWcBBABsAiwBKAEmASABGgERAQoBAwJ8AXYBcQFtAWkBZQECAAkEGAEWARIBCwEIAQMBfgF6AXQBbwFrAWgBZgFkAQAAKwAUABMAEQAPAA0ACwAJAAcABgAEAAcABQADAAEAAwA=","BAQGBwgJCQoKCwsLCwsMCQQEBQYHCAgJCQkKCgoKCggGBQYHBwgICQkJCQoKCgsHBwYHBwgICAkJCQkKCgoKBwgHBwgICAgJCQkKCgoKCwcJBwgICAgJCQkJCgoKCgoHCQgICAgJCQkJCgoKCgoLBwoICAgJCQkJCgoKCgoLCwgKCQkJCQkJCQkKCgoKCwsICgkJCQkJCQoKCgoKCwsLCAsJCQkJCgoKCgoKCwsLCwgLCgkJCQoKCgoKCgsLCwsICwoKCgoKCgoKCgsLCwsLCAsKCgoKCgoKCwsLCwsLCwgMCgoKCgoKCwsLCwsLCwsICAcHBwcHBwcHBwcICAgIBA=="]}))HT[k]={n,c:new Uint16Array(raw(c).buffer),l:raw(l)};
-const WIN=new Float64Array(512);{const w=new Int32Array(raw("AAAAAP////////////////////////////////7////+/////v////7////9/////f////z////8////+/////v////6////+f////n////4////9/////b////1////8/////L////w////7////+3////r////6P///+b////j////4f///93////a////1////9P////P////y////8b////B////vP///7f///+x////q////6X///+f////mP///5H///+L////g////3z///91////bf///2b///9f////V////1D///9J////Qv///zz///82////MP///9UAAADaAAAA3gAAAOEAAADjAAAA5AAAAOQAAADjAAAA4AAAAN0AAADXAAAA0AAAAMgAAAC9AAAAsQAAAKMAAACSAAAAfwAAAGoAAABTAAAAOQAAAB0AAAD+////3P///7j///+R////Z////zv///8M////2v7//6X+//9v/v//Nf7///n9//+7/f//e/3//zn9///1/P//sPz//2n8//8h/P//2Pv//4/7//9G+////fr//7T6//9s+v//Jvr//+H5//+e+f//Xvn//yH5///n+P//svj//4H4//9W+P//L/j//xD4///39///5ff//9v3///Z9///4Pf///H3///1BwAA0AcAAKAHAABlBwAAHgcAAMsGAABsBgAA/wUAAIYFAAAABQAAawQAAMoDAAAaAwAAXQIAAJIBAAC5AAAA0////+D+///f/f//0vz//7n7//+U+v//ZPn//yr4///m9v//mfX//0T0///p8v//h/H//yHw//+37v//TO3//9/r//9z6v//Cen//6Pn//9D5v//6eT//5nj//9T4v//GuH//+/f///V3v//zd3//9rc///92///ONv//4/a//8B2v//ktn//0TZ//8Z2f//Etn//zHZ//952f//6tn//4ja//9T2///Tdz//3jd///U3v//ZOD//yji//8i5P//rhkAAEcXAACoFAAA0REAAMAOAAB3CwAA9QcAADoEAABGAAAAGvz//7b3//8c8///S+7//0bp//8O5P//pN7//wnZ//9B0///TM3//yzH///lwP//ebr//+qz//87rf//b6b//4qf//+OmP//f5H//2CK//81g///AXz//8h0//+Pbf//WGb//yhf//8CWP//61D//+dJ///6Qv//Jzz//3M1///iLv//dij//zYi//8jHP//Qhb//5cQ//8kC///7QX///YA//9C/P7/0/f+/6zz/v/R7/7/Quz+/wTp/v8X5v7/feP+/znh/v9M3/7/t93+/3rc/v+Y2/7/ENv+/x4lAQA=").buffer);for(let i=0;i<=256;i++){const v=w[i]/65536/32;WIN[i]=v;if(i)WIN[512-i]=i&63?-v:v}}
-const BAND={44100:[4,4,4,4,4,4,6,6,8,8,10,12,16,20,24,28,34,42,50,54,76,158],48000:[4,4,4,4,4,4,6,6,6,8,10,12,16,18,22,28,34,40,46,54,54,192],32000:[4,4,4,4,4,4,6,6,8,10,12,16,20,24,30,38,46,56,68,84,102,26],
-  22050:[6,6,6,6,6,6,8,10,12,14,16,20,24,28,32,38,46,52,60,68,58,54],24000:[6,6,6,6,6,6,8,10,12,14,16,18,22,26,32,38,46,54,62,70,76,36],16000:[6,6,6,6,6,6,8,10,12,14,16,20,24,28,32,38,46,52,60,68,58,54]};
-const KB={1:[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],2:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]};
-const LIN=[1,2,3,4,6,8,10,13,4,5,6,7,8,9,11,13];
-const C1=[1,5,4,5,6,5,4,4,7,3,6,0,7,2,3,1],L1=[1,4,4,5,4,6,5,6,4,5,5,6,5,6,6,6];
-const COS=new Float64Array(32*64);for(let k=0;k<32;k++)for(let i=0;i<64;i++)COS[k*64+i]=Math.cos((2*k+1)*(i-16)*Math.PI/64);
-const MD=new Float64Array(18*36);for(let k=0;k<18;k++)for(let i=0;i<36;i++)MD[k*36+i]=Math.sin(Math.PI/36*(i+.5))*Math.cos(Math.PI/72*(2*i+19)*(2*k+1))/9;
-const CS=[],CA=[];for(const c of[-.6,-.535,-.33,-.185,-.095,-.041,-.0142,-.0037]){const q=Math.sqrt(1+c*c);CS.push(1/q);CA.push(c/q)}
-const P43=new Float64Array(8300);for(let i=0;i<8300;i++)P43[i]=Math.pow(i,4/3);
-
-class Bits{constructor(){this.b=[];this.n=0;this.a=0;this.k=0}put(v,n){for(let i=n-1;i>=0;i--){this.a=this.a<<1|(v>>>i&1);if(++this.k===8){this.b.push(this.a);this.a=0;this.k=0}}this.n+=n}align(){while(this.k)this.put(0,1)}}
-
-/* 1チャンネル分の分析: PCM → 576本の周波数成分 */
-class Filter{constructor(){this.x=new Float64Array(512);this.p=0;this.old=new Float64Array(576);this.y=new Float64Array(64);this.s=new Float64Array(576)}
-  run(pcm,at,out){const{x,y,s}=this;
-    for(let t=0;t<18;t++){for(let i=0;i<32;i++){this.p=(this.p+511)&511;const j=at+t*32+i;x[this.p]=j>=0&&j<pcm.length?pcm[j]:0}
-      for(let i=0;i<64;i++){let v=0;for(let j=i;j<512;j+=64)v+=WIN[j]*x[(this.p+j)&511];y[i]=v}
-      for(let k=0;k<32;k++){let v=0;const o=k*64;for(let i=0;i<64;i++)v+=COS[o+i]*y[i];s[k*18+t]=k&1&&t&1?-v:v}}
-    for(let k=0;k<32;k++)for(let m=0;m<18;m++){let v=0;const o=m*36;for(let i=0;i<18;i++)v+=MD[o+i]*this.old[k*18+i]+MD[o+18+i]*s[k*18+i];out[k*18+m]=v}
-    this.old.set(s);
-    for(let k=1;k<32;k++)for(let i=0;i<8;i++){const u=out[k*18-1-i],d=out[k*18+i];out[k*18-1-i]=u*CS[i]+d*CA[i];out[k*18+i]=d*CS[i]-u*CA[i]}}}
-
-const pairLen=(t,ix,a,b)=>{const h=HT[t<16?t:t<24?16:24],lin=t<16?0:LIN[t-16];let n=0;for(let i=a;i<b;i+=2){let x=ix[i],y=ix[i+1];if(x)n++;if(y)n++;if(lin){if(x>14){x=15;n+=lin}if(y>14){y=15;n+=lin}}n+=h.l[x*h.n+y]}return n};
-const CAND=[[],[1],[2,3],[5,6],[7,8,9],[7,8,9],[10,11,12],[10,11,12]];
-function best(ix,a,b){let m=0;for(let i=a;i<b;i++)if(ix[i]>m)m=ix[i];if(!m)return[0,0];let c;if(m<8)c=CAND[m];else if(m<16)c=[13,15];else{c=[];for(let t=16;t<24;t++)if(m-15<1<<LIN[t-16]){c.push(t);break}for(let t=24;t<32;t++)if(m-15<1<<LIN[t-16]){c.push(t);break}}
-  let r=[0,1e9];for(const t of c){const n=pairLen(t,ix,a,b);if(n<r[1])r=[t,n]}return r}
-
-async function encode(ch,rate,kbps,prog){
-  const v1=rate>=32000,ver=v1?1:2,bi=KB[ver].indexOf(kbps),ri={44100:0,48000:1,32000:2,22050:0,24000:1,16000:2}[rate];
-  if(bi<1||ri===undefined)throw new Error("この形式のMP3には変換できません("+rate+"Hz・"+kbps+"kbps)");
-  const nch=ch.length,gr=v1?2:1,side=v1?(nch>1?32:17):(nch>1?17:9),spf=576*gr,W=BAND[rate],E=[0];for(const w of W)E.push(E.at(-1)+w);
-  const lim=v1?511:255,filt=ch.map(()=>new Filter()),n=ch[0].length,drop=v1?1:2,lead=1152-1057,frames=Math.ceil((n+1152+lead)/spf);
-  /* 聞こえの下限(絶対閾値)。最大音量の正弦波を 96dB とみなす */
-  const ath=W.map((w,b)=>{let m=1e9;for(let i=E[b];i<E[b+1];i++){const f=Math.max(.02,(i+.5)*rate/1152/1000);m=Math.min(m,3.64*Math.pow(f,-.8)-6.5*Math.exp(-.6*(f-3.3)**2)+.001*f**4)}return Math.pow(10,(Math.min(m,90)-100)/10)});
-  const cut=Math.min(576,Math.round(Math.min(rate/2,kbps/nch<=24?7000:kbps/nch<=32?9800:kbps/nch<=48?11025:16000)*1152/rate));
-  const stream=[];let free=0,err=0,yieldAt=performance.now();
-  const xr=new Float64Array(576),x34=new Float64Array(576),ix=new Int32Array(576),keep=new Int32Array(576);
-  const SL=v1?[[0,0],[0,1],[0,2],[0,3],[3,0],[1,1],[1,2],[1,3],[2,1],[2,2],[2,3],[3,1],[3,2],[3,3],[4,2],[4,3]]:null;
-  function quant(gg,sf,sc){let top=0;for(let b=0;b<22;b++){const g=Math.pow(2,-.1875*(gg-210-(b<21?sf[b]*2*(1+sc):0)));for(let i=E[b];i<E[b+1];i++){const q=i<cut?Math.floor(x34[i]*g+.4054):0;if(q>8206)return-1;ix[i]=q;if(q>top)top=q}}return top}
-  function noise(gg,sf,sc,out){for(let b=0;b<22;b++){const s=Math.pow(2,.25*(gg-210-(b<21?sf[b]*2*(1+sc):0)));let e=0;for(let i=E[b];i<E[b+1];i++){const d=Math.abs(xr[i])-P43[ix[i]]*s;e+=d*d}out[b]=e/W[b]}}
-  function count(r){let z=576;while(z>1&&!ix[z-1]&&!ix[z-2])z-=2;let big=z;while(big>3&&ix[big-1]<2&&ix[big-2]<2&&ix[big-3]<2&&ix[big-4]<2)big-=4;
-    let a=0,b=0;for(let i=big;i<z;i+=4){const v=ix[i]*8+ix[i+1]*4+ix[i+2]*2+ix[i+3],s=(ix[i]?1:0)+(ix[i+1]?1:0)+(ix[i+2]?1:0)+(ix[i+3]?1:0);a+=L1[v]+s;b+=4+s}
-    r.big=big;r.end=z;r.c1=b<a?1:0;let bits=Math.min(a,b);r.r0=0;r.r1=0;r.t=[0,0,0];r.e=[big,big];
-    if(big){let k=0;while(E[k+1]<big)k++;k++;   /* big を含む帯域の数 */
-      let r0=Math.max(1,Math.min(16,Math.round(k/3))),r1=Math.max(1,Math.min(8,Math.round(k/3)));if(r0+r1>21)r1=21-r0;const e0=Math.min(big,E[r0]),e1=Math.min(big,E[Math.min(22,r0+r1)]);r.r0=r0-1;r.r1=r1-1;r.e=[e0,e1];
-      for(const[i,p,q]of[[0,0,e0],[1,e0,e1],[2,e1,big]]){const[t,l]=q>p?best(ix,p,q):[0,0];r.t[i]=t;bits+=l}}
-    return bits}
-  function sfBits(sf){const mx=(a,b)=>{let m=0;for(let i=a;i<b;i++)m=Math.max(m,sf[i]);return m},len=m=>m?32-Math.clz32(m):0;
-    if(v1){const a=len(mx(0,11)),b=len(mx(11,21));let r=null;SL.forEach(([p,q],i)=>{if(p>=a&&q>=b){const n=11*p+10*q;if(!r||n<r.n)r={c:i,n,l:[[11,p],[10,q]]}}});return r}
-    const l=[len(mx(0,6)),len(mx(6,11)),len(mx(11,16)),len(mx(16,21))];if(l[0]>4||l[1]>4||l[2]>3||l[3]>3)return null;return{c:(l[0]*5+l[1])*16+l[2]*4+l[3],n:6*l[0]+5*(l[1]+l[2]+l[3]),l:[[6,l[0]],[5,l[1]],[5,l[2]],[5,l[3]]]}}
-  /* 予算のビット数で、耳に付きにくい形に雑音を配る */
-  function shape(budget){const r={gg:0,sf:new Int32Array(22),sc:0,bits:0,s:{c:0,n:0,l:[]},c1:0,big:0,t:[0,0,0],r0:0,r1:0,e:[0,0],end:0};let pk=0;for(let i=0;i<576;i++){const a=i<cut?Math.abs(xr[i]):0;x34[i]=Math.sqrt(a*Math.sqrt(a));if(a>pk)pk=a}keep.fill(0);if(pk<1e-7)return r;
-    const en=new Float64Array(22),mask=new Float64Array(22),nz=new Float64Array(22);for(let b=0;b<22;b++){let e=0;for(let i=E[b];i<E[b+1];i++)e+=xr[i]*xr[i];en[b]=e/W[b]}
-    for(let b=0;b<22;b++){let m=0;for(let c=0;c<22;c++){const d=b-c;m=Math.max(m,en[c]*Math.pow(10,-(d>=0?d*1:-d*2.5)))}mask[b]=Math.max(m*Math.pow(10,-(b<7?2:b<14?1.7:1.3)),ath[b])}
-    const sf=new Int32Array(22);let bestScore=1e99;const T={};
-    for(let it=0;it<14;it++){const s=sfBits(sf);if(!s)break;const fit=g=>{const t=quant(g,sf,0);if(t<0)return 1e9;return count(T)+s.n};
-      let lo=100,hi=255;while(lo<hi){const m=lo+hi>>1;fit(m)<=budget?hi=m:lo=m+1}let gg=lo;if(fit(gg)>budget)break;noise(gg,sf,0,nz);
-      const ok=()=>{for(let b=0;b<22;b++)if(nz[b]>mask[b])return false;return true};
-      if(ok()){while(gg<255){fit(gg+1);noise(gg+1,sf,0,nz);if(!ok())break;gg++}fit(gg);noise(gg,sf,0,nz)}   /* 余ったビットは次に回す */
-      const bits=fit(gg);let score=0,worst=0;for(let b=0;b<22;b++){const q=nz[b]/mask[b];if(q>1)score+=Math.log10(q)**2*(b<18?1:.5);if(b<21&&q>worst)worst=q}
-      if(score<bestScore-1e-9){bestScore=score;Object.assign(r,{gg,bits,s,c1:T.c1,big:T.big,t:[...T.t],r0:T.r0,r1:T.r1,e:[...T.e],end:T.end});r.sf.set(sf);keep.set(ix)}
-      if(!score)break;let all=true;for(let b=0;b<21;b++)if(nz[b]>mask[b]&&nz[b]>worst*.18)sf[b]++;else if(!sf[b])all=false;if(all)break}
-    return r}
-  const avg=Math.floor(((v1?144:72)*kbps*1000/rate-4-side)*8/gr/nch);
-  const files=[];
-  for(let f=0;f<frames;f++){err+=(v1?144:72)*kbps*1000;let size=Math.floor(err/rate);err-=size*rate;const base=Math.floor((v1?144:72)*kbps*1000/rate),pad=size>base?1:0;size=base+pad;const cap=size-4-side,mdb=f===drop?0:Math.min(free,lim);
-    /* mdb より多い空きは使えないので 0 で埋める */
-    if(free>mdb){for(let i=free-mdb;i>0;i--)stream.push(0);free=mdb}
-    if(f===drop){stream.length=0;files.length=0}const res=free*8,S=new Bits(),M=new Bits();S.put(mdb,v1?9:8);S.put(0,v1?(nch>1?3:5):(nch>1?2:1));if(v1)S.put(0,4*nch);
-    let room=(cap+free)*8-8;
-    for(let g=0;g<gr;g++)for(let c=0;c<nch;c++){filt[c].run(ch[c],f*spf+g*576-lead,xr);const left=(gr-g)*nch-c-1,budget=Math.max(0,Math.min(4000,room-left*avg,Math.floor(avg+res*.6)));const r=shape(budget);
-      room-=r.bits;S.put(r.bits,12);S.put(r.big>>1,9);S.put(r.gg,8);S.put(r.s.c,v1?4:9);S.put(0,1);for(const t of r.t)S.put(t,5);S.put(r.r0,4);S.put(r.r1,3);if(v1)S.put(0,1);S.put(0,1);S.put(r.c1,1);
-      const at=M.n;let b=0;for(const[k,l]of r.s.l)for(let i=0;i<k;i++,b++)if(l)M.put(r.sf[b],l);
-      const ed=[0,r.e[0],r.e[1],r.big];for(let q=0;q<3;q++){const t=r.t[q];if(!t)continue;const h=HT[t<16?t:t<24?16:24],lin=t<16?0:LIN[t-16];for(let i=ed[q];i<ed[q+1];i+=2){const x=keep[i],y=keep[i+1],X=lin?Math.min(x,15):x,Y=lin?Math.min(y,15):y,k=X*h.n+Y;M.put(h.c[k],h.l[k]);if(lin&&X===15)M.put(x-15,lin);if(x)M.put(xr[i]<0?1:0,1);if(lin&&Y===15)M.put(y-15,lin);if(y)M.put(xr[i+1]<0?1:0,1)}}
-      for(let i=r.big;i<r.end;i+=4){const v=keep[i]*8+keep[i+1]*4+keep[i+2]*2+keep[i+3];r.c1?M.put(15-v,4):M.put(C1[v],L1[v]);for(let j=0;j<4;j++)if(keep[i+j])M.put(xr[i+j]<0?1:0,1)}
-      if(M.n-at!==r.bits)throw new Error("変換中に計算が合わなくなりました")}
-    M.align();S.align();for(const v of M.b)stream.push(v);free+=cap-M.b.length;
-    files.push({h:[255,v1?0xFB:0xF3,bi<<4|ri<<2|pad<<1,nch>1?0:0xC0],s:S.b,cap});
-    if(performance.now()-yieldAt>50){prog&&prog(f/frames);await new Promise(r=>setTimeout(r));yieldAt=performance.now()}}
-  while(free-->0)stream.push(0);
-  let total=0;for(const x of files)total+=4+x.s.length+x.cap;const o=new Uint8Array(total);let p=0,q=0;for(const x of files){o.set(x.h,p);p+=4;o.set(x.s,p);p+=x.s.length;for(let i=0;i<x.cap;i++)o[p++]=stream[q++]||0}return o}
-return{encode,rates:Object.keys(BAND).map(Number),kbps:KB}})();
-/* 音声ファイルを、EPUB と同じ形式の MP3 にする */
-const FMT=f=>`${f.rate/1000}kHz・${f.mono?"モノラル":"ステレオ"}・${f.kbps}kbps`;
-async function toMp3(file,want,prog){if(!MP3ENC.rates.includes(want.rate))throw new Error(`このEPUBの音声(${FMT(want)})の形式には変換できません。MP3で用意してください。`);
-  const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;let b;try{const c=new C(1,1,want.rate),a=await file.arrayBuffer();b=await new Promise((ok,ng)=>{const p=c.decodeAudioData(a,ok,ng);if(p&&p.catch)p.catch(ng)})}catch(e){throw new Error(file.name+" は読み込めない形式でした。")}
-  const n=b.numberOfChannels,ch=[...Array(n)].map((_,i)=>b.getChannelData(i));let out;
-  if(want.mono){const m=n===1?ch[0]:new Float32Array(b.length);if(n>1)for(const c of ch)for(let i=0;i<m.length;i++)m[i]+=c[i]/n;out=[m]}else out=n===1?[ch[0],ch[0]]:ch.slice(0,2);
-  const d=await MP3ENC.encode(out,want.rate,want.kbps,prog);return new File([d],file.name.replace(/\.[^.]+$/,"")+".mp3",{type:"audio/mpeg"})}
-/* MP3 の先頭を見て形式を返す */
-async function mp3Format(file){const d=new Uint8Array(await file.slice(0,10).arrayBuffer());let at=0;if(d[0]===0x49&&d[1]===0x44&&d[2]===0x33)at=10+(d[6]<<21|d[7]<<14|d[8]<<7|d[9]);
-  const u=new Uint8Array(await file.slice(at,at+8192).arrayBuffer());for(let p=0;p+4<u.length;p++){if(u[p]!==255||(u[p+1]&0xE6)!==0xE2)continue;const v=u[p+1]>>3&3,b=u[p+2]>>4,r=u[p+2]>>2&3;if(v===1||!b||b===15||r===3)continue;
-    return{rate:{3:[44100,48000,32000],2:[22050,24000,16000],0:[11025,12000,8000]}[v][r],mono:(u[p+3]>>6)===3,kbps:MP3ENC.kbps[v===3?1:2][b]}}return null}
 
 const $=i=>document.getElementById(i),au=$("au");
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -1387,8 +1491,9 @@ async function audioUrl(i){const h=BK.hrefs[i],v=i+"|"+(BK.cur(h).audio||"");if(
 /* 保存は、最後に出る画面のボタンから行う(iPhoneでは押した直後でないと保存できないため) */
 let give=null;
 function outs(g){const f=new File([g.blob],g.name,{type:g.blob.type}),p=canPick(g.name,g.blob.type),a=[];if(p)a.push(["保存先を選んで保存",()=>pickPlace(f),"p","次に出る共有の画面で「\"ファイル\"に保存」を選ぶと、フォルダを選べます"]);if(!p||!alone())a.push([p?"ダウンロードに保存":"ファイルに保存",()=>download(f),p?"":"p"]);return a}
-async function exportBook(){const r=await BK.export();give=r;try{const D=JSON.parse(localStorage.getItem(KEY))||{};for(const k of["marks","hi","pos","rate","gap","lh","look"])if(D[k]?.[BK.name])D[k][r.name]=structuredClone(D[k][BK.name]);localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
-  try{await store_("readwrite",s=>s.put({name:r.name,file:new File([r.blob],r.name,{type:"application/epub+zip"})}));r.note="本棚にも入れました。しおりと読んだ位置も引き継ぎました。\n元の本の編集は、書き出しても消えません。消すときは「編集を全部リセット」を押してください。"}catch(e){r.note="空き容量が足りず、本棚には入れられませんでした。"}return r}
+async function exportBook(){const r=await BK.export(t=>busy(`EPUBを書き出しています…
+音声を32kbpsにそろえています(${t})`));give=r;try{const D=JSON.parse(localStorage.getItem(KEY))||{};for(const k of["marks","hi","pos","rate","gap","lh","look"])if(D[k]?.[BK.name])D[k][r.name]=structuredClone(D[k][BK.name]);localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
+  try{await store_("readwrite",s=>s.put({name:r.name,file:new File([r.blob],r.name,{type:"application/epub+zip"})}));r.note=(r.slim?`音声${r.slim}個を32kbpsにしました。\n`:"")+"本棚にも入れました。しおりと読んだ位置も引き継ぎました。\n元の本の編集は、書き出しても消えません。消すときは「編集を全部リセット」を押してください。"}catch(e){r.note="空き容量が足りず、本棚には入れられませんでした。"}return r}
 function busy(m){$("busy").hidden=!m;if(m)$("bmsg").textContent=m}
 const run=f=>async(...a)=>{try{await f(...a)}catch(e){busy();console.error(e);await ask("できませんでした",e.message,[["閉じる",0,"c"]])}finally{busy()}};
 function ask(title,text,acts,field){if(give){const g=give;give=null;acts=[...outs(g),...acts]}return new Promise(res=>{
@@ -1410,7 +1515,7 @@ function toReader(){location.href=location.pathname+"?"+new URLSearchParams({boo
 $("bBooks").onclick=toReader;$("bRead").onclick=run(async()=>{await commit();lastKey=T.keys[sel];toReader()});
 /* ── 区間一覧 ── */
 let list=[],listY=0;
-async function tracks(){const j=await api("/edit/api/tracks");list=j.tracks;bookName=j.name;bookFmt=j.fmt;stop();show("vTracks");$("bt").textContent=j.title;
+async function tracks(){const j=await api("/edit/api/tracks");list=j.tracks;bookName=j.name;stop();show("vTracks");$("bt").textContent=j.title;
   const n=list.filter(t=>t.edited).length,s=list.reduce((a,t)=>a+t.dur,0);
   $("bs").textContent=`音声${list.length}個・${Math.floor(s/3600)}時間${Math.floor(s%3600/60)}分・編集済み${n}個`;$("bReset").hidden=!list.some(t=>t.edited);
   $("q").value?await search():drawTracks()}
@@ -1432,10 +1537,9 @@ $("bBulk").onclick=run(async()=>{const fs=await pick(MP3,true);if(!fs.length)ret
   const nm=s=>s.toLowerCase().replace(/\.[^.]+$/,""),by=new Map(list.map(t=>[nm(t.file),t])),ok=[],no=[];for(const f of fs){const t=by.get(nm(f.name));t?ok.push([f,t]):no.push(f.name)}
   if(!ok.length)throw new Error("EPUB内の音声と同じ名前のファイルがありません。\nファイル名を sound0012.mp3 や sound0012.wav のように合わせてください。");
   if(!await ask(ok.length+"個を入れ替えます",ok.map(([f,t])=>t.file+" "+t.title).slice(0,10).join("\n")+(no.length?"\n\n名前が合わないため飛ばすもの:"+no.join("、"):"")+"\n\n時刻は自動で合わせます。",[["入れ替える",1,"p"],["やめる",0,"c"]]))return;
-  let kb=0;if((await Promise.all(ok.map(([f])=>needs(f)))).some(Boolean)){kb=await quality(bookFmt,"MP3でないものを変換します。");if(!kb)return}
   const bad=[];let fl=0;
   for(const[k,[f,t]]of ok.entries()){busy(`${k+1}/${ok.length} ${t.file} の時刻を合わせています…`);
-    try{const old=await api("/edit/api/track?i="+t.i),g=await needs(f)?await conv(f,old.fmt,Math.max(kb,old.fmt.kbps),`${k+1}/${ok.length} `):f;busy(`${k+1}/${ok.length} ${t.file} の時刻を合わせています…`);const r=await swap(t.i,g,old);fl+=r.flags.length}catch(e){bad.push(t.file+":"+e.message)}}
+    try{const old=await api("/edit/api/track?i="+t.i),g=f;busy(`${k+1}/${ok.length} ${t.file} の時刻を合わせています…`);const r=await swap(t.i,g,old);fl+=r.flags.length}catch(e){bad.push(t.file+":"+e.message)}}
   await tracks();busy();await ask("入れ替えました",`${ok.length-bad.length}個の音声を入れ替えました。`+(fl?`\n要確認の文が${fl}件あります。一覧の「要確認」から確かめてください。`:"")+(bad.length?"\n\n失敗\n"+bad.join("\n"):""),[["閉じる",0,"c"]])});
 
 /* ── ドラッグ&ドロップ ── */
@@ -1457,20 +1561,14 @@ dropZone(()=>$("dlg").hidden&&$("busy").hidden&&(!$("vTracks").hidden||!$("vEdit
     const v=await ask("音声を入れ替えます",fs[0].name,[["区間全体を入れ替える","rep","p"],...(T.dur>0?[[rmode?"選んだ範囲だけ差し替える":`${sel+1}文目だけ差し替える`,"sp",""]]:[]),["やめる",0,"c"]]);if(!v)return;dropFs=fs;dropAct=v;await $("bMenu").onclick()}finally{dropFs=dropAct=null}}));
 
 /* ── 変換と取り出し ── */
-let bookFmt=null;
 const SAVE="下のボタンで保存してください。";
 const saveOut=async(name,blob)=>{give={name,blob};return SAVE};
 const clipOf=async(a,b)=>new Blob([await BK.cut(T.i,a,b)],{type:"audio/mpeg"}),whole=()=>BK.audioBlob(BK.hrefs[T.i]);
 const bundle=async(name,fs)=>{const z=new ZipOut();for(const[n,b]of fs)await z.add(n,new Uint8Array(await b.arrayBuffer()));give={name,blob:z.done("application/zip")}};
 const isMp3=f=>/\.mp3$/i.test(f.name)||f.type==="audio/mpeg";
-async function needs(f,want,must){if(!isMp3(f))return true;const m=await mp3Format(f);return must&&!!m&&(m.rate!==want.rate||m.mono!==want.mono)}
-/* 変換後の音質を選ぶ。0 ならやめる */
-async function quality(want,what){const hi=want.rate>=32000?(want.mono?96:160):64;busy();const same=["EPUBと同じ音質",want.kbps,"p",FMT(want)];if(!MP3ENC.rates.includes(want.rate))return want.kbps;
-  return ask("MP3に変換します",what,want.kbps<hi?[same,["音質を上げる",hi,"",`${hi}kbps。大きさは約${(hi/want.kbps).toFixed(1).replace(".0","")}倍`],["やめる",0,"c"]]:[same,["やめる",0,"c"]])}
-const conv=(f,want,k,head="")=>toMp3(f,{...want,kbps:k},p=>busy(`${head}MP3に変換しています… ${Math.round(p*100)}%`));
-async function ready(f,want,must){if(!await needs(f,want,must))return f;const k=await quality(want,f.name);if(!k)return null;busy("音声を読み込んでいます…");return conv(f,want,k)}
-$("bConv").onclick=run(async()=>{const fs=(await pick(".wav,.m4a,.aac,.flac,.aif,.aiff,.mp3,audio/*",true));if(!fs.length)return;const k=await quality(bookFmt,fs.length>1?`${fs[0].name} ほか${fs.length-1}個`:fs[0].name);if(!k)return;const out=[],bad=[];
-  for(const[i,f]of fs.entries())try{busy(`${i+1}/${fs.length} 読み込んでいます…`);out.push(await conv(f,bookFmt,k,fs.length>1?`${i+1}/${fs.length} `:""))}catch(e){bad.push(e.message)}
+const conv=async(f,head="")=>{const q=await squeeze(f,{must:true,name:f.name,prog:p=>busy(`${head}MP3(32kbps)に変換しています… ${Math.round(p*100)}%`)});return new File([q.blob],f.name.replace(/\.[^.]+$/,"")+".mp3",{type:"audio/mpeg"})};
+$("bConv").onclick=run(async()=>{const fs=(await pick(".wav,.m4a,.aac,.flac,.aif,.aiff,.mp3,audio/*",true));if(!fs.length)return;const out=[],bad=[];
+  for(const[i,f]of fs.entries())try{busy(`${i+1}/${fs.length} 読み込んでいます…`);out.push(await conv(f,fs.length>1?`${i+1}/${fs.length} `:""))}catch(e){bad.push(e.message)}
   if(!out.length)throw new Error(bad.join("\n"));busy("保存しています…");const m=await saveMany(out);busy();await ask("変換しました",`${out.length}個のMP3を作りました。\n${m}`+(bad.length?"\n\n変換できなかったもの\n"+bad.join("\n"):""),[["閉じる",0,"c"]])});
 async function saveMany(fs){if(fs.length===1)return saveOut(fs[0].name,fs[0]);await bundle("変換したMP3.zip",fs.map(f=>[f.name,f]));return"1つのZIPにまとめました。"+SAVE+"ZIPは「ファイル」アプリでタップすると開けます。"}
 $("bPad").onclick=run(async()=>{const u=list.filter(t=>t.pad),late=list.filter(t=>t.had&&!t.pad),t=list.filter(t=>t.dur>0&&!late.includes(t)),empty=list.filter(t=>!(t.dur>0)).length,r=await ask("全区間の無音",`この本の${t.length}区間に、同じ長さの無音を入れます。文の時刻も自動で直します。`+(u.length?`\n\n前に入れた無音(${u.length}区間)は、新しい長さに入れ替えます。足し算にはなりません。`:"")+(late.length?`\n\n無音を入れたあとに直した${late.length}区間は、二重にならないよう飛ばします。`:""),[["区間の最後に入れる","end","p"],["区間の最初に入れる","start",""],["文のあとごとに入れる","each","","文と文の間があきます"],...(u.length?[["入れた無音を全部取り消す","undo","",`${u.length}区間`]]:[]),["やめる",0,"c"]],{label:"秒",value:"2",step:"0.5"});if(!r)return;
@@ -1485,9 +1583,9 @@ const joined=r=>{const m=Math.round(r.dur/60);return`${r.count}区間を、本�
 長さ ${Math.floor(m/60)}時間${m%60}分・${(r.size/1e6).toFixed(0)} MB
 `};
 $("bAll").onclick=run(async()=>{const k=await ask("MP3を取り出します",`この本には${list.length}区間の音声があります。編集した音声は、編集後のものになります。`,[["全部つなげて1つのMP3にする",2,"p"],["1区間ずつ、元の名前で取り出す",1,""],["やめる",0,"c"]]);if(!k)return;busy("取り出しています…");const r=await(k===2?saveOne():saveAll());busy();await ask("取り出しました",r,[["閉じる",0,"c"]])});
-async function saveOne(){const r=await joinAll(BK.hrefs.map(stemOf),i=>BK.audio(BK.hrefs[i]),(a,b)=>busy(`つなげています… ${a}/${b}`));r.size=r.blob.size;
+async function saveOne(){const r=await joinAll(BK.hrefs.map(stemOf),i=>BK.light(BK.hrefs[i]),(a,b)=>busy(`つなげています… ${a}/${b}`));r.size=r.blob.size;
   return joined(r)+await saveOut(BK.name.replace(/\.epub$/i,"")+"_全部.mp3",r.blob)+(r.empty.length?`\n空の音声${r.empty.length}個は飛ばしました。`:"")}
-async function saveAll(){const dir=BK.name.replace(/\.epub$/i,""),fs=[];let no=0;for(const[k,h]of BK.hrefs.entries()){busy(`取り出しています… ${k+1}/${BK.hrefs.length}`);const b=await BK.audioBlob(h);b.size?fs.push([dir+"/"+stemOf(h),b]):no++}busy("ZIPにまとめています…");await bundle(dir+"_MP3.zip",fs);
+async function saveAll(){const dir=BK.name.replace(/\.epub$/i,""),fs=[];let no=0;for(const[k,h]of BK.hrefs.entries()){busy(`取り出しています… ${k+1}/${BK.hrefs.length}`);const b=new Blob([await BK.light(h)],{type:"audio/mpeg"});b.size?fs.push([dir+"/"+stemOf(h),b]):no++}busy("ZIPにまとめています…");await bundle(dir+"_MP3.zip",fs);
   return`${fs.length}個を1つのZIPにまとめました。${SAVE}ZIPは「ファイル」アプリでタップすると開けます。`+(no?`\n空の音声${no}個は飛ばしました。`:"")}
 
 /* ── 音声の解析 ── */
@@ -1543,7 +1641,7 @@ function quiet(B,t,w){const c=Math.round(t*100),r=Math.round(w*100);let bi=c,bv=
 const scale=(clips,a,b)=>clips.map(([x,y])=>[x*b/a,y*b/a]);
 
 async function swap(i,file,old){
-  file=await ready(file,old.fmt);if(!file)return null;
+  busy("32kbpsのMP3にそろえています…");
   const A=old.dur>0?await decode(await audioUrl(i)):null;
   const n=await api("/edit/api/replace?i="+i,file);
   try{const B=await decode(await audioUrl(i));let r;
@@ -1645,7 +1743,7 @@ $("bMenu").onclick=run(async()=>{await commit();const[a,b]=rmode&&range?range:T.
    ...(T.undo?[M("この区間を元の状態に戻す","reset")]:[]),["閉じる",0,"c"]]);
   if(v==="skip")return skipAll();
   if(v==="rep")return replaceMp3();
-  if(v==="sp"){let[f]=await pick(MP3);if(!f)return;f=await ready(f,T.fmt,true);if(!f)return;busy("つないでいます…");return load(await api(`/edit/api/splice?i=${T.i}&a=${a}&b=${b}`,f)).then(refresh)}
+  if(v==="sp"){let[f]=await pick(MP3);if(!f)return;busy("つないでいます…");return load(await api(`/edit/api/splice?i=${T.i}&a=${a}&b=${b}`,f)).then(refresh)}
   if(v==="del"){busy("削除しています…");const r=await api("/edit/api/cut?i="+T.i,{a,b,label:"音声の削除"});rmode=false;return load(r).then(refresh)}
   if(v==="sil"){let q;if(rmode)q={a,b,silence:b-a,label:"無音化"};else{const r=await ask("無音を追加","この文の後に入れる無音の長さ",[["追加",1,"p"],["やめる",0,"c"]],{label:"秒",value:"0.5",step:"0.1"});if(!r||!(r.n>0))return;q={a:b,b,silence:Math.min(r.n,60),label:"無音の追加"}}
    busy("処理しています…");return load(await api("/edit/api/cut?i="+T.i,q)).then(refresh)}
