@@ -89,8 +89,8 @@ button:disabled{opacity:.4}button.p{background:var(--ac);border-color:var(--ac);
 @media(prefers-reduced-motion:no-preference){#back{transition:opacity .2s}}
 #brand{display:flex;align-items:center;gap:14px;margin:0 0 12px}#brand #logo{flex:none;margin:0}.sh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}.sh[hidden]{display:none}#sh>.srt{flex:1 1 100%;margin:0}.sh>button{flex:none;min-height:40px;white-space:nowrap}#verb{min-width:0}#upd{margin:6px 0 0;min-height:36px;padding:3px 12px;font-size:14px}#updS{margin:4px 0 0;font-size:13px}#updS:empty{display:none}#tell{margin:12px 0;padding:12px 14px;border:1px solid var(--ac);border-radius:12px;font-size:15px}#tell ul{margin:6px 0 0;padding-left:1.3em;line-height:1.6}#tell .ta{display:flex;gap:8px;margin-top:10px}#tell .ta button{min-height:40px;padding:4px 16px}#ver{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
 </style></head><body>
-<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="verb"><p id="ver">バージョン 1.47<br>(2027年1月3日)</p><button id="upd" hidden>更新を確認</button><p id="updS" class="sub" role="status"></p></div></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。音声のないEPUBも読めます。MP3・M4A・MP4も再生できます。</p>
-<div id="tell" role="status" hidden></div><ul id="news" hidden><li>大きい本を保存するときは、先に読み込んでから共有の画面を出すようにしました。ホーム画面のアプリで「ダウンロードに保存」を使うときの手順も、画面に書きました。</li><li>読みをオフにしたときも、ハイライトを表示するようにしました。</li></ul><div id="tabs" role="group" aria-label="種類" hidden></div><div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">ファイルを開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden>  <button id="bAll" style="margin-top:8px">しおり・マーカー</button> <button id="bSet0" style="margin-top:8px">設定</button> <button id="bTwo" style="margin-top:8px">2冊を並べる</button> <button id="bSend" style="margin-top:8px">ファイルを保存・共有</button><input type="file" id="kf" accept=".json,application/json" multiple hidden><p class="sub" id="fold"></p></div>
+<div id="lib"><div id="brand"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgb" x2="0" y2="1"><stop stop-color="#faf8ff"/><stop offset="1" stop-color="#ebe6fb"/></linearGradient><linearGradient id="lgl" x2="0" y2="1"><stop stop-color="#8f7fe6"/><stop offset="1" stop-color="#6a55cf"/></linearGradient></defs><rect width="512" height="512" fill="url(#lgb)"/><path d="M256 178C236 154 208 146 172 146H128Q108 146 108 166V328Q108 348 128 348H188C222 348 244 356 256 378C268 356 290 348 324 348H384Q404 348 404 328V166Q404 146 384 146H340C304 146 276 154 256 178ZM256 178V372" fill="none" stroke="url(#lgl)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="verb"><p id="ver">バージョン 1.48<br>(2027年1月3日)</p><button id="upd" hidden>更新を確認</button><p id="updS" class="sub" role="status"></p></div></div><h1>音声付きEPUB リーダー</h1><p class="sub" style="margin:0">音声付きEPUBやデイジー図書(ZIP)は、読んでいる文をハイライトしながら再生します。音声のないEPUBも読めます。MP3・M4A・MP4も再生できます。</p>
+<div id="tell" role="status" hidden></div><ul id="news" hidden><li>「読み:オフ」は、音が止まってハイライトが自動で進まなくなるだけにしました。ボタンや設定(「いつも中央」など)は、オンのときと同じです。</li></ul><div id="tabs" role="group" aria-label="種類" hidden></div><div class="sh" id="sh" hidden></div><ul class="list" id="books"></ul><button class="p" id="add" style="margin-top:14px">ファイルを開く</button> <button id="addDir">フォルダを開く</button><input type="file" id="dir" webkitdirectory multiple hidden>  <button id="bAll" style="margin-top:8px">しおり・マーカー</button> <button id="bSet0" style="margin-top:8px">設定</button> <button id="bTwo" style="margin-top:8px">2冊を並べる</button> <button id="bSend" style="margin-top:8px">ファイルを保存・共有</button><input type="file" id="kf" accept=".json,application/json" multiple hidden><p class="sub" id="fold"></p></div>
 <div id="rd" hidden>
  <div class="bar" id="top"><button id="bLib">‹ 本棚</button><div id="bt"></div><button id="bFind">検索</button><button id="bBm" aria-label="しおりとマーカーの一覧">しおり<span class="w">・マーカー</span></button><button id="bToc">目次</button><button id="bSet">設定</button><button id="bTwo2" aria-label="2冊目を開いて並べる">2冊</button><button id="rib" aria-label="ここにしおりを付ける"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V20.5l-6-4.6-6 4.6V4.5a1 1 0 0 1 1-1z"/></svg></button></div>
  <div id="mid"><video id="vi" playsinline webkit-playsinline preload="auto" aria-label="動画"></video><button id="full" hidden>全画面</button><div id="box" tabindex="0" role="document" aria-label="本文"></div><button id="back" class="p" hidden>読んでいる文へ</button><div id="ink" role="toolbar" aria-label="マーカー" hidden></div><div id="toast" role="status" hidden></div></div>
@@ -507,7 +507,7 @@ async function open(name){
     B.marks=[...new Set(B.toc.map(t=>t.k))].sort((a,b)=>a-b);
   }catch(e){B=null;mem.delete(name);await lib();throw e}
   bad=new Set();retried.clear();sleep=null;player(B.plain&&B.clips.some(c=>MOVIE.test(c.src)));doc=null;chunk=-1;hl=null;parts=[];gen++;docs.clear();faceOff();index=null;$("q").value="";$("rl").textContent="";$("qs").textContent="";$("qm").hidden=true;root.textContent="";au.removeAttribute("src");srcNow="";$("bt").textContent=B.title;
-  if(!B.silent&&!B.plain&&D.read?.[name]===0)B.mute=true;rdBtn();if(B.mute)humOff();if(typeof save==="function"&&!!D.mute?.[name]!==!!B.silent)save({mute:{[name]:B.silent?1:0}});tocList();lookIn();if(typeof paneNote==="function")paneNote();
+  if(!B.silent&&!B.plain&&D.read?.[name]===0)B.off=true;rdBtn();if(B.mute||B.off)humOff();if(typeof save==="function"&&!!D.mute?.[name]!==!!B.silent)save({mute:{[name]:B.silent?1:0}});tocList();lookIn();if(typeof paneNote==="function")paneNote();
   const p=(D.pos||{})[name];follow=true;$("bFind").hidden=!!B.plain;$("bHi").hidden=!!B.plain;useRate();keys();deck(B).catch(e=>console.warn(e));played=new Set();past=[];up=null;track=-1;modes();if(B.plain)view();let k=p?B.at.get(p.key)??Math.min(p.k,B.clips.length-1):0;await go(k,B.plain&&p?.s>1?p.s:undefined);if(B)session()}
 const add=(from,href,title,lv)=>{const[d,id]=res(from,href);B.toc.push({title:title.replace(/\s+/g," ").trim(),lv:Math.min(lv,4),k:B.at.get(d+"#"+id)??(id&&!/\.smil$/i.test(d)?null:B.at.get(d))})};
 /* ── 音声のない本 ──
@@ -532,13 +532,13 @@ async function silentBook(paths){const enc_=B.names.get("meta-inf/encryption.xml
   for(const p of paths){let x;try{x=await page(p)}catch(e){console.warn(e);continue}if(odd(x))x=rehtml(x);const b=tags(x,"body")[0];if(!b)continue;b.querySelectorAll(DROP).forEach(e=>e.remove());const{out,anch}=sents(b),s=B.clips.length;if(!out.length)continue;
     for(const[id,n]of out)B.clips.push({doc:p,id,src:"",b:0,e:n});for(const[id,k]of anch)B.anch.push([p+"#"+id,s+k])}}
 /* 音声付きの本の「読み」: オフの間は、音声のない本と同じように、ページをめくって読む。オンにすると、今の場所から読み始める。本ごとに覚える */
-function rdBtn(){document.body.classList.toggle("mute",!!B.mute);const b=$("bRd");b.hidden=!!B.silent||!!B.plain;b.textContent="読み:"+(B.mute?"オフ":"オン");b.setAttribute("aria-pressed",!B.mute)}
-$("bRd").onclick=run(async()=>{const on=!!B.mute;inkHide();clearTimeout(traceT);if(!on)pause();B.mute=!on;(D.read??={})[B.name]=on?1:0;if(typeof save==="function")save({read:{[B.name]:on?1:0}});if(!on)humOff();rdBtn();keys();$("pre").hidden=true;style();last="";follow=true;if(on){want=true;await go(cur);session()}else{info();reveal(true);toast("読みをオフにしました。文をタップしても鳴りません。")}});
+function rdBtn(){document.body.classList.toggle("mute",!!B.mute);const b=$("bRd");b.hidden=!!B.silent||!!B.plain;b.textContent="読み:"+(B.off?"オフ":"オン");b.setAttribute("aria-pressed",!B.off)}
+$("bRd").onclick=run(async()=>{/* オフ: 音が止まり、ハイライトが自動で進まないだけ。ほかはオンと同じ */const on=!!B.off;inkHide();if(!on)pause();B.off=!on;(D.read??={})[B.name]=on?1:0;if(typeof save==="function")save({read:{[B.name]:on?1:0}});if(!on)humOff();rdBtn();last="";follow=true;if(on){want=true;await go(cur);session()}else{icon();info();reveal(true);toast("読みをオフにしました。文をタップしても鳴りません。")}});
 /* 画面に出ている最初の文を、今の場所にする */
 let traceT;const traceSoon=()=>{clearTimeout(traceT);traceT=setTimeout(trace,220)};
 function trace(){if(!B?.mute||!parts.length||$("rd").hidden)return;if(touching||filling)return traceSoon();const v=vertical(),o=box.getBoundingClientRect(),L=v?o.width:o.height;let best_=null;
   for(const s of parts){const r=s.el.getBoundingClientRect(),a=v?o.right-r.right:r.top-o.top,z=v?o.right-r.left:r.bottom-o.top;if(z<4||a>L)continue;
-    for(const e of s.el.querySelectorAll("[id]")){const k=B.at.get(s.d.path+"#"+e.id);if(k==null||B.clips[k].id!==e.id||B.clips[k].doc!==s.d.path)continue;const q=e.getBoundingClientRect(),a=v?o.right-q.right:q.top-o.top,z=v?o.right-q.left:q.bottom-o.top;if(z<8||!q.width&&!q.height)continue;if(a>=-4||!best_){best_=[k,e,s];if(a>=-4)break}}if(best_&&best_[1].getBoundingClientRect)break}
+    for(const e of s.el.querySelectorAll("[id]")){const k=B.at.get(s.d.path+"#"+e.id);if(k==null||B.clips[k].id!==e.id||B.clips[k].doc!==s.d.path)continue;const q=e.getBoundingClientRect(),a=v?o.right-q.right:q.top-o.top,z=v?o.right-q.left:q.bottom-o.top;if(z<8||!q.width&&!q.height)continue;if(a>=-4||!best_){best_=[k,e,s];if(a>=-4)break}}if(best_)break}
   follow=true;if(!best_||best_[0]===cur&&hl===best_[1])return;cur=best_[0];doc=best_[2].d;chunk=best_[2].i;hl?.classList.remove("reader-now");hl=best_[1];hl.classList.add("reader-now");paintMarks();last="";info();store()}
 /* 1画面ずつめくる。前の画面の最後の1行は、続きが分かるよう残す */
 async function leaf(d){const v=vertical(),L=v?box.clientWidth:box.clientHeight,step=Math.max(L*.5,L-S.size*lhOf()*1.6),b=B;inkHide();let e=ends();if((d>0?e.z:e.a)<step){for(let n=0;n<3&&(d>0?e.z:e.a)<step&&await grow(d);n++){if(B!==b)return;e=ends()}}
@@ -710,7 +710,7 @@ const lhOf=()=>{const v=D.lh?.[B?.name];return typeof v==="number"&&v>=1.2&&v<=3
 function style(){const v=vertical();document.body.classList.toggle("tate",v);const wm=v?"vertical-rl":"horizontal-tb";box.style.webkitWritingMode=wm;box.style.writingMode=wm;box.style.overflowX=v?"auto":"hidden";box.style.overflowY=v?"hidden":"auto";
   const o=root.getElementById("own");if(!o)return;
   /* 中央読み: 最初と最後の文も中央に来るよう、前後に余白を足す */
-  const gap=S.at==="center"&&!B?.plain&&!B?.mute?Math.round((v?box.clientWidth:box.clientHeight)*.45):0;
+  const gap=S.at==="center"&&!B?.plain&&!B?.silent?Math.round((v?box.clientWidth:box.clientHeight)*.45):0;
   const lh=lhOf();o.textContent=`.reader-page{display:block;box-sizing:border-box;padding:${v?`14px ${gap||18}px`:`${gap||14}px 18px`};font-size:${S.size}px;line-height:${lh};text-align:justify;font-family:"Hiragino Mincho ProN","YuMincho","Noto Serif CJK JP",serif;color:var(--txt,var(--ink));overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 .reader-page *{color:inherit!important;writing-mode:inherit!important}.reader-page p{line-height:${lh}!important}${B?.daisy||D.lh?.[B?.name]?".reader-page :not(rt):not(rp){line-height:inherit!important}":""}.reader-page,.reader-page *{-webkit-user-select:text!important;user-select:text!important}.reader-page .reader-nav{-webkit-user-select:none!important;user-select:none!important}.reader-page .tcy{text-combine-upright:all}
 ${B&&!B.plain&&FONTS[S.font]?`.reader-page,.reader-page *{font-family:${FONTS[S.font]}!important}`:""}
@@ -740,7 +740,7 @@ box.addEventListener("scroll",()=>{away();if(B?.mute&&Date.now()-hand<4000)trace
 /* 今の文が画面の外なら、文頭が読み始めの位置に来るよう動かす */
 function rel(){const r=hl.getBoundingClientRect(),b=box.getBoundingClientRect();return{l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top,w:b.width,h:b.height}}
 function visible(){if(!hl)return false;const r=rel();return vertical()?r.r<=r.w-4&&r.l>=4:r.t>=4&&r.b<=r.h-4}
-function reveal(force){const mid=S.at==="center"&&!B?.mute;if(!hl||(!follow&&!force)||(!force&&!mid&&visible()))return away();const r=rel();let x=0,y=0;
+function reveal(force){const mid=S.at==="center"&&!B?.silent;if(!hl||(!follow&&!force)||(!force&&!mid&&visible()))return away();const r=rel();let x=0,y=0;
   if(vertical()){x=r.r-(r.w-26);if(mid&&r.r-r.l<=r.w-52)x=(r.l+r.r-r.w)/2}
   else{y=r.t-26;if(mid&&r.b-r.t<=r.h-52)y=(r.t+r.b-r.h)/2}
   if(Math.abs(x)<2&&Math.abs(y)<2)return away();
@@ -786,14 +786,14 @@ function tNow(){const r=au.currentTime,m=cm();if(!m)return r;let n=0;for(;n<m.u.
 /* 文の間の無音: 長さは本ごとに覚える。MP3は無音を挟んで流し(HTML版)、ほかの形式は文が終わるたびに止めて待つ。rest は待っている間のタイマー */
 let rest=0;const GAPS=[0,.5,1,1.5,2,3,5],gapOf=()=>{const v=B&&!B.plain&&D.gap?.[B.name];return typeof v==="number"&&v>0&&v<=30?v:0},wake=()=>{clearTimeout(rest);rest=0};
 function breathe(k){wake();rest=setTimeout(()=>{rest=0;if(want&&B)go(k).catch(fail)},gapOf()*1000);au.pause()}
-async function go(k,at){wake();k=Math.max(0,Math.min(k,B.clips.length-1));const far=Math.abs(k-cur)>3;cur=k;if(B.plain)enter(k);const c=B.clips[k];if(B.mute){want=false;clearTimeout(traceT);hand=0;info();await mark(far);last="";info();store();return}
+async function go(k,at){wake();k=Math.max(0,Math.min(k,B.clips.length-1));const far=Math.abs(k-cur)>3;cur=k;if(B.plain)enter(k);const c=B.clips[k];if(B.mute||B.off){want=false;clearTimeout(traceT);hand=0;info();await mark(far);last="";info();store();return}
   if(bad.has(c.src)){if(want)skip();else{info();await mark(true)}return}
   pend=at??c.b;goal=pend;moved=Date.now();still=0;tries=0;
   if(srcNow!==c.src)setAudio(c.src);else seek();
   if(want)start();info();await mark(far);last="";info();store()}
 function seek(){if(pend==null||au.readyState<1)return;const t=tReal(pend);pend=null;if(Math.abs(au.currentTime-t)>.03)au.currentTime=t;if(au.playbackRate!==S.rate)au.playbackRate=S.rate}
 const hushed=()=>!!quiet&&au.src===quiet;au.onloadedmetadata=au.oncanplay=()=>{if(hushed())return;seek();fixLen();picture()};au.ondurationchange=()=>{if(!hushed())fixLen()};
-function start(){if(B?.mute){want=false;return}wake();want=true;played1=true;humOff();if(typeof hush==="function")hush();au.defaultPlaybackRate=au.playbackRate=S.rate;const p=wait?null:au.play();if(p)p.catch(e=>{if(e.name==="NotAllowedError"){want=false;icon();toast("再生ボタンを押してください。")}});icon();session();cancelAnimationFrame(raf);loop()}
+function start(){if(B?.mute||B?.off){want=false;return}wake();want=true;played1=true;humOff();if(typeof hush==="function")hush();au.defaultPlaybackRate=au.playbackRate=S.rate;const p=wait?null:au.play();if(p)p.catch(e=>{if(e.name==="NotAllowedError"){want=false;icon();toast("再生ボタンを押してください。")}});icon();session();cancelAnimationFrame(raf);loop()}
 function pause(){wake();want=false;au.pause();icon();store()}
 function skip(){if(B.plain){up=null;const n=S.rep==="one"?null:peek();return n==null||bad.has(B.clips[n].src)?pause():go(n,0)}let k=cur+1;while(k<B.clips.length&&bad.has(B.clips[k].src))k++;if(k<B.clips.length)go(k);else pause()}
 /* 読めなくなったら、まず本を開き直して同じ所から続ける。iPhoneは選んだファイルの控えを途中で消すことがある */
@@ -840,12 +840,12 @@ addEventListener("pagehide",()=>store(true));
 /* ── 表示の更新 ── */
 const section=()=>{let i=0;while(i+1<B.marks.length&&B.marks[i+1]<=cur)i++;return[B.marks[i],B.marks[i+1]??B.clips.length]};
 let sliding=false,last="";
-function here(){if(B.mute)return B.sum[cur];const c=B.clips[cur],t=pend??(srcNow===c.src?tNow():c.b);return B.sum[cur]+Math.max(0,Math.min(t-c.b,B.sum[cur+1]-B.sum[cur]))}
+function here(){if(B.mute||B.off)return B.sum[cur];const c=B.clips[cur],t=pend??(srcNow===c.src?tNow():c.b);return B.sum[cur]+Math.max(0,Math.min(t-c.b,B.sum[cur+1]-B.sum[cur]))}
 function info(){if(!B||sliding)return;const[a,b]=section(),t=here(),s0=B.sum[a],s1=B.sum[b],tot=B.sum.at(-1)||1,x=tm(t-s0)+"|"+a;if(x===last)return;last=x;nowArt();
   const e=B.toc.findLast?B.toc.findLast(t=>t.k===a):B.toc.filter(t=>t.k===a).pop();$("sec").textContent=e.title;$("seek").max=s1-s0;$("seek").value=t-s0;$("t0").textContent=tm(t-s0);$("t1").textContent=`全体 ${(t/tot*100).toFixed(1)}%`;$("t2").textContent="−"+tm(s1-t);if(B.mute){$("t0").textContent="この章 "+pctOf(t-s0,s1-s0);$("t2").textContent="全体 "+pctOf(t,tot);$("t1").textContent=""}}
 function icon(){$("play").innerHTML=want?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';$("play").setAttribute("aria-label",want?"一時停止":"再生");showRate()}
 function store(keep){if(!B)return;saved=Date.now();const c=B.clips[cur],[a]=section(),p={k:cur,key:c.doc+"#"+c.id,sec:B.toc.find(t=>t.k===a)?.title||"",pct:((B.plain?here():B.sum[cur])/(B.sum.at(-1)||1)*100).toFixed(1)};if(B.plain)p.s=nowAt();(D.pos??={})[B.name]=p;save({pos:{[B.name]:p}})}
-$("play").onclick=()=>{if(B.mute)return leaf(1).catch(fail);if(want)return pause();want=true;const c=B.clips[cur];if(B.plain&&au.ended&&srcNow===c.src){played=new Set();up=null;return go(S.shuf?peek(true)??0:S.rep==="one"?cur:0,0).catch(fail)}if(bad.has(c.src)){bad.delete(c.src);go(cur)}else if(srcNow!==c.src)go(cur);else{if(tNow()>=c.e-.02&&cur===B.clips.length-1){go(0);return}start()}};
+$("play").onclick=()=>{if(B.mute)return leaf(1).catch(fail);if(B.off)return $("bRd").click();if(want)return pause();want=true;const c=B.clips[cur];if(B.plain&&au.ended&&srcNow===c.src){played=new Set();up=null;return go(S.shuf?peek(true)??0:S.rep==="one"?cur:0,0).catch(fail)}if(bad.has(c.src)){bad.delete(c.src);go(cur)}else if(srcNow!==c.src)go(cur);else{if(tNow()>=c.e-.02&&cur===B.clips.length-1){go(0);return}start()}};
 /* 本は 段落・文、音楽と動画は 曲・秒 で動かす。外側が大きく、内側が小さく動くボタン */
 const back=()=>{const c=B.clips[cur];return srcNow===c.src&&tNow()-c.b>2},line=d=>{follow=true;return go(d>0?cur+1:back()?cur:cur-1)},secs=d=>jump(Math.max(0,Math.min(B.sum.at(-1)-.1,here()+d*S.skip)));
 const PARA="p,h1,h2,h3,h4,h5,h6,li,dt,dd,td,th,blockquote,figcaption,caption,pre",paras=new WeakMap();
@@ -1051,7 +1051,7 @@ function opts(){const o=$("opts");o.textContent="";const sl=sleep==null?null:sle
   if(B&&!B.plain)row("この本の行間("+lhOf().toFixed(1)+")",[["狭く",-.1],["広く",.1],["標準",0]],v=>!v&&typeof D.lh?.[B.name]!=="number",v=>{const n=Math.max(1.2,Math.min(3,Math.round((lhOf()+v)*10)/10));(D.lh??={})[B.name]=v?n:undefined;if(v&&n===(B.daisy?1.7:1.9))D.lh[B.name]=undefined;save({lh:D.lh});style();reveal(true)});to=o;
   if(!B?.plain){row("フォント",[["オリジナル","book"],["明朝","min"],["ゴシック","goth"],["丸ゴシック","maru"]],v=>(S.font||"book")===v,v=>{S.font=v;if(B)faceGo();style();reveal(true)});[...to.lastElementChild.querySelectorAll("button")].forEach((b,i)=>{const f=Object.values(FONTS)[i];if(f)b.style.fontFamily=f})}
   if(!B?.plain)row("文字の向き",[["本の指定","book"],["縦書き","v"],["横書き","h"]],v=>S.dir===v,v=>{S.dir=v;style();reveal(true)});
-  if(!B?.plain&&!B?.mute)row("読んでいる文の位置",[["いつも中央","center"],["端から順に","edge"]],v=>S.at===v,v=>{S.at=v;follow=true;style();reveal(true)});
+  if(!B?.plain&&!B?.silent)row("読んでいる文の位置",[["いつも中央","center"],["端から順に","edge"]],v=>S.at===v,v=>{S.at=v;follow=true;style();reveal(true)});
   row("配色",[["白","paper"],["セピア","sepia"],["黒","dark"],["自分で選ぶ","own"]],v=>S.theme===v,v=>{if(v==="own")S.own??={...PAL[S.theme]};S.theme=v;theme();style()});if(S.theme==="own"&&S.own)palette(o);
   if(!B||B.plain){row((B?"":"音楽・動画の")+"「−秒」「+秒」で動く長さ",[5,10,15,30,60].map(v=>[v+"秒",v]),v=>S.skip===v,v=>{S.skip=v;keys()});}
   if(!B?.plain)row("マーカーを付けたとき、題名を",[["聞く",1],["聞かない",0]],v=>(S.ask??1)===v,v=>{S.ask=v});
@@ -1079,11 +1079,11 @@ let tap=null,sig="";
 let quiet="",hum=null,humT,played1=false;
 function quietUrl(){if(!quiet){const n=8000*20,b=new ArrayBuffer(44+n*2),v=new DataView(b),t=(p,s)=>{for(let i=0;i<4;i++)v.setUint8(p+i,s.charCodeAt(i))};t(0,"RIFF");v.setUint32(4,36+n*2,true);t(8,"WAVE");t(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,"data");v.setUint32(40,n*2,true);for(let i=0;i<n;i++)v.setInt16(44+i*2,i%80<40?1:-1,true);quiet=URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}return quiet}
 function humOff(){clearTimeout(humT);hum?.pause()}
-function humOn(){if(B?.mute||(S.ready??1)===0||want)return;try{if(!hum){hum=new Audio();hum.loop=true;hum.src=quietUrl()}const p=hum.play();if(p)p.catch(()=>{});clearTimeout(humT);humT=setTimeout(humOff,600000)}catch(e){}}
-function ready(){if(B?.mute||(S.ready??1)===0||want)return;played1=false;try{srcNow="";au.src=quietUrl();const p=au.play();if(p)p.catch(()=>{})}catch(e){}humOn()}
+function humOn(){if(B?.mute||B?.off||(S.ready??1)===0||want)return;try{if(!hum){hum=new Audio();hum.loop=true;hum.src=quietUrl()}const p=hum.play();if(p)p.catch(()=>{});clearTimeout(humT);humT=setTimeout(humOff,600000)}catch(e){}}
+function ready(){if(B?.mute||B?.off||(S.ready??1)===0||want)return;played1=false;try{srcNow="";au.src=quietUrl();const p=au.play();if(p)p.catch(()=>{})}catch(e){}humOn()}
 /* ファイルから直接開いたときなど: 最初の再生までに画面のどこかを押したら、受け取れるようにする */
 $("rd").addEventListener("click",()=>{if(B&&!want&&!played1&&!(hum&&!hum.paused))humOn()});
-function ear(n){if(!B||B.mute)return;const now=Date.now(),two=n===1&&tap&&tap.n===1&&tap.b===B&&now-tap.at<600,was=two?tap.want:want,k=two?tap.k:cur;tap={b:B,n:two?2:n,at:now,k,want:was};
+function ear(n){if(!B||B.mute||B.off)return;const now=Date.now(),two=n===1&&tap&&tap.n===1&&tap.b===B&&now-tap.at<600,was=two?tap.want:want,k=two?tap.k:cur;tap={b:B,n:two?2:n,at:now,k,want:was};
   const d=new Date(),z=x=>String(x).padStart(2,"0"),did=t=>{sig=`${two?"1回+1回 = 2回":n+"回"} → ${t}(${d.getHours()}:${z(d.getMinutes())}:${z(d.getSeconds())})`};
   if(tap.n===1){did(was?"一時停止":"再生");was?pause():start();return}
   if(B.plain){did(tap.n===2?"次の曲":"前の曲");want=was;hop(tap.n===2?1:-1);return}
@@ -1097,7 +1097,7 @@ const bell={};function chime(n){const how=S.bell||"tone";if(how==="off")return;i
     bell[n].currentTime=0;const p=bell[n].play();if(p)p.catch(()=>{})}catch(e){}}
 function earMark(){const had=marks().some(m=>m.key===keyOf(cur));flip();chime(had?2:1);const t=had?"しおりを外しました":"しおりを付けました";toast(t);
   try{const m=navigator.mediaSession.metadata;if(m){m.title=(had?"✕ ":"🔖 ")+t;clearTimeout(earMark.t);earMark.t=setTimeout(()=>{if(B)m.title=$("sec").textContent},3000)}}catch(e){}}
-function session(){const m=navigator.mediaSession;if(!m||B?.mute)return;try{m.metadata=new MediaMetadata({title:$("sec").textContent,artist:B.title});artMeta();m.setActionHandler("play",()=>ear(1));m.setActionHandler("pause",()=>ear(1));m.setActionHandler("nexttrack",()=>ear(2));m.setActionHandler("previoustrack",()=>ear(3))}catch(e){}}
+function session(){const m=navigator.mediaSession;if(!m||B?.mute||B?.off)return;try{m.metadata=new MediaMetadata({title:$("sec").textContent,artist:B.title});artMeta();m.setActionHandler("play",()=>ear(1));m.setActionHandler("pause",()=>ear(1));m.setActionHandler("nexttrack",()=>ear(2));m.setActionHandler("previoustrack",()=>ear(3))}catch(e){}}
 /* ── 本棚のファイルを、ほかのアプリとやり取りする ──
    出す: 共有の画面を使う(「"ファイル"に保存」を選べる)。
    入れる: パソコンでは、本棚にそのまま貼り付けられる。iPad・iPhoneのSafariは、ファイルの貼り付けに対応していない */
